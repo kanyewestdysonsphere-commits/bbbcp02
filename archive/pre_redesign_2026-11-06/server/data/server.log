@@ -1,0 +1,9 @@
+LegalConsult.md MVP → http://127.0.0.1:8421
+AI: off (knowledge-base mode) — set ANTHROPIC_API_KEY in server/.env
+Admin key: in data/admin_key  (admin.html asks for it once per session)
+Retention: 365 days · hosts: 127.0.0.1:8421, [::1]:8421, localhost:8421
+{"t": "2026-11-05T13:30:26Z", "ev": "admin_fail"}
+{"t": "2026-11-05T13:30:33Z", "ev": "client_erase", "cases": 1}
+{"t": "2026-11-05T13:30:33Z", "ev": "client_erase", "cases": 1}
+{"t": "2026-11-05T13:31:44Z", "ev": "admin_fail"}
+{"t": "2026-11-05T13:32:46Z", "ev": "client_erase", "cases": 0}

@@ -1,0 +1,69 @@
+LegalConsult.md MVP → http://127.0.0.1:8421
+AI: off (knowledge-base mode) — set ANTHROPIC_API_KEY in server/.env
+Admin key: in data/admin_key  (admin.html asks for it once per session)
+Retention: 365 days · hosts: 127.0.0.1:8421, [::1]:8421, localhost:8421
+{"t": "2026-11-05T13:30:26Z", "ev": "admin_fail"}
+{"t": "2026-11-05T13:30:33Z", "ev": "client_erase", "cases": 1}
+{"t": "2026-11-05T13:30:33Z", "ev": "client_erase", "cases": 1}
+{"t": "2026-11-05T13:31:44Z", "ev": "admin_fail"}
+{"t": "2026-11-05T13:32:46Z", "ev": "client_erase", "cases": 0}
+{"t": "2026-11-06T13:18:13Z", "ev": "migrate", "version": 1}
+{"t": "2026-11-06T13:18:13Z", "ev": "migrate", "version": 2}
+LegalConsult.md → http://127.0.0.1:8421  (env dev, schema v2)
+AI: off (knowledge-base mode) — set ANTHROPIC_API_KEY in server/.env
+Admin key: in LC_DATA/admin_key · mail: data/outbox/ (dev)
+Retention: 365 days · hosts: 127.0.0.1:8421, [::1]:8421, localhost:8421
+{"t": "2026-11-06T13:18:50Z", "ev": "client_erase", "cases": 1, "account": false}
+{"t": "2026-11-06T13:21:52Z", "ev": "admin_fail"}
+{"t": "2026-11-06T13:22:04Z", "ev": "otp_sent"}
+{"t": "2026-11-06T13:22:04Z", "ev": "mail", "event": "otp", "via": "outbox"}
+{"t": "2026-11-06T13:22:04Z", "ev": "otp_fail"}
+{"t": "2026-11-06T13:22:04Z", "ev": "login", "merged": 0, "new": true}
+{"t": "2026-11-06T13:22:05Z", "ev": "logout"}
+{"t": "2026-11-06T13:28:15Z", "ev": "admin_fail"}
+{"t": "2026-11-06T13:28:35Z", "ev": "otp_sent"}
+{"t": "2026-11-06T13:28:35Z", "ev": "mail", "event": "otp", "via": "outbox"}
+{"t": "2026-11-06T13:28:35Z", "ev": "otp_fail"}
+{"t": "2026-11-06T13:28:35Z", "ev": "login", "merged": 0, "new": true}
+{"t": "2026-11-06T13:28:36Z", "ev": "logout"}
+{"t": "2026-11-06T13:30:36Z", "ev": "shutdown", "signal": "SIGTERM"}
+{"t": "2026-11-06T13:30:36Z", "ev": "stopped", "open_requests": 0}
+LegalConsult.md → http://0.0.0.0:8421  (env dev, schema v2)
+AI: off (knowledge-base mode) — set ANTHROPIC_API_KEY in server/.env
+Admin key: in LC_DATA/admin_key · mail: data/outbox/ (dev)
+Retention: 365 days · hosts: 127.0.0.1:8421, 192.168.0.107:8421, localhost:8421
+{"t": "2026-11-06T13:31:39Z", "ev": "admin_fail"}
+{"t": "2026-11-06T13:31:58Z", "ev": "otp_sent"}
+{"t": "2026-11-06T13:31:58Z", "ev": "mail", "event": "otp", "via": "outbox"}
+{"t": "2026-11-06T13:31:58Z", "ev": "otp_fail"}
+{"t": "2026-11-06T13:31:58Z", "ev": "login", "merged": 0, "new": true}
+{"t": "2026-11-06T13:31:59Z", "ev": "logout"}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62738)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/geluenicov/Desktop/legalconsult/server/server.py", line 1295, in __init__
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 736, in __init__
+    super().__init__(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 500, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 468, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+{"t": "2026-11-07T15:19:30Z", "ev": "shutdown", "signal": "SIGTERM"}
+{"t": "2026-11-07T15:19:31Z", "ev": "stopped", "open_requests": 0}

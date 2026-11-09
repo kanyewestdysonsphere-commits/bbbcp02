@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contul meu — LegalConsult.md</title>
+<link rel="stylesheet" href="assets/lc.css">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="index.html"><span class="mk">LC</span>LegalConsult<small>.md</small></a>
+    <nav aria-label="Cont">
+      <a class="on" href="#solicitari">Solicitări <span class="ct">2</span></a>
+      <a href="#istoric">Istoric</a><a href="#documente">Documente</a><a href="#plati">Plăți</a><a href="#profil">Profil</a>
+    </nav>
+    <div class="who">[Nume beneficiar]<br>Cont beneficiar · <a href="index.html">Ieșire</a></div>
+  </aside>
+
+  <main class="main">
+    <div class="bar"><h1>Contul meu</h1><a class="btn btn-orange btn-sm" href="index.html#agent">Întrebare nouă</a><a class="btn btn-line btn-sm" href="index.html#documente">Document nou</a></div>
+
+    <div class="kpis">
+      <div><b>2</b><span>În lucru</span></div><div><b>5</b><span>Finalizate</span></div><div><b>1</b><span>De achitat</span></div><div><b>3</b><span>Documente</span></div>
+    </div>
+
+    <div class="grid2">
+      <section class="panel" id="solicitari">
+        <header>Solicitări active</header>
+        <table class="rows">
+          <thead><tr><th>Nr.</th><th>Solicitare</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">LC-2611-0142</td><td>Contract de locațiune, apartament<br><span class="muted">Proiect AI gata · așteaptă verificarea</span></td><td><span class="st wait">La consultant</span></td></tr>
+            <tr><td class="mono">LC-2611-0139</td><td>Întrebare: salariu neachitat<br><span class="muted">Răspuns AI primit</span></td><td><span class="st ai">Generat de AI</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="panel">
+        <header>LC-2611-0142 · traseu</header>
+        <div class="body">
+          <ol class="timeline">
+            <li class="done">Primită<small>[data, ora]</small></li>
+            <li class="done">Proiect generat de AI<small>Surse atașate</small></li>
+            <li class="now">La consultant<small>Verificare în curs</small></li>
+            <li>Validată</li>
+            <li>Livrată în cont</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" id="istoric">
+      <header>Istoricul consultațiilor</header>
+      <table class="rows">
+        <thead><tr><th>Data</th><th>Subiect</th><th>Cine a răspuns</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="mono">[—]</td><td>Verificare imobil înainte de cumpărare</td><td><span class="st hum">Validat de consultant</span></td><td><a class="mono" href="#">Deschide</a></td></tr>
+          <tr><td class="mono">[—]</td><td>Termen de preaviz la reziliere</td><td><span class="st ai">Generat de AI</span></td><td><a class="mono" href="#">Cere validare</a></td></tr>
+          <tr><td class="mono">[—]</td><td>Procură pentru vânzare</td><td><span class="st hum">Validat de consultant</span></td><td><a class="mono" href="#">Deschide</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="grid2">
+      <section class="panel" id="documente">
+        <header>Documente</header>
+        <table class="rows"><tbody>
+          <tr><td>Contract de locațiune · proiect</td><td><span class="st wait">În verificare</span></td></tr>
+          <tr><td>Procură · versiune finală</td><td><span class="st ok">Validat</span> <a class="mono" href="#">Descarcă</a></td></tr>
+          <tr><td>Opinie juridică · imobil</td><td><span class="st ok">Validat</span> <a class="mono" href="#">Descarcă</a></td></tr>
+        </tbody></table>
+      </section>
+      <section class="panel" id="plati">
+        <header>Plăți</header>
+        <div class="body">
+          <p style="margin:0 0 6px">Consultație validată · LC-2611-0142</p>
+          <p class="mono muted" style="margin:0 0 16px">Suma: — MDL · confirmată de consultant</p>
+          <button class="btn btn-orange" type="button" onclick="this.textContent='Plata online · integrare în etapa următoare';this.disabled=true">Achită online</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" id="profil">
+      <header>Profil și confidențialitate</header>
+      <div class="body">
+        <p style="margin:0 0 8px">Datele tale sunt păstrate separat de baza de cunoștințe a agentului și sunt văzute doar de tine și de consultant.</p>
+        <p class="mono muted" style="margin:0">Poți cere oricând exportul sau ștergerea datelor.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="tabs-m" aria-label="Cont mobil">
+  <a class="on" href="#solicitari">Solicitări</a><a href="#istoric">Istoric</a><a href="#documente">Documente</a><a href="#plati">Plăți</a><a href="index.html#agent">Întreabă</a>
+</nav>
+</body>
+</html>

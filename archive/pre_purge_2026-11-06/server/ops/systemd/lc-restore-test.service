@@ -1,0 +1,11 @@
+[Unit]
+Description=LegalConsult monthly restore drill
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/legalconsult/server/ops/restore-test.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h

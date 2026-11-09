@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cabinet de administrare — LegalConsult.md</title>
+<meta name="description" content="Cabinetul consultantului LegalConsult.md: revizuirea răspunsurilor AI, cazuri, baza de cunoștințe.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
+<link rel="manifest" href="img/brand/site.webmanifest">
+<link rel="stylesheet" href="assets/lc.css">
+<link rel="stylesheet" href="assets/state.css">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="index.html"><img class="lc-mk" src="img/brand/lc-mark-small-orange.svg" alt="" width="26" height="30">Administrare</a>
+    <nav aria-label="Administrare">
+      <a class="on" href="#revizuire">De revizuit <span class="ct" id="ctRev">—</span></a>
+      <a href="#solicitari">Solicitări</a><a href="#autonomie">Autonomie AI</a><a href="#baza">Baza de cunoștințe</a>
+      <a href="#preturi">Prețuri</a><a href="#reguli">Reguli agent</a><a href="#clienti">Clienți și servicii</a>
+    </nav>
+    <div class="who">[Nume consultant]<br>Proprietar · acces securizat</div>
+  </aside>
+
+  <main class="main">
+    <div class="bar"><h1>Cabinet de administrare</h1><span class="st new" id="modeTag">Prototip · date fictive</span><button type="button" class="btn btn-line-ink btn-sm" id="resetDemo">Resetează demo</button><button type="button" class="btn btn-line-ink btn-sm" id="logout" hidden>Ieșire</button></div>
+    <div class="banner" id="netBanner" role="alert" hidden></div>
+
+    <div class="kpis" id="kpis">
+      <div><b data-k="rev">—</b><span>De revizuit</span></div><div><b data-k="sens">—</b><span>Sensibile</span></div><div><b data-k="today">—</b><span>Conversații azi</span></div><div><b>— MDL</b><span>Încasat luna aceasta</span></div>
+    </div>
+
+    <!-- REVIEW QUEUE -->
+    <section class="panel" id="revizuire">
+      <header>Răspunsuri și documente de revizuit<span class="r"><span class="st ai">Generate de AI</span></span></header>
+      <div class="body" id="queue"><p class="muted" style="margin:0">Se încarcă…</p></div>
+    </section>
+
+    <div class="grid2">
+      <!-- REQUESTS -->
+      <section class="panel" id="solicitari">
+        <header>Toate solicitările</header>
+        <table class="rows">
+          <thead><tr><th>Nr.</th><th>Beneficiar</th><th>Subiect</th><th>Statut</th><th></th></tr></thead>
+          <tbody id="allRows"></tbody>
+        </table>
+      </section>
+
+      <!-- AUTONOMY -->
+      <section class="panel" id="autonomie">
+        <header>Autonomie AI pe domenii</header>
+        <div class="body">
+          <p class="mono muted" style="margin:0 0 14px">Automat · Cu aprobare · Preia consultantul</p>
+          <table class="rows"><tbody id="auto"></tbody></table>
+        </div>
+      </section>
+    </div>
+
+    <!-- KNOWLEDGE BASE -->
+    <section class="panel" id="baza">
+      <header>Baza de cunoștințe<span class="r"><label class="btn btn-orange btn-sm" for="kbup">Încarcă</label><input id="kbup" type="file" multiple class="sr"></span></header>
+      <div class="body">
+        <div class="kb" id="kbStats">
+          <div><b>[—]</b><span>Moldova</span></div><div><b>[—]</b><span>România</span></div><div><b>[—]</b><span>Verificate</span></div><div><b>[—]</b><span>De verificat</span></div><div><b>[—]</b><span>Modele de acte</span></div>
+        </div>
+        <table class="rows" style="margin-top:16px">
+          <thead><tr><th>Document</th><th>Tip</th><th>Actualitate verificată</th><th></th></tr></thead>
+          <tbody id="kbStatic">
+            <tr><td>Codul fiscal al Republicii Moldova</td><td>Legislație MD</td><td class="mono">[data]</td><td><span class="st wait">De verificat</span></td></tr>
+            <tr><td>Codul fiscal al României</td><td>Legislație RO</td><td class="mono">[data]</td><td><span class="st ok">La zi</span></td></tr>
+            <tr><td>Ghid e-Factura MD / RO</td><td>Instrucțiuni</td><td class="mono">[data]</td><td><span class="st wait">De verificat</span></td></tr>
+          </tbody><tbody id="kbRows"></tbody>
+        </table>
+        <p class="mono muted" style="margin:14px 0 0">Datele private ale clienților nu intră aici. Baza e separată.</p>
+      </div>
+    </section>
+
+    <!-- PRICES -->
+    <section class="panel" id="preturi">
+      <header>Prețuri (catalog)<span class="r"><span class="st wait">Proprietarul decide</span></span></header>
+      <div class="body">
+        <p class="mono muted" style="margin:0 0 12px">Preț fix, nu pe oră. Gol = „[—]”. Clientul vede prețul înainte să ceară serviciul. Plata după confirmarea consultantului.</p>
+        <table class="rows price-ed"><thead><tr><th>Serviciu</th><th>Preț</th><th>Etichetă</th><th>Afișat · cerut (30 zile)</th><th></th></tr></thead><tbody id="priceRows"><tr><td colspan="5" class="empty">Prețurile se editează doar cu serverul pornit. Fișierul: server/catalog.json.</td></tr></tbody></table>
+        <p class="q-note" id="priceNote" role="status"></p>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <!-- RULES -->
+      <section class="panel" id="reguli">
+        <header>Reguli agent</header>
+        <div class="body">
+          <table class="rows"><tbody>
+            <tr><td>Moldova și România: întreabă țara când răspunsul diferă.</td><td><span class="st ok">Activ</span></td></tr>
+            <tr><td>Indică mereu sursa din baza de cunoștințe. Fără sursă: la consultant.</td><td><span class="st ok">Activ</span></td></tr>
+            <tr><td>Control fiscal, contestații, executare, instanță: trimite consultantului.</td><td><span class="st ok">Activ</span></td></tr>
+            <tr><td><span class="muted">Din corectură:</span> la TVA, întreabă cifra de afaceri pe 12 luni.</td><td><span class="st new">Nou</span></td></tr>
+          </tbody><tbody id="ruleRows"></tbody></table>
+        </div>
+      </section>
+      <!-- CLIENTS & PAYMENTS -->
+      <section class="panel" id="clienti">
+        <header>Clienți și servicii</header>
+        <table class="rows"><tbody id="payRows"></tbody><tbody>
+          <tr><td>[Beneficiar] · abonament</td><td class="mono">— MDL</td><td><span class="st ok">Achitat</span></td></tr>
+        </tbody></table>
+      </section>
+    </div>
+  </main>
+</div>
+<nav class="tabs-m" aria-label="Administrare mobil">
+  <a class="on" href="#revizuire">Revizuire</a><a href="#solicitari">Solicitări</a><a href="#preturi">Prețuri</a><a href="#baza">Baza</a><a href="#autonomie">AI</a>
+</nav>
+<dialog class="case-dlg" id="caseDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-top"><b id="dlgTitle">Caz</b><button type="button" class="btn btn-line-ink btn-sm" data-close>Închide</button></div>
+  <div id="dlgBody"></div>
+</dialog>
+<script src="assets/api-config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

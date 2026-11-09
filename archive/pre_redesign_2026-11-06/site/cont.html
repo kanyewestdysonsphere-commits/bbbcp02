@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contul meu — LegalConsult.md</title>
+<meta name="description" content="Contul beneficiarului LegalConsult.md: solicitări, răspunsuri validate, documente și plăți.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
+<link rel="manifest" href="img/brand/site.webmanifest">
+<link rel="stylesheet" href="assets/lc.css">
+<link rel="stylesheet" href="assets/state.css">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="index.html"><img class="lc-mk" src="img/brand/lc-mark-small-orange.svg" alt="" width="26" height="30">LegalConsult<small>.md</small></a>
+    <nav aria-label="Cont">
+      <a class="on" href="#solicitari">Solicitări <span class="ct" id="ctAct">0</span></a>
+      <a href="#istoric">Istoric</a><a href="#documente">Documente</a><a href="#plati">Plăți</a><a href="#profil">Profil</a>
+    </nav>
+    <div class="who">[Nume beneficiar]<br>Cont beneficiar · <a href="index.html">Ieșire</a></div>
+  </aside>
+
+  <main class="main">
+    <div class="bar"><h1>Contul meu</h1><a class="btn btn-orange btn-sm" href="index.html#agent">Întrebare nouă</a><a class="btn btn-line btn-sm" href="index.html#documente">Document nou</a></div>
+    <div class="banner" id="netBanner" role="alert" hidden></div>
+
+    <div class="kpis" id="kpis">
+      <div><b data-k="work">—</b><span>În lucru</span></div><div><b data-k="done">—</b><span>Finalizate</span></div><div><b data-k="due">—</b><span>De achitat</span></div><div><b data-k="docs">—</b><span>Documente</span></div>
+    </div>
+
+    <div class="grid2">
+      <section class="panel" id="solicitari">
+        <header>Solicitări active</header>
+        <table class="rows">
+          <thead><tr><th>Nr.</th><th>Solicitare</th><th>Statut</th></tr></thead>
+          <tbody id="actRows"></tbody>
+        </table>
+      </section>
+      <section class="panel" id="traseu" tabindex="-1" aria-live="polite">
+        <header id="trHead">Traseu</header>
+        <div class="body" id="trBody"><p class="muted" style="margin:0">Alegeți o solicitare.</p></div>
+      </section>
+    </div>
+
+    <section class="panel" id="istoric">
+      <header>Istoricul consultațiilor</header>
+      <table class="rows">
+        <thead><tr><th>Data</th><th>Subiect</th><th>Cine a răspuns</th><th></th></tr></thead>
+        <tbody id="histRows"></tbody>
+      </table>
+    </section>
+
+    <div class="grid2">
+      <section class="panel" id="documente">
+        <header>Documente</header>
+        <table class="rows"><tbody id="docRows"></tbody></table>
+      </section>
+      <section class="panel" id="plati">
+        <header>Plăți</header>
+        <div class="body" id="payBody"></div>
+      </section>
+    </div>
+
+    <section class="panel" id="profil">
+      <header>Profil și confidențialitate</header>
+      <div class="body">
+        <p style="margin:0 0 8px">Datele dvs. sunt păstrate separat de baza de cunoștințe a agentului. Le văd doar dvs. și consultantul.</p>
+        <p class="rights" id="rights" hidden><button type="button" class="btn btn-line-ink btn-sm" id="meExport">Descarcă datele mele</button> <button type="button" class="btn btn-line-ink btn-sm" id="meErase">Șterge datele mele</button> <span class="mono muted" id="meNote" role="status"></span></p>
+        <p class="mono muted" style="margin:0">Puteți cere oricând exportul sau ștergerea datelor. <a href="confidentialitate.html">Politica de confidențialitate</a> · <a href="termeni.html">Termeni</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="tabs-m" aria-label="Cont mobil">
+  <a class="on" href="#solicitari">Solicitări</a><a href="#istoric">Istoric</a><a href="#documente">Documente</a><a href="#plati">Plăți</a><a href="index.html#agent">Întreabă</a>
+</nav>
+<script src="assets/api-config.js"></script>
+<script src="assets/store.js"></script>
+<script src="assets/cont.js"></script>
+</body>
+</html>

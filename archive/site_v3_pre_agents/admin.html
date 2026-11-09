@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cabinet de administrare — LegalConsult.md</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/lc.css">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="index.html"><span class="mk">LC</span>Administrare</a>
+    <nav aria-label="Administrare">
+      <a class="on" href="#revizuire">De revizuit <span class="ct" id="ctRev">3</span></a>
+      <a href="#solicitari">Solicitări</a><a href="#autonomie">Autonomie AI</a><a href="#baza">Baza de cunoștințe</a>
+      <a href="#reguli">Reguli agent</a><a href="#clienti">Clienți și plăți</a>
+    </nav>
+    <div class="who">[Nume consultant]<br>Proprietar · acces securizat</div>
+  </aside>
+
+  <main class="main">
+    <div class="bar"><h1>Cabinet de administrare</h1><span class="st new">Prototip · date fictive</span></div>
+
+    <div class="kpis">
+      <div><b>3</b><span>De revizuit</span></div><div><b>1</b><span>Sensibile</span></div><div><b>14</b><span>Conversații azi</span></div><div><b>— MDL</b><span>Încasat luna aceasta</span></div>
+    </div>
+
+    <!-- REVIEW QUEUE -->
+    <section class="panel" id="revizuire">
+      <header>Răspunsuri și documente de revizuit<span class="r"><span class="st ai">Generate de AI</span></span></header>
+      <div class="body" id="queue">
+        <article class="review">
+          <div class="q"><span class="mono muted">LC-2611-0142 · Contract de locațiune</span><br>„Închiriez un apartament pe 1 an. Ce trebuie să conțină contractul?”</div>
+          <div class="a">Contractul trebuie să arate clar părțile și dreptul de proprietate, imobilul și inventarul, chiria și modul de plată, durata și condițiile de reziliere, garanția și utilitățile.
+            <div class="src">Surse: [act normativ — art. —] · Baza: versiunea [—]</div></div>
+          <footer><button class="btn btn-green btn-sm" data-act="ok">Aprobă</button><button class="btn btn-line btn-sm" data-act="edit">Modifică</button><button class="btn btn-line btn-sm" data-act="no">Respinge</button><span class="note">Aprobarea poate deveni instrucțiune pentru răspunsuri viitoare.</span></footer>
+        </article>
+        <article class="review">
+          <div class="q"><span class="mono muted">LC-2611-0139 · Muncă</span><br>„Angajatorul nu-mi plătește salariul de două luni.”</div>
+          <div class="a">Păstrează dovezile scrise ale raportului de muncă și ale sumelor datorate. Contează termenele: unele drepturi se pierd dacă aștepți.
+            <div class="src">Surse: [act normativ — art. —]</div></div>
+          <footer><button class="btn btn-green btn-sm" data-act="ok">Aprobă</button><button class="btn btn-line btn-sm" data-act="edit">Modifică</button><button class="btn btn-line btn-sm" data-act="no">Respinge</button><span class="note">Trimis automat · aștepți doar confirmarea.</span></footer>
+        </article>
+        <article class="review">
+          <div class="q"><span class="mono muted">LC-2611-0144 · <span class="st sens">Sensibil</span></span><br>„Am primit o citație în instanță.”</div>
+          <div class="a muted">Agentul nu a răspuns. Cazul a fost marcat sensibil și așteaptă preluarea ta.</div>
+          <footer><button class="btn btn-ink btn-sm" data-act="take">Preiau cazul</button><span class="note">Beneficiarul vede: „la consultant”.</span></footer>
+        </article>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <!-- REQUESTS -->
+      <section class="panel" id="solicitari">
+        <header>Toate solicitările</header>
+        <table class="rows">
+          <thead><tr><th>Nr.</th><th>Beneficiar</th><th>Subiect</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0144</td><td>[—]</td><td>Citație în instanță</td><td><span class="st sens">Sensibil</span></td></tr>
+            <tr><td class="mono">0142</td><td>[—]</td><td>Contract de locațiune</td><td><span class="st wait">De revizuit</span></td></tr>
+            <tr><td class="mono">0141</td><td>[—]</td><td>Verificare imobil</td><td><span class="st ok">Validat</span></td></tr>
+            <tr><td class="mono">0139</td><td>[—]</td><td>Salariu neachitat</td><td><span class="st ai">Răspuns AI</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- AUTONOMY -->
+      <section class="panel" id="autonomie">
+        <header>Autonomie AI pe domenii</header>
+        <div class="body">
+          <p class="mono muted" style="margin:0 0 14px">Automat · Cu aprobare · Preia consultantul</p>
+          <table class="rows"><tbody id="auto"></tbody></table>
+        </div>
+      </section>
+    </div>
+
+    <!-- KNOWLEDGE BASE -->
+    <section class="panel" id="baza">
+      <header>Baza de cunoștințe<span class="r"><label class="btn btn-orange btn-sm" for="kbup">Încarcă</label><input id="kbup" type="file" multiple class="sr"></span></header>
+      <div class="body">
+        <div class="kb">
+          <div><b>[—]</b><span>Legislație</span></div><div><b>[—]</b><span>Jurisprudență</span></div><div><b>[—]</b><span>Modele de acte</span></div><div><b>[—]</b><span>Opinii juridice</span></div><div><b>[—]</b><span>Instrucțiuni</span></div>
+        </div>
+        <table class="rows" style="margin-top:16px">
+          <thead><tr><th>Document</th><th>Tip</th><th>Actualitate verificată</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>[act normativ]</td><td>Legislație</td><td class="mono">[data]</td><td><span class="st ok">La zi</span></td></tr>
+            <tr><td>Model contract de locațiune</td><td>Model de act</td><td class="mono">[data]</td><td><span class="st ok">La zi</span></td></tr>
+            <tr><td>[act normativ]</td><td>Legislație</td><td class="mono">[data]</td><td><span class="st wait">De verificat</span></td></tr>
+          </tbody>
+        </table>
+        <p class="mono muted" style="margin:14px 0 0">Datele private ale clienților nu intră aici. Baza e separată.</p>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <!-- RULES -->
+      <section class="panel" id="reguli">
+        <header>Reguli agent</header>
+        <div class="body">
+          <table class="rows"><tbody>
+            <tr><td>Răspunde doar în dreptul Republicii Moldova.</td><td><span class="st ok">Activ</span></td></tr>
+            <tr><td>Indică mereu sursele normative.</td><td><span class="st ok">Activ</span></td></tr>
+            <tr><td>Penal, instanță, executare: trimite consultantului.</td><td><span class="st ok">Activ</span></td></tr>
+            <tr><td><span class="muted">Din corectură:</span> la locațiune, întreabă de inventar.</td><td><span class="st new">Nou</span></td></tr>
+          </tbody></table>
+        </div>
+      </section>
+      <!-- CLIENTS & PAYMENTS -->
+      <section class="panel" id="clienti">
+        <header>Clienți și plăți</header>
+        <table class="rows"><tbody>
+          <tr><td>[Beneficiar] · LC-0141</td><td class="mono">— MDL</td><td><span class="st ok">Achitat</span></td></tr>
+          <tr><td>[Beneficiar] · LC-0142</td><td class="mono">— MDL</td><td><span class="st wait">În așteptare</span></td></tr>
+          <tr><td>[Beneficiar] · abonament</td><td class="mono">— MDL</td><td><span class="st ok">Achitat</span></td></tr>
+        </tbody></table>
+      </section>
+    </div>
+  </main>
+</div>
+<nav class="tabs-m" aria-label="Administrare mobil">
+  <a class="on" href="#revizuire">Revizuire</a><a href="#solicitari">Solicitări</a><a href="#autonomie">AI</a><a href="#baza">Baza</a><a href="#reguli">Reguli</a>
+</nav>
+<script>
+/* autonomy levels per domain */
+const D=[['Imobiliare',1],['Contracte',1],['Drept civil',1],['Muncă',0],['Familie',2],['Penal / instanță',2]];
+const L=['Automat','Cu aprobare','Preia consultantul'];
+const tb=document.getElementById('auto');
+D.forEach(([n,v])=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td><div class="seg">${L.map((l,i)=>`<button type="button" class="${i===v?'on':''}">${l}</button>`).join('')}</div></td>`;
+  tr.querySelectorAll('button').forEach(b=>b.onclick=()=>{tr.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');});tb.appendChild(tr);});
+/* review actions */
+const ct=document.getElementById('ctRev');
+document.querySelectorAll('.review').forEach(r=>{
+  r.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.act, f=r.querySelector('footer'), ans=r.querySelector('.a');
+    if(a==='edit'){const on=ans.getAttribute('contenteditable')==='true';ans.setAttribute('contenteditable',!on);b.textContent=on?'Modifică':'Gata';if(!on)ans.focus();return;}
+    const msg={ok:'<span class="st hum">Validat</span> Beneficiarul vede: „validat de consultant”. <button class="btn btn-line btn-sm">Salvează ca instrucțiune</button>',
+               no:'<span class="st sens">Respins</span> Răspunsul a fost retras. Scrie răspunsul tău.',
+               take:'<span class="st hum">Preluat</span> Conversația e acum a ta. Agentul e oprit pe acest caz.'}[a];
+    f.innerHTML=msg; ans.removeAttribute('contenteditable'); ct.textContent=Math.max(0,+ct.textContent-1);
+  });
+});
+</script>
+</body>
+</html>

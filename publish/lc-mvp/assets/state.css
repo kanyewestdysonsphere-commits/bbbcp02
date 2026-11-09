@@ -1,0 +1,53 @@
+/* LegalConsult.md — states added by the data layer (store.js / cont.js / admin.js).
+   Uses only tokens from lc.css. Layout of the pages stays in lc.css. */
+
+/* bug fix: the v3 rule `.chat{grid-template-columns:1fr 240px}` in lc.css comes after the
+   1080px media query and overrides it, so the chat overflowed 240px sideways on phones. */
+@media (max-width:1080px){ .chat{grid-template-columns:1fr} }
+
+/* buttons that read as links (table actions) */
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:24px}
+.rows a,.linkbtn{text-underline-offset:3px}
+.rows tr.is-sel td{background:#fcf3e8}
+
+/* index: receipt follow-up */
+.rc-more{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.receipt:focus{outline:none}
+.receipt:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
+.msg a{color:inherit;text-underline-offset:3px}
+
+/* cont: the case on the right */
+.case-title{margin:0 0 14px;font:400 19px/1.25 var(--display)}
+.case-meta{display:block;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;opacity:.8}
+.case-q{margin:4px 0 12px;padding:12px 14px;background:#fcf8f2;border:1px solid rgba(29,21,14,.12);font-size:15px;overflow-wrap:anywhere}
+.case-a{margin:0 0 12px;padding:12px 14px;font-size:15px;border:1px solid rgba(29,21,14,.18);overflow-wrap:anywhere}
+.case-a.ai .case-meta{color:var(--orange-deep);opacity:1}
+.case-a.hum{background:#eef6f1;border-color:var(--green)}
+.case-a.hum .case-meta{color:var(--green);opacity:1}
+.case-note{margin:0 0 12px;font:13px/1.5 var(--mono);color:var(--ink2)}
+.pay-row+.pay-row{margin-top:18px;padding-top:18px;border-top:1px solid rgba(29,21,14,.12)}
+#traseu:focus{outline:none}
+
+/* admin: review cards */
+.review .q,.review .a{overflow-wrap:anywhere}
+.review textarea.ans{display:block;width:100%;margin-top:6px;min-height:120px;resize:vertical;border:var(--line) solid var(--ink);background:#fff;color:var(--ink);padding:10px 12px;font-size:15px;line-height:1.5;border-radius:0}
+.review .st-pick{display:inline-flex;align-items:center;gap:6px}
+.review .st-pick select{min-height:36px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:12px var(--mono);padding:0 6px;max-width:100%}
+.q-note{margin:0 0 12px;font:12px/1.6 var(--mono);color:var(--ink2)}
+.q-note:empty{display:none}
+.q-note .btn{margin-left:8px}
+.panel > header .r:focus-within label{outline:2px solid var(--orange2);outline-offset:3px}
+
+/* admin: open case dialog */
+.case-dlg{width:min(760px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:var(--line) solid var(--ink);background:var(--white);color:var(--ink);overflow:auto}
+.case-dlg::backdrop{background:rgba(12,10,8,.6)}
+.case-dlg .dlg-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--white);border-bottom:var(--line) solid var(--ink);font:12px var(--mono);letter-spacing:.08em}
+.case-dlg .dlg-top b{flex:1;min-width:0;overflow-wrap:anywhere}
+.case-dlg #dlgBody{padding:16px}
+.case-dlg .review{margin-bottom:18px}
+.dlg-hist .timeline{margin-top:12px}
+
+@media (max-width:900px){
+  .review .st-pick{width:100%}
+  .case-dlg #dlgBody{padding:12px}
+}

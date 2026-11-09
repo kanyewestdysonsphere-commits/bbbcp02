@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEGALCONSULT — the blueprint, objectively</title>
+<style>
+  :root{--paper:#f1ebe0;--ink:#17130f;--mute:#7b7166;--orange:#e8731f;--green:#2f7d55;
+        --mono:ui-monospace,"SF Mono",Menlo,monospace;--serif:Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--serif)}
+  main{max-width:1320px;margin:0 auto;padding:44px 32px 100px}
+  h1{font:400 40px/1 var(--serif);letter-spacing:.06em;margin:0}
+  h2{font:400 24px/1.1 var(--serif);margin:56px 0 10px;border-top:1px solid var(--ink);padding-top:12px}
+  .k{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .plan{background:#fbf7f0;border:1px solid #d7cdbf;margin-top:18px}
+  .plan svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font:12px var(--mono)}
+  .legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .col h3{font:700 12px var(--mono);letter-spacing:.14em;margin:0 0 8px;padding:6px 8px;background:var(--ink);color:var(--paper)}
+  .col ol{margin:0;padding-left:18px}.col li{margin:0 0 9px}
+  .tag{font:10px var(--mono);padding:1px 5px;border-radius:2px;margin-right:4px;vertical-align:1px}
+  .m{background:var(--green);color:#fff}.r{background:var(--orange);color:#fff}
+  .duo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:start}
+  .fig{background:#fbf7f0;border:1px solid #d7cdbf}.fig svg{display:block;width:100%;height:auto}
+  .cap{font:12px var(--mono);color:var(--mute);margin-top:6px}
+  table{border-collapse:collapse;width:100%;font:13px var(--mono)}
+  td,th{border-bottom:1px solid #d4cabb;padding:7px 8px;text-align:left}
+</style>
+</head>
+<body>
+<main>
+  <h1>THE BLUEPRINT</h1>
+  <div class="k">Untitled-5 · 1440 × 900 · read from your vector file, measured · <span class="tag m">measured</span> = in the file · <span class="tag r">reading</span> = my interpretation</div>
+
+  <div class="plan"><svg id="plan" viewBox="0 0 1440 900"></svg></div>
+  <div class="legend">
+    <span><i style="background:#e8731f55"></i>spine / corridor</span>
+    <span><i style="background:#17130f22"></i>left mass: setback profile</span>
+    <span><i style="background:#2f7d5533"></i>right: descending stair</span>
+    <span><i style="background:none;border:1px dashed #7b7166"></i>9 px module (u)</span>
+    <span style="color:var(--orange)">8u</span> = landing line / riser length in modules
+  </div>
+
+  <h2>What · How · Why</h2>
+  <div class="cols">
+    <div class="col"><h3>WHAT IT IS</h3><ol>
+      <li><span class="tag m">measured</span>A <b>vertical spine</b>: two rails at x 684 and 726.6 (43 px apart), with three hairlines inside. It runs the full height, 15 px left of centre.</li>
+      <li><span class="tag m">measured</span><b>Left: 7 steps</b> that move outward going down (x 612 → 252), then come back in at the base (252 → 657).</li>
+      <li><span class="tag m">measured</span><b>Right: 5 steps</b> that only descend outward (x 729 → 1395).</li>
+      <li><span class="tag m">measured</span>Every line is <b>doubled</b>: weight 2.4, partner line 6.6 below.</li>
+      <li><span class="tag m">measured</span>Two rooms are named: <b>CORIDOR</b> on the spine, <b>RECEPTIE</b> top right.</li>
+    </ol></div>
+    <div class="col"><h3>HOW IT'S BUILT</h3><ol>
+      <li><span class="tag m">measured</span><b>One module: 9 px.</b> 137 of 171 coordinates land exactly on it. Every one that misses is a partner line (+6.6) or a spine hairline.</li>
+      <li><span class="tag m">measured</span>The steps are <b>irregular on purpose</b>. Left landing lines run 8 · 8 · 25 · 14 · 25 · 14 · 31u; right ones 7 · 5 · 13 · 30 · 20u. No two flights repeat.</li>
+      <li><span class="tag m">measured</span>The lines are rectangles, not strokes: 57 rects. They translate 1:1 into CSS and SVG.</li>
+      <li><span class="tag r">reading</span>On a phone the module halves (9 → 4.5) and the spine stays. The two sides stack as flights above and below each other.</li>
+    </ol></div>
+    <div class="col"><h3>WHY IT READS "LAW FIRM"</h3><ol>
+      <li><span class="tag r">reading</span><b>The left side is half a setback tower.</b> Mirror it across the spine and you get the 1920s–30s deco skyscraper silhouette: narrow top, wide body, a recess at the base. Courthouses, banks and city halls of that era used it to say permanence and authority. See fig. A.</li>
+      <li><span class="tag r">reading</span><b>The spine is the core.</b> In a deco building the corridor and lift core sit in the centre and every room comes off it. That's your navigation.</li>
+      <li><span class="tag r">reading</span><b>The right side is the approach.</b> You come in at reception (top right) and walk down a flight. That's a client's path through the firm.</li>
+      <li><span class="tag r">reading</span><b>Where the building becomes the interior:</b> the double line is both a wall in elevation and a brass strip set into marble flooring. Deco lobby floors are made exactly this way. See fig. B.</li>
+    </ol></div>
+  </div>
+
+  <h2>Figures</h2>
+  <div class="duo">
+    <div><div class="fig"><svg id="figA" viewBox="160 60 1100 860"></svg></div><div class="cap">A · left profile mirrored across the spine = a setback tower</div></div>
+    <div><div class="fig"><svg id="figB" viewBox="0 0 400 300"></svg></div><div class="cap">B · the same double line, read as a brass inlay in a marble floor (plan)</div></div>
+    <div><div class="fig"><svg id="figC" viewBox="0 0 400 300"></svg></div><div class="cap">C · the two profiles: left builds a mass, right makes a path</div></div>
+  </div>
+
+  <h2>Measures</h2>
+  <table>
+    <tr><th>element</th><th>value</th><th>in modules</th></tr>
+    <tr><td>canvas</td><td>1440 × 900</td><td>160 × 100u</td></tr>
+    <tr><td>spine (rail to rail)</td><td>684 → 726.6</td><td>≈ 4.7u (outer) · inner hairlines 690.8 / 717.8 = 3u apart</td></tr>
+    <tr><td>line weight · double gap</td><td>2.4 · 6.6</td><td>—</td></tr>
+    <tr><td>left flight, landing line</td><td>72 · 72 · 225 · 126 · 225 · 126 · 279</td><td>8 · 8 · 25 · 14 · 25 · 14 · 31</td></tr>
+    <tr><td>left flight, riser</td><td>72 · 261 · 45 · 99 · 72 · 63</td><td>8 · 29 · 5 · 11 · 8 · 7</td></tr>
+    <tr><td>right flight, landing line</td><td>63 · 45 · 117 · 270 · 180</td><td>7 · 5 · 13 · 30 · 20</td></tr>
+    <tr><td>right flight, riser</td><td>72 · 234 · 72 · 54 · 36</td><td>8 · 26 · 8 · 6 · 4</td></tr>
+    <tr><td>widest point, left</td><td>x 252 at y 603–675</td><td>28u from the edge</td></tr>
+    <tr><td>lowest step, right</td><td>y 864, out to x 1395</td><td>runs off the canvas</td></tr>
+  </table>
+</main>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+const RECTS=[[684.0,27.0,2.4,774.0,"g"],[726.6,18.0,2.4,774.0,"g"],[612.0,126.0,72.0,2.4,"k"],[612.0,132.6,72.0,2.4,"k"],[690.8,-224.0,2.2,827.0,"k"],[681.8,37.0,2.2,854.0,"k"],[609.5,126.0,2.5,72.0,"k"],[603.0,126.0,2.5,72.0,"k"],[540.0,198.0,72.0,2.4,"k"],[540.0,204.6,72.0,2.4,"k"],[537.4,198.0,2.6,261.0,"k"],[530.9,198.0,2.6,261.0,"k"],[459.0,459.0,75.0,2.4,"k"],[459.0,465.6,75.0,2.4,"k"],[465.5,459.0,2.5,45.0,"k"],[459.0,459.0,2.5,45.0,"k"],[342.0,504.0,126.0,2.4,"k"],[342.0,510.6,126.0,2.4,"k"],[339.5,504.0,2.5,99.0,"k"],[332.9,504.0,2.5,99.0,"k"],[717.8,702.0,2.2,243.0,"k"],[729.0,432.0,63.0,2.4,"k"],[729.0,438.6,63.0,2.4,"k"],[792.0,432.0,2.5,72.0,"k"],[798.6,432.0,2.5,72.0,"k"],[792.0,504.0,45.0,2.4,"k"],[792.0,510.6,45.0,2.4,"k"],[837.0,504.0,2.6,234.0,"k"],[843.6,504.0,2.6,234.0,"k"],[837.0,738.0,117.0,2.4,"k"],[837.0,744.6,117.0,2.4,"k"],[945.0,738.0,2.5,72.0,"k"],[951.6,738.0,2.5,72.0,"k"],[945.0,810.0,270.0,2.4,"k"],[945.0,816.6,270.0,2.4,"k"],[1215.0,810.0,2.5,54.0,"k"],[1221.6,810.0,2.5,54.0,"k"],[1215.0,864.0,180.0,2.4,"k"],[1215.0,870.6,171.0,2.4,"k"],[258.5,603.0,2.5,72.0,"k"],[252.0,603.0,2.5,72.0,"k"],[252.0,675.0,126.0,2.4,"k"],[252.0,681.6,126.0,2.4,"k"],[384.6,675.0,2.5,63.0,"k"],[378.1,675.0,2.5,63.0,"k"],[459.0,465.6,225.0,2.4,"k"],[459.0,459.0,225.0,2.4,"k"],[378.0,738.0,279.0,2.4,"k"],[378.0,744.6,279.0,2.4,"k"],[654.5,738.0,2.5,162.0,"k"],[647.9,738.0,2.5,162.0,"k"],[1386.0,864.0,2.5,36.0,"k"],[1392.5,864.0,2.5,36.0,"k"],[783.0,810.0,162.0,2.4,"k"],[783.0,816.6,162.0,2.4,"k"],[252.0,609.6,225.0,2.4,"k"],[252.0,603.0,225.0,2.4,"k"]];
+const LEFT='684,126 612,126 612,198 540,198 540,459 459,459 459,504 342,504 342,603 252,603 252,675 378,675 378,738 657,738 657,900 684,900';
+const RIGHT='729,432 792,432 792,504 837,504 837,738 945,738 945,810 1215,810 1215,864 1395,864 1395,900 729,900';
+
+/* ---- the plan ---- */
+const P=document.getElementById('plan');
+const grid=el('g',{stroke:'#7b7166','stroke-width':.4,opacity:.28},P);
+for(let x=0;x<=1440;x+=9) el('line',{x1:x,y1:0,x2:x,y2:900,opacity:x%90?.45:1},grid);
+for(let y=0;y<=900;y+=9) el('line',{x1:0,y1:y,x2:1440,y2:y,opacity:y%90?.45:1},grid);
+el('polygon',{points:LEFT,fill:'#17130f',opacity:.12},P);
+el('polygon',{points:RIGHT,fill:'#2f7d55',opacity:.2},P);
+el('rect',{x:681.8,y:0,width:47.2,height:900,fill:'#e8731f',opacity:.33},P);
+RECTS.forEach(([x,y,w,h])=>el('rect',{x,y,width:w,height:h,fill:'#17130f'},P));
+const lab=(x,y,t,o={})=>{const e=el('text',Object.assign({x,y,'font-family':'ui-monospace,Menlo,monospace','font-size':13,fill:'#e8731f','font-weight':700},o),P);e.textContent=t;return e;};
+[[648,118,'8u'],[576,190,'8u'],[570,451,'25u'],[405,496,'14u'],[364,595,'25u'],[315,698,'14u'],[517,762,'31u'],
+ [760,424,'7u'],[814,496,'5u'],[895,762,'13u'],[1080,836,'30u'],[1305,890,'20u']].forEach(a=>lab(...a));
+[[590,166,'8u'],[514,330,'29u'],[440,486,'5u'],[316,558,'11u'],[230,644,'8u'],[356,712,'7u'],
+ [806,472,'8u'],[852,620,'26u'],[960,778,'8u'],[1230,842,'6u']].forEach(([x,y,t])=>lab(x,y,t,{'font-size':11,opacity:.8}));
+lab(697,60,'CORIDOR',{fill:'#17130f','font-size':12,transform:'rotate(90 697 60)','letter-spacing':2,'font-weight':400});
+lab(954,22,'RECEPTIE ← entry',{fill:'#17130f','font-size':12,'letter-spacing':2,'font-weight':400});
+lab(160,300,'LEFT · SETBACK MASS',{fill:'#17130f','font-size':12,'letter-spacing':2,'font-weight':400});
+lab(1020,600,'RIGHT · DESCENT',{fill:'#2f7d55','font-size':12,'letter-spacing':2,'font-weight':400});
+/* spine offset from centre */
+el('line',{x1:720,y1:0,x2:720,y2:900,stroke:'#b3261e','stroke-width':1,'stroke-dasharray':'4 5'},P);
+lab(735,890,'canvas centre 720 · spine centre 705 (−15)',{fill:'#b3261e','font-size':11,'font-weight':400});
+
+/* ---- fig A: mirror the left mass across the spine centre ---- */
+const A=document.getElementById('figA');
+el('polygon',{points:LEFT,fill:'#17130f'},A);
+el('polygon',{points:LEFT,fill:'#17130f',opacity:.35,transform:'translate(1410.6 0) scale(-1 1)'},A);
+el('rect',{x:681.8,y:60,width:47.2,height:840,fill:'#e8731f'},A);
+const at=(x,y,t)=>{const e=el('text',{x,y,'font-family':'ui-monospace,Menlo,monospace','font-size':26,fill:'#17130f'},A);e.textContent=t;};
+at(180,110,'your left side'); at(900,110,'its mirror');
+at(760,800,'base recess');
+
+/* ---- fig B: brass inlay in marble, plan view ---- */
+const B=document.getElementById('figB');
+el('rect',{width:400,height:300,fill:'#ece4d6'},B);
+for(let i=0;i<9;i++) el('path',{d:`M${-40+i*55} 0 C${10+i*55} 90 ${-30+i*55} 190 ${30+i*55} 300`,stroke:'#cfc3b0','stroke-width':1,fill:'none'},B);
+el('rect',{x:0,y:180,width:400,height:120,fill:'#16120e'},B);
+const br='#b58a3c';
+[[60,40,8,140],[60,40,120,2.4],[60,46.6,120,2.4],[180,40,2.4,80],[186.6,40,2.4,80],[180,120,160,2.4],[180,126.6,160,2.4],[340,120,2.4,60],[346.6,120,2.4,60],[0,176,400,2.4],[0,182.6,400,2.4]].forEach(([x,y,w,h])=>el('rect',{x,y,width:w,height:h,fill:br},B));
+const bt=el('text',{x:16,y:24,'font-family':'ui-monospace,Menlo,monospace','font-size':11,fill:'#17130f'},B); bt.textContent='cream marble · brass double strip · black marble';
+
+/* ---- fig C: the two profiles, as drawn ---- */
+const C=document.getElementById('figC');
+C.setAttribute('viewBox','200 80 1240 840');
+el('rect',{x:681.8,y:80,width:47.2,height:840,fill:'#e8731f'},C);
+el('polyline',{points:LEFT.split(' ').slice(0,-2).join(' '),fill:'none',stroke:'#17130f','stroke-width':9},C);
+el('polyline',{points:RIGHT.split(' ').slice(0,-2).join(' '),fill:'none',stroke:'#2f7d55','stroke-width':9},C);
+const ct=(x,y,t,c)=>{const e=el('text',{x,y,'font-family':'ui-monospace,Menlo,monospace','font-size':30,fill:c},C);e.textContent=t;};
+ct(220,300,'7 steps: out, then back in','#17130f'); ct(760,380,'5 steps: only down','#2f7d55');
+</script>
+</body>
+</html>

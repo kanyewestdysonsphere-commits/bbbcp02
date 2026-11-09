@@ -1,0 +1,7 @@
+server/data/
+server/.env
+server/.venv/
+03_docs/chat/
+archive/
+*.psd
+*.ai

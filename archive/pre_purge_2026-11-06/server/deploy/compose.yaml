@@ -1,0 +1,78 @@
+# LegalConsult.md production stack: app + Cloudflare Tunnel.
+#
+#   cd /opt/legalconsult && docker compose -f server/deploy/compose.yaml up -d --build
+#
+# No port is published to the host. The app sits on an internal network that only
+# cloudflared shares; cloudflared dials out to Cloudflare. The app has its own
+# egress network for the Claude API.
+#
+# Paths default to the VPS layout and can be overridden for a local test:
+#   LC_APP_ENV     env file for the app     (default /etc/legalconsult/app.env, chmod 600)
+#   LC_TUNNEL_ENV  env file with TUNNEL_TOKEN (default /etc/legalconsult/tunnel.env, chmod 600)
+#   LC_DATA_DIR    host folder for lc.db, admin_key, secret, catalog.json; owned by 10001:10001, chmod 700
+name: legalconsult
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: server/deploy/Dockerfile
+    image: legalconsult-app:${LC_IMAGE_TAG:-current}
+    init: true                      # tini as PID 1: SIGTERM reaches python, zombies reaped
+    stop_grace_period: 35s          # server drains open requests for LC_DRAIN (20 s) on SIGTERM
+    restart: unless-stopped
+    env_file:
+      - ${LC_APP_ENV:-/etc/legalconsult/app.env}
+    environment:                    # container facts; these win over the env file
+      LC_HOST: 0.0.0.0
+      LC_PORT: "8421"
+      LC_NO_DOTENV: "1"
+      LC_DATA: /data
+      LC_SITE: /app/site
+      LC_KB: /app/server/kb/fiscal.json
+      LC_CATALOG: /data/catalog.json      # written by admin price edits, so it lives with the data
+    volumes:
+      - type: bind
+        source: ${LC_DATA_DIR:-/srv/legalconsult/data}
+        target: /data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 1g
+    cpus: 1.5
+    expose: ["8421"]
+    networks: [front, app_egress]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "10" }
+
+  cloudflared:
+    # Pin an exact release; check https://github.com/cloudflare/cloudflared/releases monthly.
+    image: cloudflare/cloudflared:${LC_CLOUDFLARED_TAG:-2025.4.0}
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--loglevel", "warn", "--metrics", "127.0.0.1:20241", "run"]
+    env_file:
+      - ${LC_TUNNEL_ENV:-/etc/legalconsult/tunnel.env}
+    depends_on:
+      app:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    networks: [front, tunnel_egress]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+networks:
+  front:
+    internal: true                  # no route out; app <-> cloudflared only
+  app_egress: {}
+  tunnel_egress: {}

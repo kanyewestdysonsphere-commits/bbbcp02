@@ -1,0 +1,156 @@
+/* page 1 composition, hero to flare. Loads after lc.css. No lamp rules live here; the lamp only needs --slot kept clear. */
+:root{--u:calc(100vw/1440);--edge:max(48px,calc(50vw - 780px));--soft:var(--olive);
+  /* the lamp's slot: columns 6-7 of the 12 at 1440 (x570-870), the full width of the glass pane. Narrows only where the art needs it */
+  --slot:min(max(180px,calc(100vw - 1140px)),max(300px,20.84vw))}
+
+/* ---- header: only over page 1; solid olive; on the cloud pages it stays away unless called by scrolling up ---- */
+.top,.top.solid{background:var(--olive);color:var(--white);border:0;box-shadow:none;transition:transform .2s,visibility .2s}
+.top:not(.show),.top.solid:not(.show){visibility:hidden;transform:translateY(-100%)}
+.top.show,.top.solid.show{visibility:visible;transform:none}
+.cloud,#servicii,#cum{scroll-margin-top:84px}
+
+/* ---- olive block: pre_blend geometry, plus the name beside the mark ---- */
+.olive{left:auto;right:0;top:0;z-index:2;width:calc(342*var(--u));min-height:0;height:calc(369*var(--u));padding:calc(27*var(--u)) calc(36*var(--u));font:calc(22*var(--u))/1.4 var(--text);display:flex;flex-direction:column;align-items:flex-start}
+.olive .brand{display:flex;align-items:flex-start;gap:calc(14*var(--u));margin:0 0 calc(18*var(--u));font:calc(21*var(--u))/1.2 var(--display)}
+.olive .mark{width:calc(81*var(--u));height:calc(108*var(--u));flex:none}
+.olive .name{padding-top:calc(4*var(--u))}
+
+/* ---- hero: locked to his 1440x900 so every layer stays registered ---- */
+@media (min-width:1081px){
+  .hero{min-height:0;aspect-ratio:1440/900}
+  .hero-copy{background:none;border:0;padding:0}
+}
+.hero h1{margin:0}
+/* the veins pass around the title; the patch sits under his stair lines' reach */
+.hero-copy::before{content:"";position:absolute;z-index:-1;inset:calc(-8*var(--u)) calc(40*var(--u)) calc(-8*var(--u)) calc(-12*var(--u));background:var(--white);box-shadow:0 0 14px 10px var(--white)}
+.hero .lead{margin:10px 0 0}
+.ask{display:block;border:0;background:none}
+.hero .ask{background:var(--white);border:1px solid var(--line);z-index:3}
+.ask-row{display:grid;gap:12px}
+.hero .ask textarea{resize:none}
+
+/* ---- fields: refs spec. Label always visible, olive edge, orange focus, message in words ---- */
+.field{display:block;margin:0}
+.fl,.cloud label{display:block;font:400 16px/22px var(--text);color:var(--black);margin:18px 0 6px}
+.fl{margin-top:0}
+input,select,textarea,.hero .ask textarea,.cloud input,.cloud select,.cloud textarea{min-height:56px;padding:14px 16px;border:1px solid var(--olive);border-radius:4px;background:var(--white);color:var(--black);font:18px/1.4 var(--text)}
+input:focus,select:focus,textarea:focus,.hero .ask textarea:focus{outline:2px solid var(--orange);outline-offset:2px}
+[aria-invalid=true],.hero .ask textarea[aria-invalid=true],.cloud [aria-invalid=true]{border:2px solid var(--orange);padding:13px 15px}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230C0805' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center no-repeat}
+.help{margin:8px 0 0;font-size:16px;line-height:22px;color:var(--olive)}
+.ferr{margin:8px 0 0;font-size:16px;line-height:22px;color:var(--black)}
+.ferr::before{content:"! ";font-family:var(--display);color:var(--orange)}
+#heroAsk .btn,#composer .btn[type=submit],#docForm .btn{display:block;width:100%;min-height:56px;padding:0 26px;border:0;border-radius:4px;background:var(--black);color:var(--white);font:400 19px/1 var(--display)}
+#heroAsk .btn:hover,#composer .btn[type=submit]:hover,#docForm .btn:hover{background:var(--olive);color:var(--white)}
+.cloud #composer .row{display:block}
+.btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.linkbtn{min-height:44px}
+.pair{grid-template-columns:1fr}
+
+/* ---- code-block grid: hairlines as separation, nothing else. Full-bleed, broken only by the lamp's slot ---- */
+.trust{padding:0}
+.trust ul{max-width:none;padding:0;margin:0;grid-template-columns:1fr 1fr var(--slot) 1fr 1fr}
+.trust li{padding:22px 26px;background:var(--white);border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:0}
+.trust li:nth-child(1),.trust li:nth-child(3){border-right:1px solid var(--line)}
+.trust li:nth-child(2),.trust li:nth-child(4){border-right:0}
+.trust li:nth-child(1){padding-left:var(--edge)}
+.trust li:nth-child(4){padding-right:var(--edge)}
+
+/* ---- Servicii: Figma-like flat cards: cells of one hairline grid, no radius, no shadow, no fill. Hover inverts. Lead cell holds the heading ---- */
+.rooms{max-width:none;padding:0 var(--edge);grid-template-columns:1fr var(--slot) 1fr;column-gap:0;row-gap:0}
+.rooms .sec-head{grid-column:1;background:var(--black);color:var(--white);border:1px solid var(--black);padding:26px 26px 30px;margin-bottom:-1px}
+.rooms .sec-head h2{font:400 clamp(44px,4.45vw,64px)/1 var(--display)}
+.rooms .sec-head{box-shadow:none}
+.rooms .sec-head .kicker{margin-bottom:12px}
+.room{position:relative;padding:26px 26px 28px;border:1px solid var(--line);background:var(--white);display:grid;grid-template-columns:64px minmax(0,1fr) auto;column-gap:20px;align-items:start}
+.room:nth-child(n+3){margin-top:0}
+.room:nth-of-type(n+3){margin-top:-1px}
+.room:nth-of-type(odd){grid-column:1}.room:nth-of-type(even){grid-column:3}
+.plaque{display:block;grid-column:1;grid-row:1/4;margin:0;padding:0;background:none;color:var(--orange);font:400 40px/1 var(--display)}
+.plaque span{display:block;color:var(--olive);font:400 13px/18px var(--display);letter-spacing:.08em;margin-bottom:2px}
+.room h3{grid-column:2/4;font:400 28px/36px var(--display);margin:0}
+.room h3 a::after{content:"";position:absolute;inset:0}
+.room h3 a:hover{text-decoration:none}
+.room h3 a:focus-visible{outline:0}.room:has(h3 a:focus-visible){outline:2px solid var(--orange);outline-offset:2px;z-index:1}
+.room .cap{display:contents}
+.room .cap>p:not(.plaque){grid-column:2;font-size:18px;line-height:26px;color:var(--olive);margin-top:4px}
+.room .go{grid-column:3;grid-row:2/4;align-self:end;color:var(--orange);font:400 28px/1 var(--display)}
+.room:hover{background:var(--black);color:var(--white)}
+.room:hover .cap>p:not(.plaque),.room:hover .plaque span{color:var(--white)}
+
+/* ---- Cum funcționează: the white-box idea of Termenele următoare: heading box, ruled list, small link box ---- */
+.box{background:var(--white);border:1px solid var(--line)}
+.stair{padding:0}
+.stair .lane{max-width:none;padding-left:var(--edge);padding-right:var(--edge)}
+.stair .sec-head{background:var(--white);border:1px solid var(--line);padding:22px 26px 26px;text-align:center}
+.stair .sec-head .kicker{margin-bottom:8px}
+.stair .sec-head .kicker span{display:block;margin:0 0 2px}
+.steps{border:1px solid var(--line)}
+.steps li{grid-template-columns:64px minmax(0,1fr);gap:20px;padding:22px 26px;border-bottom:1px solid var(--grey);align-items:start}
+.steps .n{font:400 40px/1 var(--display)}
+.steps h3{font:400 24px/1.2 var(--display)}
+.steps p{font-size:18px;line-height:26px;color:var(--olive)}
+.more{display:block;background:var(--white);border:1px solid var(--line);text-align:center;font:400 19px/54px var(--display);min-height:56px;text-decoration:none;color:var(--black)}
+.more:hover{background:var(--black);color:var(--white)}
+.m-slab,.m-strip{display:block;max-width:none;margin:0;border:0;flex:none}
+.m-slab{width:277px;height:432px}.m-strip{width:189px;height:683px}
+.marbles{display:contents}
+
+/* ---- flare: the run ends in fire, no dead white ---- */
+.flare{height:auto;min-height:0;aspect-ratio:1440/560;margin-top:calc(-250*var(--u))}
+
+/* ---- stacked: olive block first, then the question, then the building ---- */
+@media (max-width:1080px){
+  .olive{display:grid;position:relative;order:0;width:auto;height:auto;padding:18px var(--gutter) 14px;font-size:20px;grid-template-columns:1fr 1fr;column-gap:16px;align-items:center}
+  .olive .brand{grid-column:1/-1;align-items:center;gap:14px;font-size:22px;margin:0 0 8px}
+  .olive .mark{width:54px;height:72px}.olive .name{padding:0}
+  .olive a:not(.brand){display:flex;align-items:center;min-height:44px}
+  .hero .ask{position:relative;order:1;width:auto;max-width:640px;left:auto;right:auto;top:auto;bottom:auto;margin:0 var(--gutter) 18px;padding:16px}
+  .hero-copy{margin:24px var(--gutter) 16px;padding:0;background:none;border:0;max-width:640px;order:0}
+  .hero-copy::before{inset:-4px;box-shadow:0 0 10px 6px var(--white)}
+  .hero .stage{order:2}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .trust li,.trust li:nth-child(1),.trust li:nth-child(4){grid-column:auto!important;padding:16px var(--gutter) 18px;background:var(--white);margin-top:-1px}
+  .trust li:nth-child(odd){border-right:1px solid var(--line)}.trust li:nth-child(even){border-right:0}
+  .rooms{grid-template-columns:1fr}
+  .room:nth-of-type(n){grid-column:1;margin-top:-1px}
+  .rooms .sec-head{grid-column:1}
+  .stair .lane{display:flex;flex-direction:column;gap:0}
+  .stair .sec-head{margin-bottom:-1px}
+  .marbles{display:block;position:relative;order:3;height:760px;margin:18px calc(-1*var(--edge)) 0;padding:0;background:var(--white);border-block:1px solid var(--line)}
+  .marbles .m-strip{position:absolute;left:0;top:0}
+  .marbles .m-slab{position:absolute;right:0;top:310px}
+  .cum-l,.cum-r{display:flex;flex-direction:column;gap:0}
+  .more{margin-top:-1px}
+  .flare{aspect-ratio:940/560;margin-top:0}
+}
+@media (max-width:760px){
+  :root{--edge:var(--gutter)}
+  input,select,textarea{font-size:17px}
+  .hero h1{font-size:36px;line-height:1.08}
+  .trust ul{grid-template-columns:1fr}
+  .trust li:nth-child(n){border-right:0}
+  .steps li{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 16px 18px}
+  .steps .n{font-size:34px}
+  .room{grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px;padding:18px 16px 20px}
+  .room h3{font-size:25px;line-height:32px}
+  .plaque{font-size:32px}
+  .rooms .sec-head{padding:18px 16px 22px}
+}
+/* A: reception. Title free on the white, the question sits under the olive block, on his y432 line. Art right of the lamp, per refs spec. */
+@media (min-width:1081px){
+  .hero-copy{left:calc(48*var(--u));top:calc(34*var(--u));width:calc(490*var(--u));z-index:2}
+  .hero h1{font:400 calc(58*var(--u))/1.05 var(--display)}
+  .hero .lead{font-size:calc(24*var(--u));margin-top:calc(20*var(--u))}
+  .hero .ask{position:absolute;left:calc(891*var(--u));right:calc(48*var(--u));top:calc(432*var(--u));padding:calc(22*var(--u)) calc(24*var(--u))}
+  .stair .lane{display:grid;grid-template-columns:calc((100% - var(--slot))/2) var(--slot) minmax(0,1fr)}
+  .cum-r{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .cum-r .sec-head{width:74%}.cum-r .steps{width:100%}.cum-r .more{width:320px}
+  .marbles{display:block;position:relative;grid-area:1/3;height:791px}
+  .marbles .m-slab{position:absolute;left:0;top:0}
+  .marbles .m-strip{position:absolute;left:301px;top:108px}
+}
+@media (min-width:1081px) and (max-width:1250px){
+  .marbles{height:760px}.marbles .m-strip{left:0;top:0}.marbles .m-slab{left:83px;top:310px}
+}
+.corridor{padding:88px 0 96px}

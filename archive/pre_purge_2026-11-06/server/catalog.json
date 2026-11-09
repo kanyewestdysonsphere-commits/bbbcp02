@@ -1,0 +1,137 @@
+{
+ "note": "Catalogul serviciilor. Îl editează proprietarul, de mână. Prețurile sunt goale: \"price_label\": \"[—]\" și \"price\": null până le stabiliți. Un preț fix: \"price\": 300, \"price_label\": \"300 MDL\". Câmpuri: id (unic, a-z 0-9 -), title, country MD|RO|MD+RO, for firma|persoana|ambele, price_label, price (număr sau null), what_you_get, free (true/false). Serverul recitește fișierul când se schimbă; o intrare greșită e ignorată și apare în log.",
+ "currency_md": "MDL",
+ "currency_ro": "RON",
+ "items": [
+  {
+   "id": "intrebare-ai",
+   "title": "Primul răspuns la întrebarea fiscală",
+   "country": "MD+RO",
+   "for": "ambele",
+   "price_label": "Gratuit",
+   "price": 0,
+   "free": true,
+   "what_you_get": "Un răspuns clar, cu sursa: ce e problema, care e termenul, ce acte păstrați. Un consultant îl validează."
+  },
+  {
+   "id": "calendar-termene",
+   "title": "Calendarul termenelor",
+   "country": "MD+RO",
+   "for": "ambele",
+   "price_label": "Gratuit",
+   "price": 0,
+   "free": true,
+   "what_you_get": "Termenele declarațiilor și plăților care vă privesc, într-un singur loc."
+  },
+  {
+   "id": "consultatie",
+   "title": "Consultație cu un consultant",
+   "country": "MD+RO",
+   "for": "ambele",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Un consultant uman analizează situația dvs. și vă spune în scris ce aveți de făcut."
+  },
+  {
+   "id": "md-cet18",
+   "title": "Declarația CET18, depusă pentru dvs.",
+   "country": "MD",
+   "for": "persoana",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Pregătim și depunem declarația CET18 la SFS, cu împuternicirea dvs., și vă trimitem confirmarea."
+  },
+  {
+   "id": "ro-d212",
+   "title": "Declarația unică D212, depusă pentru dvs.",
+   "country": "RO",
+   "for": "persoana",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Pregătim și depunem Declarația unică D212 prin SPV, cu împuternicirea dvs., și vă trimitem recipisa."
+  },
+  {
+   "id": "declaratie-firma",
+   "title": "O declarație a firmei, depusă pentru dvs.",
+   "country": "MD+RO",
+   "for": "firma",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Pregătim și depunem o declarație a firmei (de exemplu D300, D101, TVA12, VEN12), cu împuternicire, și vă trimitem confirmarea."
+  },
+  {
+   "id": "md-tva-inreg",
+   "title": "Înregistrarea ca plătitor de TVA (MD)",
+   "country": "MD",
+   "for": "firma",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Verificăm dacă trebuie, pregătim cererea și o depunem la SFS."
+  },
+  {
+   "id": "ro-tva-inreg",
+   "title": "Înregistrarea în scopuri de TVA (RO)",
+   "country": "RO",
+   "for": "firma",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Verificăm dacă trebuie, pregătim cererea și o depunem la ANAF."
+  },
+  {
+   "id": "md-efactura",
+   "title": "Configurarea e-Factura (MD)",
+   "country": "MD",
+   "for": "firma",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Configurăm accesul la SIA e-Factura și emitem cu dvs. prima factură."
+  },
+  {
+   "id": "ro-efactura",
+   "title": "Configurarea RO e-Factura",
+   "country": "RO",
+   "for": "firma",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Configurăm accesul în SPV și RO e-Factura și verificăm cu dvs. prima factură trimisă."
+  },
+  {
+   "id": "raspuns-notificare",
+   "title": "Răspuns la o notificare ANAF / SFS",
+   "country": "MD+RO",
+   "for": "ambele",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Citim notificarea, vă spunem ce înseamnă și redactăm răspunsul către autoritate."
+  },
+  {
+   "id": "imputernicire",
+   "title": "Împuternicirea (mandatul) pentru SPV / Cabinetul SFS",
+   "country": "MD+RO",
+   "for": "ambele",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Pregătim împuternicirea și o înregistrăm, ca să putem depune declarațiile pentru dvs."
+  },
+  {
+   "id": "contabilitate-lunara",
+   "title": "Contabilitate lunară (abonament)",
+   "country": "MD+RO",
+   "for": "firma",
+   "price_label": "[—]",
+   "price": null,
+   "free": false,
+   "what_you_get": "Ținem evidența lunară, calculăm salariile și depunem declarațiile lunare ale firmei."
+  }
+ ]
+}

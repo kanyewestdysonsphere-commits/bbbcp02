@@ -1,0 +1,9 @@
+[Unit]
+Description=LegalConsult health check (ping dead-man switch)
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/legalconsult/server/ops/healthcheck.sh
+Nice=10

@@ -1,0 +1,39 @@
+# Cloudflare Tunnel — LOCALLY-MANAGED variant (optional).
+#
+# Default path in the RUNBOOK is a dashboard-managed tunnel: you paste only a
+# TUNNEL_TOKEN into /etc/legalconsult/tunnel.env and set the routes below in the
+# dashboard instead (Public Hostname → Service http://app:8421). Use this file only if
+# you prefer the routes in a file:
+#
+#   cloudflared tunnel login                      # once, on any machine; company account
+#   cloudflared tunnel create lc-prod             # prints the tunnel UUID + writes <UUID>.json
+#   cloudflared tunnel route dns lc-prod legalconsult.md
+#   cloudflared tunnel route dns lc-prod www.legalconsult.md
+#
+# Then on the VPS: /etc/legalconsult/cloudflared/config.yml (this file) and
+# /etc/legalconsult/cloudflared/<UUID>.json (chmod 600), mounted read-only into the
+# cloudflared container at /etc/cloudflared, with command:
+#   ["tunnel", "--config", "/etc/cloudflared/config.yml", "run"]
+
+tunnel: 00000000-0000-0000-0000-000000000000          # <UUID>
+credentials-file: /etc/cloudflared/00000000-0000-0000-0000-000000000000.json
+no-autoupdate: true
+loglevel: warn
+metrics: 127.0.0.1:20241
+
+originRequest:
+  connectTimeout: 10s
+  keepAliveTimeout: 90s
+  noHappyEyeballs: true
+
+ingress:
+  - hostname: legalconsult.md
+    service: http://app:8421
+    originRequest:
+      httpHostHeader: legalconsult.md
+  - hostname: www.legalconsult.md
+    service: http://app:8421
+    originRequest:
+      httpHostHeader: www.legalconsult.md
+  # Anything else: 404, never the app.
+  - service: http_status:404

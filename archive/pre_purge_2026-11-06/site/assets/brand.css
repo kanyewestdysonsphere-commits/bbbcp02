@@ -1,0 +1,10 @@
+/* LegalConsult.md — brand mark in the chrome (owned by the brand pass; lc.css/state.css untouched) */
+.brand .lc-mk{display:block;flex:none;width:auto;height:30px}
+.foot .brand .lc-mk{height:34px}
+.rail .brand .lc-mk{height:30px}
+@media (max-width:720px){.top .brand .lc-mk{height:28px}}
+.foot .brand{display:inline-flex;align-items:center;gap:10px}
+
+/* footer on orange: night ink for AA contrast (white was 3.0:1) */
+.foot .brand{color:var(--night)}
+.foot .brand small{opacity:1;color:var(--night)}

@@ -1,0 +1,283 @@
+{
+ "note": "Romania entries moved out of kb/fiscal.json on 2026-11-06, his order 'remove romania for now'. Unchanged, can return.",
+ "entries": [
+  {
+   "id": "RO-TVA-COTE",
+   "country": "RO",
+   "domain": "TVA",
+   "title": "Cotele de TVA în România",
+   "text": "Din 1 august 2025, cota standard de TVA este 21% (anterior 19%). Cotele reduse de 5% și 9% au fost înlocuite cu o cotă redusă unică de 11% (de ex. alimente, medicamente, apă, cazare, restaurant). Livrarea de locuințe se taxează, ca regulă, cu 21%. Cota de 9% s-a mai putut aplica tranzitoriu pentru o singură locuință, numai în condițiile Legii 141/2025, art. III; termenul a fost prelungit prin Legea 161/2026 până la 30 septembrie 2026 și a expirat.",
+   "source": {
+    "title": "Codul fiscal (Legea 227/2015), art. 291 alin. (1)-(2), modificat prin Legea 141/2025 art. II și art. III",
+    "url": "https://legislatie.just.ro/public/DetaliiDocument/300022"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Anaf/legislatie/L_141_2025.pdf",
+    "confidence": "medium",
+    "note": "21% și 11% confirmate (Legea 141/2025, în vigoare 28.07.2025, cote din 01.08.2025). Adăugat: regimul tranzitoriu 9% pentru locuințe și prelungirea până la 30.09.2026 prin Legea 161/2026; prelungirea apare doar în surse secundare (contzilla.ro), verificați textul din Monitorul Oficial. Lista exactă a bunurilor la 11% trebuie citită în art. 291 alin. (2) consolidat."
+   }
+  },
+  {
+   "id": "RO-TVA-D300",
+   "country": "RO",
+   "domain": "TVA",
+   "title": "Decontul de TVA (D300)",
+   "deadline": "25 a lunii următoare perioadei fiscale",
+   "text": "Persoanele înregistrate în scopuri de TVA depun decontul D300 până la data de 25 inclusiv a lunii următoare perioadei fiscale. Perioada fiscală este luna. Trimestrul se poate folosi doar dacă cifra de afaceri a anului anterior nu a depășit 100.000 € și nu s-au făcut achiziții intracomunitare de bunuri.",
+   "source": {
+    "title": "Codul fiscal, art. 322 (perioada fiscală) și art. 323 (decontul de taxă)",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/171282"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://legislatie.just.ro/Public/DetaliiDocument/171282",
+    "confidence": "medium",
+    "note": "Termenul de 25 nu s-a schimbat în 2026 (sinteza ANAF Brașov din 21.07.2026 nu menționează modificări). Adăugate condițiile pentru trimestru (art. 322), din cunoștințe anterioare; textul consolidat nu a putut fi citit integral."
+   }
+  },
+  {
+   "id": "RO-TVA-PLAFON",
+   "country": "RO",
+   "domain": "TVA",
+   "title": "Plafonul de scutire TVA pentru întreprinderi mici",
+   "text": "Întreprinderile mici cu cifra de afaceri anuală de cel mult 395.000 lei pot aplica regimul special de scutire de TVA. Plafonul a crescut de la 300.000 lei la 395.000 lei din 1 septembrie 2025 (OG 22/2025). La depășire, regimul normal de taxare se aplică de la data depășirii, inclusiv pe tranzacția care a dus la depășire. Înregistrarea se cere de îndată, cu formularul 700, și este valabilă de la data depășirii.",
+   "source": {
+    "title": "Codul fiscal, art. 310, modificat prin OG 22/2025",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/171282"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "high",
+    "note": "395.000 lei confirmat de ANAF (sinteza 21.07.2026), aplicabil din 01.09.2025 prin OG 22/2025. Corectat: momentul depășirii (regim normal din ziua depășirii, nu din luna următoare) și înregistrarea 'de îndată'."
+   }
+  },
+  {
+   "id": "RO-EFACT",
+   "country": "RO",
+   "domain": "e-Factura",
+   "title": "RO e-Factura: obligații",
+   "deadline": "5 zile lucrătoare de la emitere",
+   "text": "Facturile între firme (B2B) se transmit obligatoriu prin RO e-Factura din 1 ianuarie 2024, iar cele către persoane fizice (B2C) din 1 ianuarie 2025. Factura se transmite în format XML (CIUS-RO). Din 1 ianuarie 2026, termenul este de 5 zile lucrătoare de la data emiterii (anterior 5 zile calendaristice); ziua emiterii nu se numără. Din 2026 se transmit și facturile către clienți nestabiliți, dar înregistrați în scopuri de TVA în România. Persoanele care se identifică fiscal doar prin CNP nu sunt obligate să folosească sistemul (Legea 88/2026), dar pot opta. Netransmiterea se sancționează.",
+   "source": {
+    "title": "OUG 120/2021, art. 10 alin. (7), modificat prin OUG 89/2025; Legea 88/2026",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/310662"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "high",
+    "note": "Corectat: în 2024-2025 termenul era de 5 zile CALENDARISTICE; trecerea la 5 zile lucrătoare se aplică din 01.01.2026 (OUG 89/2025, confirmat de ANAF). Adăugate: clienții nestabiliți înregistrați în RO și scutirea persoanelor identificate prin CNP. ANAF scrie 'OUG nr. 88/2026', portalul legislativ listează 'LEGE 88 29/05/2026'; verificați numărul exact al actului."
+   }
+  },
+  {
+   "id": "RO-SPV",
+   "country": "RO",
+   "domain": "Declarații",
+   "title": "SPV (Spațiul Privat Virtual) ANAF",
+   "text": "SPV este contul online la ANAF: depunere de declarații, mesaje și notificări, acces la RO e-Factura. Persoanele fizice se pot înregistra online cu verificarea identității; firmele accesează serviciile cu certificat digital calificat. Consultantul poate depune în numele clientului pe baza unei împuterniciri.",
+   "source": {
+    "title": "ANAF — Servicii online / Spațiul Privat Virtual",
+    "url": "https://www.anaf.ro/anaf/internet/ANAF/servicii_online/inregistrare_utilizatori"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://www.anaf.ro",
+    "confidence": "medium",
+    "note": "Fără schimbări găsite pentru 2026. Text nemodificat. URL-ul paginii de înregistrare nu a putut fi deschis în această verificare; consultantul să confirme linkul exact."
+   }
+  },
+  {
+   "id": "RO-D212",
+   "country": "RO",
+   "domain": "Declarații",
+   "title": "Declarația unică (D212)",
+   "deadline": "25 mai a anului următor",
+   "text": "Persoanele fizice cu venituri din activități independente (inclusiv PFA), chirii, investiții sau alte surse depun Declarația unică D212 până la 25 mai a anului următor celui în care s-au realizat veniturile. Prin aceeași declarație se stabilesc CAS și CASS, unde e cazul, și se exercită opțiunea pentru sistemul real sau norma de venit.",
+   "source": {
+    "title": "Codul fiscal, art. 120-122 (impozit pe venit) și art. 174 (CASS); ANAF — Declarația unică",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/171282"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "high",
+    "note": "Termenul de 25 mai este confirmat de sinteza ANAF 2026. Adăugată opțiunea sistem real / normă. Numerele de articol sunt citate din memorie; verificați-le."
+   }
+  },
+  {
+   "id": "RO-IMPOZIT-VENIT",
+   "country": "RO",
+   "domain": "Impozit pe venit",
+   "title": "Impozitul pe venit, persoane fizice",
+   "text": "Cota impozitului pe venit pentru persoane fizice este 10%. Dividendele, unele câștiguri și veniturile din alte surse au cote speciale (de ex. 16% din 2026). Contribuțiile sociale sunt CAS (pensie) 25% și CASS (sănătate) 10%. Plafoanele se raportează la salariul minim din 1 ianuarie (4.050 lei pentru 2026). La activități independente, CASS se aplică între minimum 6 și maximum 72 de salarii minime. La chirii, dividende și alte venituri, CASS se aplică pe trepte de 6, 12 sau 24 de salarii minime.",
+   "source": {
+    "title": "Codul fiscal, Titlul IV (art. 64) și Titlul V (art. 138, 156, 170, 174); Legea 141/2025; Legea 239/2025",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/171282"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "medium",
+    "note": "10%/25%/10% confirmate. Adăugat: plafonul maxim CASS pentru activități independente este 72 de salarii minime din 2026 (291.600 lei = 72 x 4.050); salariul minim de referință pentru 2026 este 4.050 lei, deși salariul minim a devenit 4.325 lei din 01.07.2026. Treptele 6/12/24 pentru alte venituri vin din surse secundare."
+   }
+  },
+  {
+   "id": "RO-D112",
+   "country": "RO",
+   "domain": "Salarii",
+   "title": "Declarația 112 (salarii și contribuții)",
+   "deadline": "25 a lunii următoare",
+   "text": "Angajatorii depun lunar Declarația 112 privind impozitul pe venit și contribuțiile sociale pentru salariați, până la data de 25 a lunii următoare celei în care s-au plătit veniturile. Pe salariu se rețin CAS 25%, CASS 10% și impozit 10%; angajatorul datorează contribuția asiguratorie pentru muncă de 2,25%. În 2026, la salariul minim, o sumă lunară este neimpozabilă și scutită de contribuții, dacă sunt îndeplinite condițiile legale: 300 lei în ianuarie-iunie și 200 lei în iulie-decembrie.",
+   "source": {
+    "title": "Codul fiscal, art. 147 (D112), art. 146 alin. (5^6); OUG 89/2025, art. III",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/305817"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "medium",
+    "note": "Termenul de 25 nu s-a schimbat. Adăugată suma neimpozabilă pentru 2026 (300/200 lei, cu plafon de venit brut 4.300/4.600 lei; sursa: ANAF). Contribuția asiguratorie pentru muncă de 2,25% este citată din memorie."
+   }
+  },
+  {
+   "id": "RO-DIVIDENDE",
+   "country": "RO",
+   "domain": "Dividende",
+   "title": "Impozitul pe dividende",
+   "text": "Dividendele distribuite începând cu 1 ianuarie 2026 se impozitează cu 16%. Pentru cele distribuite în 2025 cota a fost 10%. Contează data distribuirii, nu data plății. Impozitul este final și se reține la sursă de firma care plătește dividendele. Persoanele fizice pot datora și CASS pe dividende, prin Declarația unică.",
+   "source": {
+    "title": "Codul fiscal, art. 43 alin. (2) și art. 97 alin. (7), modificate prin Legea 141/2025",
+    "url": "https://static.anaf.ro/static/10/Anaf/legislatie/L_141_2025.pdf"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "high",
+    "note": "16% din 01.01.2026 confirmat de ANAF. Adăugat: data distribuirii decide cota (dividendele distribuite în 2025 și plătite în 2026 rămân la 10%; sursa: fiscalitatea.ro). Cazurile de dividende interimare trebuie verificate în Legea 141/2025, art. VII."
+   }
+  },
+  {
+   "id": "RO-MICRO",
+   "country": "RO",
+   "domain": "Microîntreprinderi",
+   "title": "Impozitul pe veniturile microîntreprinderilor",
+   "text": "Din 1 ianuarie 2026, microîntreprinderile plătesc impozit pe venit cu cota unică de 1%. Cota de 3% a fost eliminată. Plafonul este 100.000 € (250.000 € în 2025), calculat la cifra de afaceri, împreună cu întreprinderile legate. Firma trebuie să aibă cel puțin un salariat. O firmă nou-înființată are 90 de zile de la înregistrare pentru a angaja (din 25.02.2026). Dacă depășește plafonul sau pierde condiția de salariat, firma plătește impozit pe profit din trimestrul respectiv.",
+   "source": {
+    "title": "Codul fiscal, art. 47-52; OUG 89/2025; OUG 8/2026",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/305817"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "high",
+    "note": "Plafonul de 100.000 € și cota de 1% sunt confirmate de ANAF și MF. Adăugate: condiția de salariat, termenul de 90 de zile (OUG 8/2026), calculul plafonului la cifra de afaceri (OUG 8/2026), trecerea la impozit pe profit din trimestrul depășirii. Fraza 'plafonul a scăzut la 100.000 € din 2026, iar cota de 1% se aplică din 2026' era corectă."
+   }
+  },
+  {
+   "id": "RO-PROFIT",
+   "country": "RO",
+   "domain": "Impozit pe profit",
+   "title": "Impozitul pe profit",
+   "text": "Cota impozitului pe profit este 16%. Îl plătesc firmele care nu se încadrează la microîntreprinderi. Firmele mari, cu cifra de afaceri peste 50 milioane €, datorează cel puțin impozitul minim pe cifra de afaceri: 0,5% în 2026 (1% în 2024-2025). Impozitul minim este programat să fie eliminat din 2027.",
+   "source": {
+    "title": "Codul fiscal, art. 17 și art. 18^1; OUG 89/2025",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/305817"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "medium",
+    "note": "16% confirmat. Adăugat impozitul minim pe cifra de afaceri (IMCA): 0,5% în 2026, eliminat din 2027 conform OUG 89/2025 (surse secundare: smartbill.ro, accace.ro). Pragul de 50 mil. € este citat din memorie."
+   }
+  },
+  {
+   "id": "RO-ETRANSPORT",
+   "country": "RO",
+   "domain": "Altele",
+   "title": "RO e-Transport (cod UIT)",
+   "deadline": "înainte de începerea transportului (cel mult 3 zile calendaristice înainte)",
+   "text": "Prin RO e-Transport se declară transporturile rutiere de bunuri cu risc fiscal ridicat pe teritoriul României și transporturile internaționale (achiziții și livrări intracomunitare, import, export, tranzit). Vehiculul trebuie să aibă masa maximă autorizată de cel puțin 2,5 t, iar transportul trebuie să depășească 500 kg sau 10.000 lei pentru cel puțin un tip de bun. Declarația generează codul UIT, care însoțește transportul. Ea se face cu cel mult 3 zile calendaristice înainte de începerea transportului și cel târziu înainte de punerea în mișcare sau de intrarea în țară. UIT-ul este valabil, ca regulă, 5 zile calendaristice (15 zile pentru achiziții intracomunitare). Nedeclararea se sancționează cu amenzi mari și, uneori, cu confiscarea bunurilor.",
+   "source": {
+    "title": "OUG 41/2022 privind RO e-Transport, cu modificările ulterioare",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/259048"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://contabilul.manager.ro/a/29848/ro-e-transport-explicat-codul-uit-lista-bunurilor-cu-risc-fiscal-obligatii-si-exceptii.html",
+    "confidence": "medium",
+    "note": "Intrare nouă. Pragurile, termenul de 3 zile și valabilitatea UIT provin dintr-o sursă secundară (contabilul.manager.ro) și din fragmente de pe portalul legislativ. Cuantumurile amenzilor nu sunt indicate, fiindcă sursele se contrazic. Verificați forma consolidată a OUG 41/2022."
+   }
+  },
+  {
+   "id": "RO-PFA-NORMA",
+   "country": "RO",
+   "domain": "Impozit pe venit",
+   "title": "PFA: normă de venit sau sistem real",
+   "deadline": "opțiunea prin D212, până la 25 mai",
+   "text": "PFA poate fi impus la normă de venit doar dacă activitatea e în nomenclatorul pentru norme și dacă venitul brut din anul anterior nu a depășit 25.000 €. Profesiile liberale nu pot fi impuse la normă. La depășire, din anul următor se trece obligatoriu la sistemul real. În sistemul real, impozitul este 10% din venitul net (venituri minus cheltuieli deductibile). Opțiunea pentru sistemul real se face prin Declarația unică și este obligatorie 2 ani. Din 2026, norma nu poate fi mai mică de 12 salarii minime (4.050 lei x 12). CAS și CASS se datorează în ambele sisteme, după plafoane.",
+   "source": {
+    "title": "Codul fiscal, art. 68-69^1; OUG 89/2025",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/171282"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "medium",
+    "note": "Intrare nouă. Minimul normei de 12 salarii minime (OUG 89/2025) este confirmat de ANAF. Plafonul de 25.000 €, excluderea profesiilor liberale și blocarea opțiunii 2 ani provin din surse secundare (contzilla, fiscalitatea, contapp)."
+   }
+  },
+  {
+   "id": "RO-CASS-CHIRII",
+   "country": "RO",
+   "domain": "Impozit pe venit",
+   "title": "Chirii: impozit și CASS (România)",
+   "deadline": "D212 până la 25 mai a anului următor",
+   "text": "Venitul net din chirii este venitul brut minus o cotă forfetară de 20%. Impozitul este 10% din venitul net. Pentru CASS (10%), venitul net din chirii se adună cu alte venituri din afara salariului (dividende, dobânzi etc.). Baza CASS este de 6, 12 sau 24 de salarii minime, după treapta atinsă (în 2026, cu salariul minim de 4.050 lei: 24.300 / 48.600 / 97.200 lei). Sub 6 salarii minime nu se datorează CASS pe aceste venituri. Închirierea în scop turistic are reguli separate: cheltuieli forfetare de 30%, iar de la peste 7 camere se încadrează la activități independente.",
+   "source": {
+    "title": "Codul fiscal, art. 84 (cedarea folosinței bunurilor) și art. 170 (CASS); Legea 239/2025",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/171282"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Timisoara/Timis/Material chirii 2026 aprilie.pdf",
+    "confidence": "medium",
+    "note": "Intrare nouă. Regimul turistic (30%, pragul de 7 camere) este confirmat de sinteza ANAF 2026. Cota forfetară de 20% și treptele CASS 6/12/24 provin din surse secundare. Materialul ANAF Timiș din aprilie 2026 nu a fost citit integral."
+   }
+  },
+  {
+   "id": "RO-D101",
+   "country": "RO",
+   "domain": "Impozit pe profit",
+   "title": "Impozitul pe profit: D100 și D101",
+   "deadline": "D100: 25 a lunii următoare trimestrului; D101: 25 iunie a anului următor",
+   "text": "Plătitorii de impozit pe profit declară și plătesc trimestrial impozitul prin D100, până la 25 a lunii următoare trimestrului. Declarația anuală D101 se depune, iar impozitul se regularizează, până la 25 iunie inclusiv a anului următor. Firmele cu an fiscal modificat depun D101 până la 25 a lunii a șasea de la încheierea anului. Există și sistemul cu plăți anticipate trimestriale, pe bază de opțiune.",
+   "source": {
+    "title": "Codul fiscal, art. 41 și art. 42, modificate prin OUG 8/2026",
+    "url": "https://legislatie.just.ro/Public/DetaliiDocument/171282"
+   },
+   "verified": false,
+   "checked": {
+    "date": "2026-11-05",
+    "against": "https://static.anaf.ro/static/10/Brasov/Brasov/modificari_fiscale_2026.pdf",
+    "confidence": "high",
+    "note": "Intrare nouă. Termenul de 25 iunie pentru D101 este confirmat de ANAF (art. 42, OUG 8/2026, din anul fiscal 2026)."
+   }
+  }
+ ]
+}

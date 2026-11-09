@@ -1,0 +1,12 @@
+const {chromium}=require('playwright-core');
+(async()=>{const b=await chromium.launch({channel:'chrome'});const [base,w,out]=process.argv.slice(2);
+const c=await b.newContext({viewport:{width:+w,height:844},isMobile:+w<500,deviceScaleFactor:+w<500?2:1});const p=await c.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto(base+'/index.html#agent');await p.waitForTimeout(500);
+await p.fill('#q','Trebuie să depun CET18?');await p.press('#q','Enter');await p.waitForTimeout(1000);
+await p.locator('#quick button').first().click();await p.waitForTimeout(1500);
+await p.locator('#agent').screenshot({path:out});
+await p.click('.msg.ai [data-a=offer]');await p.waitForTimeout(500);
+console.log((await p.locator('.msg.sys').last().innerText()));
+console.log('nb:',await p.textContent('#nextBar'));
+console.log(errs);await b.close();})();

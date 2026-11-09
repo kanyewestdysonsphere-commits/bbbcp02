@@ -1,0 +1,3 @@
+const {chromium}=require('playwright-core');(async()=>{const b=await chromium.launch({channel:'chrome'});const p=await b.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));
+await p.goto('http://127.0.0.1:8420/index.html');await p.fill('#q','e-Factura');await p.press('#q','Enter');await p.waitForTimeout(900);await p.locator('#quick button').first().click();await p.waitForSelector('.msg.ai .src');
+console.log((await p.locator('.msg.ai').last().innerText()).slice(0,160));const a=await b.newPage();a.on('pageerror',x=>e.push(x.message));await a.goto('http://127.0.0.1:8420/admin.html');await a.waitForTimeout(500);console.log('static admin queue',await a.locator('.review').count());console.log('ERR',e);await b.close();})();

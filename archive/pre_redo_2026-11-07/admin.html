@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cabinet de administrare — LegalConsult.md</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/mark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/lc.css?13">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Administrare</a>
+    <nav aria-label="Administrare">
+      <a class="on" href="#revizuire">De revizuit <span id="ctRev">—</span></a>
+      <a href="#solicitari">Solicitări</a><a href="#autonomie">Autonomie AI</a><a href="#baza">Baza de cunoștințe</a>
+      <a href="#reguli">Reguli agent</a><a href="#setari">Notificări</a><a href="#clienti">Clienți și plăți</a>
+    </nav>
+    <div class="who">[Nume consultant]</div>
+  </aside>
+  <main class="main">
+    <div class="top-row"><h1>Cabinet de administrare</h1><span class="st new" id="modeTag">Prototip</span><button type="button" class="btn sm" id="logout" hidden>Ieșire</button></div>
+    <div class="banner" id="netBanner" role="alert" hidden></div>
+    <div class="kpis" id="kpis">
+      <div><b data-k="rev">—</b><span>De revizuit</span></div><div><b data-k="sens">—</b><span>Sensibile</span></div><div><b data-k="today">—</b><span>Azi</span></div>
+    </div>
+    <section class="panel" id="revizuire">
+      <header>Răspunsuri și documente de revizuit</header>
+      <div class="body" id="queue"><p class="muted">Se încarcă…</p></div>
+    </section>
+    <div class="grid2">
+      <section class="panel" id="solicitari">
+        <header>Toate solicitările</header>
+        <table class="rows"><thead><tr><th>Nr.</th><th>Beneficiar</th><th>Subiect</th><th>Statut</th><th></th></tr></thead><tbody id="allRows"></tbody></table>
+      </section>
+      <section class="panel" id="autonomie">
+        <header>Autonomie AI</header>
+        <div class="body"><table class="rows"><tbody id="auto"></tbody></table></div>
+      </section>
+    </div>
+    <section class="panel" id="baza">
+      <header>Baza de cunoștințe</header>
+      <div class="body">
+        <div class="kpis" id="kbStats"><div><b>[—]</b><span>Verificate</span></div><div><b>[—]</b><span>De verificat</span></div></div>
+        <form class="kb-form" id="kbForm">
+          <label>Categorie<select id="kbCat"></select></label>
+          <label class="w">Titlu<input id="kbTitle" maxlength="200" required></label>
+          <label class="w">Fișier text (.txt, .md)<input id="kbFile" type="file" accept=".txt,.md,text/plain"></label>
+          <label class="w">Text<textarea id="kbText" rows="6" required></textarea></label>
+          <label class="w">Adresa sursei<input id="kbSrc" maxlength="500"></label>
+          <div class="w"><button class="btn sm" id="kbSave" type="submit">Adaugă în bază</button></div>
+        </form>
+        <p class="q-note" id="kbNote" role="status"></p>
+        <table class="rows"><thead><tr><th>Document</th><th>Tip</th><th></th></tr></thead><tbody id="kbList"></tbody></table>
+        <p class="mono muted">Informațiile private ale clienților nu intră aici.</p>
+      </div>
+    </section>
+    <div class="grid2">
+      <section class="panel" id="reguli">
+        <header>Reguli agent</header>
+        <div class="body">
+          <form class="row" id="ruleForm"><label class="sr" for="ruleText">Regulă nouă</label><input id="ruleText" maxlength="300" style="flex:1 1 220px"><button class="btn sm" type="submit">Adaugă</button></form>
+          <table class="rows"><tbody id="ruleRows"></tbody></table>
+        </div>
+      </section>
+      <section class="panel" id="setari">
+        <header>Notificări și verificare</header>
+        <form class="body kb-form" id="polForm">
+          <label class="w">E-mail pentru notificări<input id="polMail" type="email" maxlength="254" autocomplete="off"></label>
+          <label class="w">Verificarea bazei, în zile (0 = fără interval)<input id="polDays" type="number" min="0" max="3650" step="1"></label>
+          <div class="w"><button class="btn sm" type="submit">Salvează</button></div>
+        </form>
+        <p class="q-note" id="polNote" role="status"></p>
+      </section>
+    </div>
+    <section class="panel" id="clienti">
+      <header>Clienți și plăți</header>
+      <table class="rows"><thead><tr><th>Client</th><th>Solicitări</th><th>În lucru</th><th>Achitate</th><th>Ultima activitate</th></tr></thead><tbody id="clientRows"></tbody></table>
+      <div class="body" id="clientBox" hidden></div>
+    </section>
+  </main>
+</div>
+<nav class="tabs-m" aria-label="Administrare mobil">
+  <a class="on" href="#revizuire">Revizuire</a><a href="#solicitari">Solicitări</a><a href="#baza">Baza</a><a href="#autonomie">AI</a><a href="#reguli">Reguli</a><a href="#clienti">Clienți</a>
+</nav>
+<dialog class="case-dlg" id="caseDlg" aria-labelledby="dlgTitle">
+  <div class="dlg-top"><b id="dlgTitle">Caz</b><button type="button" class="btn sm" data-close>Închide</button></div>
+  <div id="dlgBody"></div>
+</dialog>
+<script src="assets/api-config.js"></script>
+<script src="assets/store.js?2"></script>
+<script src="assets/admin.js?5"></script>
+</body>
+</html>

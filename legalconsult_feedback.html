@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEGALCONSULT — feedback, shown</title>
+<style>
+  :root{--paper:#f4efe6;--ink:#17130f;--mute:#7b7166;--orange:#e8731f;--green:#2f7d55;--night:#0c0a08;
+        --mono:ui-monospace,"SF Mono",Menlo,monospace;--serif:Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 var(--serif)}
+  main{max-width:1320px;margin:0 auto;padding:48px 32px 120px}
+  h1{font:400 44px/1 var(--serif);letter-spacing:.06em;margin:0}
+  h2{font:400 26px/1.1 var(--serif);margin:72px 0 6px;border-top:1px solid var(--ink);padding-top:14px}
+  .k{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .row{display:grid;gap:24px}
+  .r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}.r4{grid-template-columns:repeat(4,1fr)}
+  .fig{position:relative;background:#fff;border:1px solid #d9d0c3}
+  .fig img{display:block;width:100%;height:auto}
+  .pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+       background:var(--orange);color:#fff;font:700 13px/26px var(--mono);text-align:center;
+       box-shadow:0 0 0 3px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.35)}
+  .pin.g{background:var(--green)}.pin.x{background:#b3261e}
+  ol.notes{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+  ol.notes li{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:7px 0;border-bottom:1px dashed #d4cabb}
+  ol.notes b.n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font:700 11px/22px var(--mono);text-align:center}
+  ol.notes b.n.g{background:var(--green)}ol.notes b.n.x{background:#b3261e}
+  .verdict{margin-top:10px;padding:10px 12px;background:var(--ink);color:var(--paper);font:13px/1.4 var(--mono)}
+  .strip{display:flex;align-items:flex-end;gap:22px;padding:18px;flex-wrap:wrap}
+  .strip figure{margin:0;text-align:center;font:10px var(--mono);color:inherit;opacity:.85}
+  .strip figure svg{display:block;margin:0 auto 6px}
+  .ctx{display:flex;align-items:center;gap:14px;padding:14px 18px;font:12px var(--mono);letter-spacing:.12em}
+  table{border-collapse:collapse;width:100%;font:13px var(--mono)}
+  td,th{border-bottom:1px solid #d4cabb;padding:9px 8px;text-align:center}
+  th:first-child,td:first-child{text-align:left}
+  .y{color:var(--green);font-weight:700}.n{color:#b3261e}.h{color:var(--orange)}
+  .ledger{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .ledger div{border:1px solid var(--ink);padding:10px 12px;font:12px/1.4 var(--mono)}
+  .ledger s{color:#b3261e}
+  .cap{font:12px var(--mono);color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <!-- turns the cream/grey 2-tone PNGs into ink of any colour: alpha = darkness -->
+  <filter id="toCream" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .94  0 0 0 0 .9  0 0 0 0 .85  -.87 -1.74 -.29 0 2.8"/></filter>
+  <filter id="toInk" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .09  0 0 0 0 .075  0 0 0 0 .06  -.87 -1.74 -.29 0 2.8"/></filter>
+  <filter id="toOrange" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .91  0 0 0 0 .45  0 0 0 0 .12  -.87 -1.74 -.29 0 2.8"/></filter>
+  <filter id="toWhite" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.87 -1.74 -.29 0 2.8"/></filter>
+</defs></svg>
+
+<main>
+  <h1>LEGALCONSULT</h1>
+  <div class="k">feedback — shown, not told · 2026-11-04 · nothing here is MVP yet</div>
+
+  <div class="ledger">
+    <div><s>planets · stars</s><br>removed from the site, completely</div>
+    <div><s>sacred / phase-2 geometry</s><br>removed; phase 2 is open for your drawing</div>
+    <div>DRAGON BALL Z =<br>galactic retro <b>texture</b>, sublime — not objects</div>
+    <div>CLOCKWORK ORANGE =<br>the retro feel + the <b>violence</b> — not the clouds</div>
+  </div>
+
+  <!-- ============ 1. THE TWO NEW MARKS ============ -->
+  <h2>1 · The two marks on the table</h2>
+  <div class="k">pins = what I'm looking at · <span class="h">orange</span> keep · <span style="color:#b3261e">red</span> problem · <span class="y">green</span> the idea worth carrying</div>
+  <div class="row r2" style="margin-top:16px">
+    <div>
+      <div class="fig">
+        <img src="legalconsult_v2_p1_mvp_2tone_00001.png" alt="key and C in a double ring">
+        <span class="pin" style="left:46%;top:16%">1</span>
+        <span class="pin x" style="left:39%;top:33%">2</span>
+        <span class="pin x" style="left:62%;top:40%">3</span>
+        <span class="pin g" style="left:56%;top:72%">4</span>
+        <span class="pin x" style="left:84%;top:50%">5</span>
+      </div>
+      <div class="cap">A · key + C (v2_p1_mvp)</div>
+      <ol class="notes">
+        <li><b class="n">1</b><span>The spire breaks the ring. It's the only part that leaves the frame, and it's the pilos peak turned into architecture.</span></li>
+        <li><b class="n x">2</b><span>Fleur-de-lis bow. It belongs to the Bourbons, the Scouts and New Orleans, not to you. Your sketch has three circles, a trefoil.</span></li>
+        <li><b class="n x">3</b><span>A stock serif C. It reads as a typeface someone typed, not a drawn letter.</span></li>
+        <li><b class="n g">4</b><span>Shaft + bit = an <b>L</b>. The key hides the L. The best idea on this page.</span></li>
+        <li><b class="n x">5</b><span>Double hairline ring. It disappears by 24px; see the strip below.</span></li>
+      </ol>
+      <div class="verdict">IDEA strongest · DRAWING generic ("key in a circle" = every real estate agent)</div>
+    </div>
+    <div>
+      <div class="fig">
+        <img src="legalconsult_v2_p3_lc_cipher_2tone_00001.png" alt="LC cipher in an oval">
+        <span class="pin x" style="left:38%;top:30%">1</span>
+        <span class="pin" style="left:44%;top:46%">2</span>
+        <span class="pin" style="left:50%;top:67%">3</span>
+        <span class="pin x" style="left:78%;top:50%">4</span>
+        <span class="pin x" style="left:62%;top:58%">5</span>
+      </div>
+      <div class="cap">B · LC cipher (v2_p3_lc_cipher)</div>
+      <ol class="notes">
+        <li><b class="n x">1</b><span>A Victorian curl. Nouveau, not deco. It says wedding invitation or hotel.</span></li>
+        <li><b class="n">2</b><span>The interlock is clean. LC reads instantly, at any size.</span></li>
+        <li><b class="n">3</b><span>The L's foot sweeps under the C. It moves the way the spine flows.</span></li>
+        <li><b class="n x">4</b><span>The oval is a cameo or an egg. It reads as heritage, not as your building.</span></li>
+        <li><b class="n x">5</b><span>None of your parts are here: no key, no peak, no trefoil, no spine.</span></li>
+      </ol>
+      <div class="verdict">MOST LEGIBLE · LEAST YOURS</div>
+    </div>
+  </div>
+
+  <h2>1b · Same marks, real sizes</h2>
+  <div class="k">poster → header → card → stamp → favicon</div>
+  <div class="row r2" style="margin-top:14px">
+    <div class="fig strip" id="sizeA"></div>
+    <div class="fig strip" id="sizeB"></div>
+  </div>
+
+  <h2>1c · Same marks, in your two pages</h2>
+  <div class="row r2" style="margin-top:14px">
+    <div>
+      <div class="ctx" style="background:var(--night);color:#efe6da" id="ctxA1"></div>
+      <div class="ctx" style="background:var(--orange);color:#fff" id="ctxA2"></div>
+      <div class="ctx" style="background:#fbf7f2;color:var(--orange);border:1px solid #e9dccb" id="ctxA3"></div>
+    </div>
+    <div>
+      <div class="ctx" style="background:var(--night);color:#efe6da" id="ctxB1"></div>
+      <div class="ctx" style="background:var(--orange);color:#fff" id="ctxB2"></div>
+      <div class="ctx" style="background:#fbf7f2;color:var(--orange);border:1px solid #e9dccb" id="ctxB3"></div>
+    </div>
+  </div>
+
+  <h2>1d · What each mark carries</h2>
+  <table style="margin-top:10px">
+    <tr><th></th><th>A · key + C</th><th>B · cipher</th><th>your sketch (ringed)</th></tr>
+    <tr><td>reads "LC" in a second</td><td class="h">half (hidden L)</td><td class="y">yes</td><td class="n">no</td></tr>
+    <tr><td>pilos peak</td><td class="y">yes (spire)</td><td class="n">no</td><td class="y">yes</td></tr>
+    <tr><td>key = property / access</td><td class="y">yes</td><td class="n">no</td><td class="h">trefoil only</td></tr>
+    <tr><td>your trefoil (3 circles)</td><td class="n">fleur instead</td><td class="n">no</td><td class="y">yes</td></tr>
+    <tr><td>deco, fits the stairs</td><td class="h">ring only</td><td class="n">Victorian</td><td class="h">straight cuts</td></tr>
+    <tr><td>holds at 24px</td><td class="n">no</td><td class="y">mostly</td><td class="n">no</td></tr>
+    <tr><td>only yours</td><td class="n">no</td><td class="n">no</td><td class="y">yes</td></tr>
+  </table>
+  <div class="verdict">The material for the MVP is spread across all three: the hidden L from A, the interlock from B, the trefoil and peak from your page. No single one is the MVP.</div>
+
+  <!-- ============ 2. RINGED MVP — WHAT I MEANT ============ -->
+  <h2>2 · "Ringed MVP": what I meant</h2>
+  <div class="k">you wrote LOGO MVP under two drawings. "Ringed" = the one inside the circle. "Free" = the one without.</div>
+  <div class="row" style="grid-template-columns:2fr 1fr 1fr;margin-top:14px;align-items:start">
+    <div class="fig">
+      <img src="img/fb/sketch_logo_page.jpg" alt="sketchbook spread">
+      <span class="pin" style="left:59%;top:67%">R</span>
+      <span class="pin" style="left:90%;top:57%">F</span>
+      <span class="pin g" style="left:21%;top:21%">1</span>
+      <span class="pin" style="left:27%;top:33%">2</span>
+      <span class="pin x" style="left:27%;top:65%">3</span>
+      <span class="pin" style="left:59%;top:51%">4</span>
+      <span class="pin g" style="left:72%;top:45%">5</span>
+    </div>
+    <div><div class="fig"><img src="img/fb/sketch_mvp_ring.png" alt="ringed"></div><div class="cap">R · ringed</div>
+      <ol class="notes"><li><b class="n">R</b><span>The ring holds the gesture together and ties it back to the coin.</span></li></ol></div>
+    <div><div class="fig"><img src="img/fb/sketch_mvp_free.png" alt="free"></div><div class="cap">F · free</div>
+      <ol class="notes"><li><b class="n x">F</b><span>Looser and more alive, but it falls apart with nothing holding it in.</span></li></ol></div>
+  </div>
+  <ol class="notes">
+    <li><b class="n g">1</b><span>Upright L with round terminals: the cleanest deco line in the book. Shaft + foot is already the key's shaft + bit (see mark A, pin 4).</span></li>
+    <li><b class="n">2</b><span>Trefoil + ring, drawn big. The trefoil is three circles, and that's yours. Mark A swapped it for a fleur.</span></li>
+    <li><b class="n x">3</b><span>Peak + V foot close into a kite. The C gets lost under the stem.</span></li>
+    <li><b class="n">4</b><span>The peaked C on its own. The spire in mark A comes from this.</span></li>
+    <li><b class="n g">5</b><span>The stair verticals sit right next to the marks on the same page. The logo and the building were drawn together.</span></li>
+  </ol>
+
+  <!-- ============ 3. THE SPINE SHEET ============ -->
+  <h2>3 · The spine sheet</h2>
+  <div class="row r2" style="margin-top:14px;align-items:start">
+    <div class="fig">
+      <img src="img/fb/sketch_spine_sheet.jpg" alt="spine sheet">
+      <span class="pin" style="left:21%;top:42%">1</span>
+      <span class="pin g" style="left:24%;top:57%">2</span>
+      <span class="pin" style="left:29%;top:51%">3</span>
+      <span class="pin" style="left:68%;top:42%">4</span>
+      <span class="pin x" style="left:5%;top:69%">5</span>
+    </div>
+    <ol class="notes" style="margin:0">
+      <li><b class="n">1</b><span>The spine: orange liquid inside a dark column. Clear and buildable. It's already running in the site.</span></li>
+      <li><b class="n g">2</b><span>The root flare, the spine spreading into the cloud. The best drawing on the sheet. This is the hero moment.</span></li>
+      <li><b class="n">3</b><span>Phase 1 straight / phase 2 abstract, marked right where the spine starts to bend. The transition belongs there.</span></li>
+      <li><b class="n">4</b><span>The stairs as rooms with double lines. The rhythm is good. They'll vanish on a phone if they stay at 1–2px.</span></li>
+      <li><b class="n x">5</b><span>Page 2 is orange/white, but the sheet has no drawing for it yet. The site is guessing there.</span></li>
+    </ol>
+  </div>
+
+  <!-- ============ 4. THE SITE ============ -->
+  <h2>4 · The site: before → after your note</h2>
+  <div class="row r2" style="margin-top:14px">
+    <div><div class="fig"><img src="img/fb/site_p1a_before.png" alt="before"></div><div class="cap">before · planets, moon, stars</div></div>
+    <div><div class="fig"><img src="img/fb/site_p1a.png" alt="after">
+      <span class="pin x" style="left:76%;top:28%">1</span>
+      <span class="pin x" style="left:5%;top:30%">2</span>
+      <span class="pin x" style="left:62%;top:68%">3</span>
+      <span class="pin" style="left:49%;top:50%">4</span></div>
+      <div class="cap">after · removed (grain since removed too — retro waits for your input)</div></div>
+  </div>
+  <ol class="notes">
+    <li><b class="n x">1</b><span>The seal sits on top of the headline. It's also my construction, not an MVP; swap in yours when you have one.</span></li>
+    <li><b class="n x">2</b><span>The marble tiles look pasted into the corner. They don't sit on the stair grid.</span></li>
+    <li><b class="n x">3</b><span>The statues are circles on plinths, so they read as coins. They need cut-out figures.</span></li>
+    <li><b class="n">4</b><span>The spine holds the page on its own. With the planets gone, it's the hero.</span></li>
+  </ol>
+
+  <div class="row r2" style="margin-top:24px;align-items:start">
+    <div><div class="fig"><img src="img/fb/site_p1b.png" alt="phase 2 empty"></div><div class="cap">page 1 · phase 2 · now empty. Waiting for your abstract geometry.</div></div>
+    <div class="row r2" style="gap:12px">
+      <div><div class="fig"><img src="img/ref_page2_flow.jpg" alt="ref">
+        <span class="pin g" style="left:50%;top:50%">1</span></div><div class="cap">your flow reference</div></div>
+      <div><div class="fig"><img src="img/fb/site_p2.png" alt="page 2">
+        <span class="pin x" style="left:55%;top:35%">2</span>
+        <span class="pin x" style="left:30%;top:42%">3</span></div><div class="cap">page 2 as built</div></div>
+    </div>
+  </div>
+  <ol class="notes">
+    <li><b class="n g">1</b><span>The reference has a single direction, one whip you can follow with your eye.</span></li>
+    <li><b class="n x">2</b><span>Mine scatters the clouds evenly, with no direction. It reads like cow print. The biggest miss.</span></li>
+    <li><b class="n x">3</b><span>No violence and no retro. Clockwork means tension: a hard edge cutting the soft cloud. It's missing.</span></li>
+  </ol>
+</main>
+
+<script>
+const marks={A:'legalconsult_v2_p1_mvp_2tone_00001.png',B:'legalconsult_v2_p3_lc_cipher_2tone_00001.png'};
+const svg=(src,f,px)=>`<svg width="${px}" height="${px}" viewBox="120 120 784 784"><image href="${src}" width="1024" height="1024" filter="url(#${f})"/></svg>`;
+for(const k of ['A','B']){
+  document.getElementById('size'+k).innerHTML=[[160,'poster'],[96,'header'],[48,'card'],[24,'stamp'],[16,'favicon']]
+    .map(([p,l])=>`<figure>${svg(marks[k],'toInk',p)}${p}px · ${l}</figure>`).join('');
+  document.getElementById('ctx'+k+'1').innerHTML=`${svg(marks[k],'toCream',40)}LEGALCONSULT <span style="opacity:.5;margin-left:auto">page 1 · header</span>`;
+  document.getElementById('ctx'+k+'2').innerHTML=`${svg(marks[k],'toWhite',40)}LEGALCONSULT <span style="opacity:.7;margin-left:auto">the flare</span>`;
+  document.getElementById('ctx'+k+'3').innerHTML=`${svg(marks[k],'toOrange',40)}LEGALCONSULT <span style="opacity:.6;margin-left:auto">page 2</span>`;
+}
+</script>
+</body>
+</html>

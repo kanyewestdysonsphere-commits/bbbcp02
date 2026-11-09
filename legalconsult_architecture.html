@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LegalConsult Architecture</title>
+<style>
+:root{--night:#0d0b0a;--ink:#f3ece2;--dim:#a89c8e;--or:#f07a1a;--line:#2a2420;--ok:#7fb069;--no:#d9534f;--half:#e0b84a}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:15px/1.5 -apple-system,Helvetica,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 16px 80px}
+h1{font:600 34px/1.1 Georgia,serif;margin:0 0 6px}h2{font:600 22px Georgia,serif;margin:48px 0 14px;color:var(--or)}
+.sub{color:var(--dim);margin:0 0 8px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:#141110}
+.card h3{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.t{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:14px}
+.t b{color:var(--or);font-weight:600}
+pre{margin:0;font:13px/1.55 ui-monospace,Menlo,monospace;color:var(--ink);white-space:pre-wrap}
+.k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.ok{background:var(--ok)}.half{background:var(--half)}.no{background:var(--no)}
+.big{border-color:var(--or);background:#1d140d}
+.big p{margin:6px 0}
+.q li{margin:8px 0}
+.legend{color:var(--dim);font-size:13px}
+</style></head><body><main>
+<h1>LegalConsult.md — what's built, what's missing</h1>
+<p class="sub">2026-11-05 · MVP v1 frozen in <code>MVP_v1_2026-11-05/</code></p>
+
+<h2>e-fiscal → English</h2>
+<div class="grid">
+ <div class="card"><h3>Word for word</h3><div class="t"><b>e-fiscal</b><span><b style="color:var(--ink)">e-tax</b> — "fiscal" in English means state budget; clients say "tax".</span></div></div>
+ <div class="card"><h3>As a brand goal</h3><div class="t"><b>RO</b><span>Consultanță e-fiscală</span><b>EN</b><span><b style="color:var(--ink)">Digital tax compliance</b></span></div></div>
+ <div class="card"><h3>Tagline options</h3><ul><li>Tax & law, answered online.</li><li>Your digital tax office.</li><li>e-Tax, done right.</li></ul></div>
+</div>
+
+<h2>The biggest gap</h2>
+<div class="card big">
+ <p><b>The site says "legal answers". The goal is e-fiscal.</b> The word <i>fiscal</i> appears nowhere in the site today.</p>
+ <p>Layout stays. What changes: hero line, the 3 services, the legal-areas list, the AI's knowledge base (Codul Fiscal first), FAQ, prices.</p>
+</div>
+
+<h2>Folder — now vs proposed</h2>
+<div class="grid">
+ <div class="card"><h3>Now</h3><pre>legalconsult/
+  site/                ← working source
+  MVP_v1_2026-11-05/   ← frozen today
+  publish/             lc-mvp repo, display
+  archive/             v1, v2, v3 + .vectorcraft
+  img/                 refs, statues, fb shots
+  legalconsult_comfy/  logo plates, json
+  legalconsultdocfile.ai   49 MB, loose
+  6 × study .html          loose
+  2 × v2 logo .png         loose</pre></div>
+ <div class="card"><h3>Proposed (nothing moved yet)</h3><pre>legalconsult/
+  00_README.md         one-page index
+  01_brand/   logo/ (png → svg), type, colour, comfy/
+  02_studies/ the 6 .html boards
+  03_docs/    brief.pdf, copy_RO.md, copy_EN.md,
+              legal pages, e-fiscal scope
+  04_site/    = site/ (working source, git)
+  05_mvp/     dated snapshots
+  06_publish/ lc-mvp, display
+  archive/</pre></div>
+</div>
+
+<h2>Missing, by layer</h2>
+<p class="legend"><span class="k ok"></span>done <span class="k half"></span>demo only <span class="k no"></span>missing</p>
+<div class="grid">
+ <div class="card"><h3>Brand</h3><ul>
+  <li><span class="k half"></span>Logo: 2 ComfyUI candidates (key-L, LC cipher), PNG only</li>
+  <li><span class="k no"></span>Logo as SVG + favicon + social image</li>
+  <li><span class="k no"></span>Type choice (deferred)</li>
+  <li><span class="k no"></span>EN name line: "LegalConsult — e-Tax & Law"</li>
+ </ul></div>
+ <div class="card"><h3>Design</h3><ul>
+  <li><span class="k ok"></span>Hero, marble, spine, cloud pages</li>
+  <li><span class="k ok"></span>Phone layouts 390/360</li>
+  <li><span class="k no"></span>Fiscal content blocks: deadline calendar, calculators</li>
+  <li><span class="k no"></span>Empty / error / loading states for real data</li>
+  <li><span class="k no"></span>Confidențialitate, Termeni, Cookies pages</li>
+ </ul></div>
+ <div class="card"><h3>Front end</h3><ul>
+  <li><span class="k ok"></span>3 pages, accessible drawer, XSS-safe</li>
+  <li><span class="k half"></span>Chat = scripted answers</li>
+  <li><span class="k no"></span>RO / EN language switch</li>
+  <li><span class="k no"></span>Login screen, file upload, payment screen</li>
+  <li><span class="k no"></span>TVA / income-tax calculator</li>
+ </ul></div>
+ <div class="card"><h3>Back end</h3><ul>
+  <li><span class="k half"></span>Data in browser localStorage</li>
+  <li><span class="k no"></span>Accounts + database (cases, clients)</li>
+  <li><span class="k no"></span>AI: Claude API + knowledge base (Codul Fiscal, SFS orders)</li>
+  <li><span class="k no"></span>Source tracing, AI vs validated labels (in brief)</li>
+  <li><span class="k no"></span>Payments (MAIB / Paynet / card)</li>
+  <li><span class="k no"></span>Email notices, document storage</li>
+ </ul></div>
+ <div class="card"><h3>Legal & ops</h3><ul>
+  <li><span class="k no"></span>Personal-data compliance (Legea 133/2011, MD)</li>
+  <li><span class="k no"></span>AI disclaimer text</li>
+  <li><span class="k no"></span>Domain legalconsult.md + hosting</li>
+  <li><span class="k no"></span>Backups, error logs</li>
+  <li><span class="k half"></span>Prices, contacts = [—]</li>
+ </ul></div>
+</div>
+
+<h2>Answer these 3 and I build</h2>
+<div class="card"><ol class="q">
+ <li><b>Country:</b> Moldova (SFS, e-Factura MD) or Romania (ANAF, SPV, e-Factura RO) — or both?</li>
+ <li><b>Clients:</b> companies (SRL, PFA) or private people (income, property tax)?</li>
+ <li><b>e-fiscal means:</b> answering tax questions · filing declarations for them · e-invoicing setup · all three?</li>
+</ol></div>
+</main></body></html>

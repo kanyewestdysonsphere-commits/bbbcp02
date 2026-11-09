@@ -1,0 +1,339 @@
+{
+  "version": "2026-11-05",
+  "note": "Draft knowledge base. Every entry is 'verified': false until the consultant checks it against the current text of the law. Client data never goes in this file. Fact-check pass 2026-11-05: see 03_docs/KB_FACTCHECK_2026-11-05.md; each entry carries a 'checked' block.",
+  "entries": [
+    {
+      "id": "MD-TVA-COTE",
+      "country": "MD",
+      "domain": "TVA",
+      "title": "Cotele de TVA în Republica Moldova",
+      "text": "Cota standard de TVA este 20%. Cota redusă de 8% se aplică, printre altele, la pâine și produse de panificație, lapte și produse lactate, unele produse agricole, serviciile HoReCa (secțiunea I CAEM) și, din 2026, dispozitivele medicale din Registrul de stat. Lista completă este la art. 96 lit. b) din Codul fiscal. Un proiect pentru 2027 propune creșterea cotei pentru HoReCa și unele produse agricole de la 8% la 12%; la 5 noiembrie 2026 nu este adoptat definitiv.",
+      "source": {
+        "title": "Codul fiscal al RM nr. 1163/1997, art. 96; Legea 187/2025 (dispozitive medicale); Legea 212/2023 (HoReCa 8%)",
+        "url": "https://mf.gov.md/ro/content/modific%C4%83rile-efectuate-%C3%AEn-codul-fiscal-pentru-anul-2026-privind-impozitul-pe-venit-tva"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://taxsummaries.pwc.com/moldova/corporate/other-taxes",
+        "confidence": "medium",
+        "note": "20% și 8% confirmate (PwC, revizuit 24.06.2026; MF pentru dispozitive medicale). HoReCa la 8% din 10.08.2023. Proiectul 2027 (8%→12%) a trecut prima lectură pe 10.09.2026 (KPMG); avizul Guvernului din 15.10.2026 arată că textul încă se discută. Lista exactă trebuie citită în art. 96."
+      }
+    },
+    {
+      "id": "MD-TVA-DECL",
+      "country": "MD",
+      "domain": "TVA",
+      "title": "Declarația privind TVA (formular TVA12)",
+      "deadline": "25 a lunii următoare",
+      "text": "Subiecții impozabili cu TVA prezintă declarația privind TVA (formular TVA12) pentru fiecare lună, până la data de 25 a lunii următoare perioadei fiscale, și achită TVA în același termen. Declarația se prezintă electronic.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 115; SFS",
+        "url": "https://www.sfs.md"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://monitorul.fisc.md/en/questions/282314-in-care-cazuri-agentul-economic-care-nu-este-platitor-al-tva-prezinta-declaraia-privind-tva.html",
+        "confidence": "medium",
+        "note": "Corectat numele formularului: TVA12, nu TVA20 (sursă secundară ASEM 2025; SFS nu a putut fi citit direct). Termenul de 25 este confirmat de mai multe surse."
+      }
+    },
+    {
+      "id": "MD-TVA-INREG",
+      "country": "MD",
+      "domain": "TVA",
+      "title": "Înregistrarea obligatorie ca plătitor de TVA",
+      "text": "Înregistrarea ca subiect impozabil cu TVA devine obligatorie când livrările impozabile din ultimele 12 luni consecutive depășesc 1.700.000 lei. Pragul a fost de 1.200.000 lei până la 31.12.2025, de 1.500.000 lei în ianuarie-februarie 2026 și este de 1.700.000 lei din 1 martie 2026. Se poate solicita și înregistrarea benevolă.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 112 alin. (1); Legea 318/2025; legea adoptată pe 19.02.2026 (proiectul nr. 393)",
+        "url": "https://mf.gov.md/ro/content/modific%C4%83rile-efectuate-%C3%AEn-codul-fiscal-pentru-anul-2026-privind-impozitul-pe-venit-tva"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://taxsummaries.pwc.com/moldova/corporate/other-taxes",
+        "confidence": "medium",
+        "note": "CORECTAT: pragul nu mai este 1,2 mil. lei. MF confirmă 1,5 mil. lei din 01.01.2026 (Legea 318/2025). PwC (24.06.2026), Bloomberg Tax și Logos Press confirmă 1,7 mil. lei din 01.03.2026. Numărul legii din februarie 2026 nu a fost găsit; verificați-l pe legis.md (inaccesibil automat). Termenul de depunere a cererii după depășire nu a fost verificat."
+      }
+    },
+    {
+      "id": "MD-IMPOZIT-VENIT",
+      "country": "MD",
+      "domain": "Impozit pe venit",
+      "title": "Impozitul pe venit în Republica Moldova",
+      "text": "Cota generală a impozitului pe venit este 12%, atât pentru persoane fizice, cât și pentru persoane juridice. Există regimuri speciale: rezidenții parcurilor IT (7% din vânzări), întreprinderile mici și mijlocii (4%), gospodăriile țărănești (7%), antreprenorii independenți (15%, din 2026). În 2026, IMM-urile eligibile (până la 249 de angajați) aplică cota zero pe profitul nedistribuit, dacă nu plătesc dividende.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 15; Legea 318/2025 (cota zero prelungită pentru 2026)",
+        "url": "https://taxsummaries.pwc.com/moldova/corporate/taxes-on-corporate-income"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://taxsummaries.pwc.com/moldova/individual/taxes-on-personal-income",
+        "confidence": "medium",
+        "note": "12% confirmat (PwC, 24.06.2026). Adăugate: cota zero pe profitul nedistribuit pentru 2026 (KPMG, Logos Press) și regimul de antreprenor independent. Proiectul pentru 2027 (prima lectură 10.09.2026) propune 18% pentru firmele financiare și de asigurări și prelungirea amânării pentru IMM-uri în 2027-2029; nu este adoptat definitiv."
+      }
+    },
+    {
+      "id": "MD-CET18",
+      "country": "MD",
+      "domain": "Declarații",
+      "title": "Declarația persoanei fizice (CET18)",
+      "deadline": "30 aprilie a anului următor",
+      "text": "Persoanele fizice care nu desfășoară activitate de întreprinzător depun declarația CET18 până la 30 aprilie a anului următor dacă au venituri neimpozitate la sursă (de ex. creștere de capital din vânzarea bunurilor imobile, venituri din străinătate), dacă au de achitat diferențe de impozit sau dacă solicită restituiri ori scutiri. Chiriile de la alte persoane fizice au regim separat: 7% achitat lunar. Declarația se poate depune online, în Cabinetul personal.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 83; SFS",
+        "url": "https://monitorul.fisc.md/monitorul/cet18-termenul-limita-de-depunere-a-declaratiei-expira-la-30-aprilie.html"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://monitorul.fisc.md/monitorul/cet18-termenul-limita-de-depunere-a-declaratiei-expira-la-30-aprilie.html",
+        "confidence": "high",
+        "note": "Termenul de 30 aprilie este confirmat (SFS, campania 2026 pentru veniturile din 2025). Corectat: chiriile încasate de la persoane fizice se impozitează cu 7% lunar, nu prin CET18 (vezi MD-CHIRII)."
+      }
+    },
+    {
+      "id": "MD-VEN12",
+      "country": "MD",
+      "domain": "Declarații",
+      "title": "Declarația anuală a agentului economic (VEN12)",
+      "deadline": "25 martie a anului următor",
+      "text": "Persoanele juridice și întreprinzătorii depun declarația cu privire la impozitul pe venit (VEN12) până la 25 martie a anului următor perioadei fiscale. Pe parcursul anului, plățile anticipate se achită trimestrial, până la 25 a ultimei luni din trimestru.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 83 alin. (2) și art. 84",
+        "url": "https://taxsummaries.pwc.com/moldova/corporate/tax-administration"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://taxsummaries.pwc.com/moldova/corporate/tax-administration",
+        "confidence": "high",
+        "note": "Confirmat de PwC (24.06.2026): declarația anuală până la 25 a lunii a treia după anul fiscal, adică 25 martie. Plățile anticipate trimestriale de 25% sunt confirmate și ele."
+      }
+    },
+    {
+      "id": "MD-EFACT",
+      "country": "MD",
+      "domain": "e-Factura",
+      "title": "e-Factura în Republica Moldova",
+      "text": "e-Factura este sistemul Serviciului Fiscal de Stat pentru facturile fiscale electronice. Este obligatorie doar în cazurile din art. 117 din Codul fiscal: firmele incluse în lista SFS, achizițiile publice, livrările de benzină și motorină, livrările către agenți economici fără relații cu bugetul și unele proiecte cu scutiri. La 5 noiembrie 2026 nu există o obligație generală e-Factura pentru toate tranzacțiile B2B. Din 1 ianuarie 2026, dreptul de deducere a TVA nu mai depinde de existența e-Facturii (art. 102 alin. (18) abrogat). Accesul se face cu semnătură electronică sau mobilă.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 117 alin. (1^1)-(1^5); Ordinul SFS nr. 124/2019 (lista); Legea 214/2024",
+        "url": "https://sfs.md/ro/intrebare-baza-de-date-generalizare/20"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://mf.gov.md/ro/content/modific%C4%83rile-efectuate-%C3%AEn-codul-fiscal-pentru-anul-2026-privind-impozitul-pe-venit-tva",
+        "confidence": "medium",
+        "note": "MF confirmă abrogarea art. 102 alin. (18) din 01.01.2026. Lista cazurilor din art. 117 provine din wizcontabil.com (21.10.2026) și din baza SFS. Unele surse străine anunță o obligație B2B din 01.10.2026; nu am găsit un act adoptat. Consultantul să verifice pe sfs.md."
+      }
+    },
+    {
+      "id": "MD-CABINET",
+      "country": "MD",
+      "domain": "Declarații",
+      "title": "Cabinetul personal al contribuabilului (SFS)",
+      "text": "Prin Cabinetul personal al contribuabilului (servicii.fisc.md) se depun declarațiile electronic, se văd obligațiile și plățile. Accesul se face cu semnătură electronică sau mobilă. Consultantul poate depune în numele clientului pe baza unei împuterniciri.",
+      "source": {
+        "title": "SFS — Servicii electronice",
+        "url": "https://servicii.fisc.md"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://servicii.fisc.md",
+        "confidence": "medium",
+        "note": "Fără schimbări găsite. Text nemodificat. Procedura exactă de împuternicire nu a fost verificată."
+      }
+    },
+    {
+      "id": "MD-SALARII",
+      "country": "MD",
+      "domain": "Salarii",
+      "title": "Contribuții pe salarii în Republica Moldova",
+      "deadline": "25 a lunii următoare",
+      "text": "Din salariu se rețin impozitul pe venit (12%) și prima de asigurare obligatorie de asistență medicală (9%). Angajatorul plătește contribuția de asigurări sociale de stat de 24% în regim general (32% pentru condiții speciale de muncă). Darea de seamă lunară IPC21 se prezintă, iar sumele se achită, până la 25 a lunii următoare. În 2026, contribuția socială în sumă fixă este 22.878 lei pe an, iar prima medicală în sumă fixă este 12.636 lei pe an.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 90 și art. 92; Legea bugetului asigurărilor sociale de stat 2026; Legea fondurilor asigurării medicale 2026",
+        "url": "https://taxsummaries.pwc.com/moldova/individual/other-taxes"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://taxsummaries.pwc.com/moldova/individual/other-taxes",
+        "confidence": "high",
+        "note": "12%, 9% și 24% sunt confirmate (PwC, 24.06.2026), iar termenul IPC21 de 25 este confirmat de Monitorul Fiscal. Adăugate sumele fixe pentru 2026 (22.878 / 12.636 lei)."
+      }
+    },
+    {
+      "id": "MD-DIVIDENDE",
+      "country": "MD",
+      "domain": "Dividende",
+      "title": "Impozitarea dividendelor în Republica Moldova",
+      "text": "Dividendele se impozitează cu 6%, reținut la sursă de entitatea care le plătește (15% pentru profitul din 2008-2011). Impozitul este final. Un proiect pentru 2027 propune 8% pentru dividendele plătite nerezidenților; la 5 noiembrie 2026 nu este adoptat definitiv.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 90^1",
+        "url": "https://taxsummaries.pwc.com/moldova/individual/taxes-on-personal-income"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://taxsummaries.pwc.com/moldova/individual/taxes-on-personal-income",
+        "confidence": "high",
+        "note": "6% confirmat pentru 2026 (PwC, 24.06.2026). Citat corectat: art. 90^1, nu art. 90. Adăugat: proiectul pentru 2027, cu 8% pentru nerezidenți (KPMG, prima lectură 10.09.2026)."
+      }
+    },
+    {
+      "id": "MD-ITPARK",
+      "country": "MD",
+      "domain": "Regim special",
+      "title": "Rezidenții Moldova IT Park",
+      "text": "Rezidenții parcurilor IT plătesc impozitul unic de 7% din venitul din vânzări. Acesta înlocuiește impozitul pe venit al firmei și al angajaților, contribuțiile sociale și medicale, impozitul pe bunurile imobiliare, taxele locale și taxa rutieră. Nu înlocuiește TVA și impozitele reținute la sursă (de ex. 6% pe dividende). Pentru fiecare angajat, impozitul nu poate fi mai mic de 30% din salariul mediu lunar prognozat (aprox. 5.220 lei pe lună în 2026). Declarația IU17 se depune, iar impozitul se plătește, până la 25 a lunii următoare. Statul garantează regimul până la 31 decembrie 2035.",
+      "source": {
+        "title": "Legea nr. 77/2016 privind parcurile pentru tehnologia informației, modificată în 2024",
+        "url": "https://mitp.md/why-mitp/about-7-single-tax/"
+      },
+      "verified": false,
+      "deadline": "25 a lunii următoare",
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://mitp.md/why-mitp/about-7-single-tax/",
+        "confidence": "medium",
+        "note": "7% în vigoare, fără dată de încetare în 2026. Detaliat minimul per angajat (30% din salariul mediu; 17.400 x 30% = 5.220 lei) și declarația IU17. Garanția până la 2035 și funcționarea parcului până la 2037 provin din surse secundare (MITP, invest.gov.md). Textul consolidat al Legii 77/2016 nu a putut fi citit (legis.md blocat)."
+      }
+    },
+    {
+      "id": "MD-IMOBIL-VANZARE",
+      "country": "MD",
+      "domain": "Impozit pe venit",
+      "title": "Vânzarea unui imobil de către o persoană fizică (Moldova)",
+      "deadline": "CET18 până la 30 aprilie a anului următor",
+      "text": "Când o persoană fizică vinde un bun imobil, câștigul (prețul minus baza valorică documentată) este creștere de capital. Doar 50% din creșterea netă intră în venitul impozabil, impozitat cu 12% (efectiv aproximativ 6% din câștig). Dacă lipsesc actele de cost, baza valorică poate fi zero. Vânzarea locuinței de bază este neimpozabilă pentru rezidenți, dacă locuința a fost deținută și a servit ca domiciliu cel puțin 3 ani. Donația între rude de gradul I sau soți nu generează creștere de capital. Venitul se declară prin CET18. Un proiect din 2026 propune impozitarea integrală a câștigului; nu este adoptat.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 18 lit. e), art. 20 lit. y^3), art. 40, art. 42, art. 5 pct. 46",
+        "url": "https://monitorul.fisc.md/en/questions/6-29241-care-este-modalitatea-de-calculare-a-impozitului-pe-venit-de-catre-persoana-fizica-care-nu-desfasoara-activitatea-de-intreprinzator-in-cazul-instrainarii-unui-bun-imobil.html"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://logos-pres.md/noutati/cresterea-capitalului-si-castigurile-vor-fi-impozitate-ca-venituri/",
+        "confidence": "medium",
+        "note": "Intrare nouă. Regula de 50% vine dintr-un răspuns SFS din 2020. Un articol Logos Press din 07.08.2026 confirmă că se impozitează încă 50% și că MF propune impozitarea integrală. Statutul acestei propuneri pentru 2027 trebuie verificat."
+      }
+    },
+    {
+      "id": "MD-CHIRII",
+      "country": "MD",
+      "domain": "Impozit pe venit",
+      "title": "Chiria încasată de persoane fizice (Moldova)",
+      "deadline": "lunar, până la 25 a lunii curente",
+      "text": "Persoana fizică care nu e întreprinzător și dă în chirie un bun imobil altei persoane fizice plătește impozit pe venit final de 7% din valoarea lunară a contractului. Impozitul se achită lunar, cel târziu până la 25 a lunii curente. Contractul se înregistrează la SFS în 7 zile de la încheiere. Regula se aplică și închirierilor prin platforme (Booking, Airbnb). Dacă chiriașul este o firmă, impozitul se reține, de regulă, la sursă de chiriaș.",
+      "source": {
+        "title": "Codul fiscal al RM, art. 90^1 (impozitul final pe locațiune); SFS",
+        "url": "https://www.moldpres.md/rom/economie/incasarile-din-impozitul-pe-chirii-au-crescut-cu-33-7-in-primele-sapte-luni-ale-anului-2026"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://www.moldpres.md/rom/economie/incasarile-din-impozitul-pe-chirii-au-crescut-cu-33-7-in-primele-sapte-luni-ale-anului-2026",
+        "confidence": "medium",
+        "note": "Intrare nouă. 7%, plata până la 25 a lunii curente și înregistrarea în 7 zile sunt confirmate de Moldpres (2026, pe baza informațiilor SFS). Alineatul exact din art. 90^1 nu a fost verificat. Cota reținută la sursă de firmele-chiriaș NU a fost confirmată (surse vechi indică 10% sau 12%); de aceea nu e dată în text."
+      }
+    },
+    {
+      "id": "MD-IMM-4",
+      "country": "MD",
+      "domain": "Regim special",
+      "title": "Regimul fiscal al întreprinderilor mici și mijlocii (4%)",
+      "deadline": "declarația anuală până la 25 martie (de verificat)",
+      "text": "Întreprinderile mici și mijlocii care nu sunt înregistrate ca plătitori de TVA pot aplica impozitul pe venit de 4% din venitul contabil, în locul cotei generale de 12%. Pragul de eligibilitate a fost aliniat la pragul de TVA și a crescut la 1.700.000 lei. Un asociat cu peste 25% în mai mult de trei IMM-uri trebuie să aleagă care firme aplică regimul general. Condițiile exacte (tipuri de activități excluse, structura veniturilor) sunt în art. 54^1-54^5.",
+      "source": {
+        "title": "Codul fiscal al RM, Titlul II, Capitolul 7^1, art. 54^1-54^5",
+        "url": "https://taxsummaries.pwc.com/moldova/corporate/taxes-on-corporate-income"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://logos-pres.md/noutati/de-asemenea-patru-procente-au-majorat-pragul-tva-la-17-milioane-lei/",
+        "confidence": "low",
+        "note": "Intrare nouă. 4% și regula asociatului cu peste 25% sunt confirmate de PwC (24.06.2026). Pragul de 1,7 mil. lei vine din Logos Press (30.03.2026), care descrie condiția diferit; ea trebuie citită în art. 54^1. Termenul de declarare de 25 martie NU a fost confirmat."
+      }
+    },
+    {
+      "id": "MD-ANTREPRENOR-INDEPENDENT",
+      "country": "MD",
+      "domain": "Regim special",
+      "title": "Regimul antreprenorului independent (Moldova, din 2026)",
+      "deadline": "plată lunară până la 25, pe baza avizului SFS (emis până la 10)",
+      "text": "Din 1 ianuarie 2026, persoana fizică rezidentă care prestează servicii din lista anexei la Codul fiscal poate activa ca antreprenor independent. Impozitul unic este 15% din venit, dacă venitul anual nu depășește 1.200.000 lei. Partea care depășește acest plafon se impozitează cu 35%. Impozitul unic include impozitul pe venit, contribuțiile sociale, prima medicală și taxele locale. Antreprenorul independent nu ține contabilitate și nu depune rapoarte. SFS emite avizul de plată până la 10 a lunii următoare, iar plata se face până la 25. Înregistrarea se face online, prin ASP.",
+      "source": {
+        "title": "Codul fiscal al RM, Titlul II, Capitolul 10^4 și anexa privind activitățile",
+        "url": "https://mf.gov.md/ro/content/modific%C4%83rile-efectuate-%C3%AEn-codul-fiscal-pentru-anul-2026-privind-impozitul-pe-venit-tva"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://mf.gov.md/ro/content/modific%C4%83rile-efectuate-%C3%AEn-codul-fiscal-pentru-anul-2026-privind-impozitul-pe-venit-tva",
+        "confidence": "medium",
+        "note": "Intrare nouă, pentru un regim nou în 2026. 15%, plafonul de 1,2 mil. lei și 35% peste plafon sunt confirmate de pagina MF, de EY și de Moldpres. Pe pagina MF, termenele 10/25 apar lângă prima medicală de 2.572 lei; trebuie confirmat că se aplică impozitului unic. Lista activităților permise din anexă nu a fost verificată."
+      }
+    },
+    {
+      "id": "MD-PATENTA",
+      "country": "MD",
+      "domain": "Regim special",
+      "title": "Patenta de întreprinzător (Moldova)",
+      "text": "Patenta de întreprinzător permite unei persoane fizice să desfășoare anumite activități (din lista anexată la Legea nr. 93/1998) contra unei taxe fixe lunare, fără a înregistra o întreprindere. Din mai 2026, SFS eliberează și prelungește patenta în format electronic. Patentele eliberate până la 30 aprilie 2026 rămân valabile până la expirare. La neplata taxei, patenta se suspendă, iar dacă nu e prelungită în 12 luni, își pierde valabilitatea. Lista activităților și taxele sunt în revizuire în 2026.",
+      "source": {
+        "title": "Legea nr. 93/1998 cu privire la patenta de întreprinzător, modificată prin Legea 227/2025; Ordinul SFS nr. 233/2026",
+        "url": "https://monitorul.fisc.md/obtinerea-si-prelungirea-patentei-de-intreprinzator-devin-100-digitale-/"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://radiomoldova.md/p/75443/patenta-de-intreprinzator-complet-digitala-din-4-mai-2026",
+        "confidence": "low",
+        "note": "Intrare nouă. Patenta există încă în 2026. Trecerea la format electronic din 04.05.2026 e anunțată de SFS și Radio Moldova, dar bancamea.md (27.10.2026) spune că procedura digitală nu era lansată. MDED a consultat public, în 01-02.2026, un proiect de revizuire a listei și a costurilor. Taxele nu sunt date, fiindcă nu au fost verificate."
+      }
+    },
+    {
+      "id": "MD-RO-CONVENTIE",
+      "country": "MD+RO",
+      "domain": "Altele",
+      "title": "Convenția Moldova–România de evitare a dublei impuneri",
+      "text": "Moldova și România au o convenție de evitare a dublei impuneri, semnată la Chișinău pe 21 februarie 1995 (ratificată de România prin Legea nr. 60/1995). Cotele maxime de reținere la sursă sunt: dividende 10%, dobânzi 10%, redevențe 10% pentru brevete, mărci și know-how și 15% în celelalte cazuri. Câștigul din vânzarea unui imobil poate fi impus în statul unde se află imobilul. Salariul din celălalt stat rămâne impozabil doar în statul de rezidență dacă șederea nu depășește 183 de zile în 12 luni și sunt îndeplinite celelalte condiții. Impozitul plătit într-un stat se scade (credit) din cel datorat în statul de rezidență. Pentru cota din convenție, beneficiarul prezintă certificatul de rezidență fiscală.",
+      "source": {
+        "title": "Convenția RO-MD din 21.02.1995, art. 10-13, 15, 24; Legea RO nr. 60/1995",
+        "url": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Conventii/Moldova.htm"
+      },
+      "verified": false,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Conventii/Moldova.htm",
+        "confidence": "high",
+        "note": "Intrare nouă. Cotele și articolele provin din textul convenției publicat de ANAF. Dacă legea internă are o cotă mai mică (de ex. 6% în MD pe dividende), se aplică cota internă. Nu am verificat dacă există un protocol de modificare după 1995."
+      }
+    },
+    {
+      "id": "ALL-CONTROL",
+      "country": "MD+RO",
+      "domain": "Control fiscal",
+      "title": "Control fiscal, contestații, executare",
+      "text": "Controlul fiscal, deciziile de impunere, contestațiile, executarea silită și litigiile fiscale au termene scurte și efecte mari. Aceste cazuri le preia consultantul, nu asistentul AI.",
+      "source": {
+        "title": "Regula LegalConsult",
+        "url": ""
+      },
+      "verified": true,
+      "checked": {
+        "date": "2026-11-05",
+        "against": "internal rule",
+        "confidence": "high",
+        "note": "Regulă internă, nu o afirmație fiscală. Nemodificată."
+      }
+    }
+  ]
+}

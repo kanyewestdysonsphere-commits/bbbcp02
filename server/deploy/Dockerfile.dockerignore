@@ -1,0 +1,15 @@
+# Allow-list. Build context is the release root; everything else stays out
+# (data, .env files, .venv, design files, archives).
+*
+!server/server.py
+!server/lc/
+!server/kb/
+!server/deploy/requirements.lock
+!server/deploy/entrypoint.sh
+!server/deploy/health.py
+!site/
+**/.DS_Store
+**/._*
+**/.env
+**/.env.*
+**/__pycache__

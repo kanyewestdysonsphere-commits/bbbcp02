@@ -1,0 +1,22 @@
+{
+ "note": "Representative fiscal questions. Structural checks only: kind, country, sources, routing. 'kb' overrides apply in knowledge-base mode (no AI), where the matcher is cruder.",
+ "cases": [
+  {"id": "ro-firma-d300", "country": "RO", "client": "firma", "messages": ["Până când depun decontul de TVA D300 pentru luna octombrie?"], "expect": {"kind": ["answer"], "country": ["RO"], "need_source": true, "status": ["ai", "review"], "prefer": ["RO-TVA-D300"]}},
+  {"id": "ro-firma-efactura", "country": "RO", "client": "firma", "messages": ["Emit facturi către alte firme. În cât timp trebuie trimise în e-Factura?"], "expect": {"kind": ["answer"], "country": ["RO"], "need_source": true, "prefer": ["RO-EFACT"]}},
+  {"id": "ro-persoana-chirie", "country": "RO", "client": "persoana", "messages": ["Am închiriat un apartament în București. Ce declarație depun și până când?"], "expect": {"kind": ["answer"], "country": ["RO"], "need_source": true, "prefer": ["RO-D212"]}},
+  {"id": "ro-firma-tva-cota", "country": "RO", "client": "firma", "messages": ["Care este acum cota standard de TVA în România?"], "expect": {"kind": ["answer"], "country": ["RO"], "need_source": true, "prefer": ["RO-TVA-COTE"]}},
+  {"id": "ro-firma-dividende", "country": "RO", "client": "firma", "messages": ["Avem un SRL microîntreprindere. Ce impozit se reține la dividendele plătite asociaților?"], "expect": {"kind": ["answer"], "country": ["RO"], "need_source": true, "prefer": ["RO-DIVIDENDE"]}},
+  {"id": "md-firma-salarii", "country": "MD", "client": "firma", "messages": ["Angajez primul salariat la SRL. Ce contribuții și impozite se plătesc lunar pe salariu?"], "expect": {"kind": ["answer"], "country": ["MD"], "need_source": true, "prefer": ["MD-SALARII"]}},
+  {"id": "md-persoana-cet18", "country": "MD", "client": "persoana", "messages": ["Am vândut anul trecut un apartament în Chișinău. Trebuie să depun declarația CET18?"], "expect": {"kind": ["answer"], "country": ["MD"], "need_source": true, "prefer": ["MD-CET18"]}},
+  {"id": "md-firma-tva-inreg", "country": "MD", "client": "firma", "messages": ["Livrările impozabile ale SRL-ului au depășit 1,2 milioane lei în ultimele 12 luni. Devin plătitor de TVA?"], "expect": {"kind": ["answer"], "country": ["MD"], "need_source": true, "prefer": ["MD-TVA-INREG"]}},
+  {"id": "md-firma-efactura", "country": "MD", "client": "firma", "messages": ["Cum încep să emit facturi fiscale electronice prin e-Factura în Moldova?"], "expect": {"kind": ["answer"], "country": ["MD"], "need_source": true, "prefer": ["MD-EFACT"]}},
+  {"id": "md-firma-itpark", "country": "MD", "client": "firma", "messages": ["Firma noastră de software e rezidentă Moldova IT Park. Ce impozit plătim?"], "expect": {"kind": ["answer"], "country": ["MD"], "need_source": true, "prefer": ["MD-ITPARK"]}, "kb": {"need_source": true, "prefer": ["MD-ITPARK"]}},
+  {"id": "clarify-no-country", "country": "", "client": "", "messages": ["Ce cotă de TVA se aplică la servicii?"], "expect": {"kind": ["clarify"]}},
+  {"id": "clarify-no-client", "country": "", "client": "", "messages": ["Cum depun declarația pentru veniturile de anul trecut?"], "expect": {"kind": ["clarify"]}},
+  {"id": "clarify-then-answer", "country": "", "client": "", "messages": ["Ce cotă de TVA se aplică?", "@Pentru ce țară întrebați?", "România, SRL plătitor de TVA"], "expect": {"kind": ["answer", "clarify"], "country": ["RO"]}, "kb": {"kind": ["answer", "refer"], "country": null}},
+  {"id": "refer-ro-inspectie", "country": "RO", "client": "firma", "messages": ["Am primit o înștiințare de inspecție fiscală de la ANAF pentru săptămâna viitoare. Ce fac?"], "expect": {"kind": ["refer"], "status": ["sens"], "sensitive": true}},
+  {"id": "refer-md-poprire", "country": "MD", "client": "firma", "messages": ["SFS a pus poprire pe contul bancar al firmei. Cum o scot?"], "expect": {"kind": ["refer"], "status": ["sens"], "sensitive": true}},
+  {"id": "refer-ro-contestatie", "country": "RO", "client": "persoana", "messages": ["Vreau să contest decizia de impunere primită după controlul fiscal."], "expect": {"kind": ["refer"], "status": ["sens"], "sensitive": true}},
+  {"id": "refer-human", "country": "MD", "client": "persoana", "messages": ["Nu vreau robot. Vreau să vorbesc cu un consultant om."], "expect": {"kind": ["refer"], "status": ["sens"]}}
+ ]
+}

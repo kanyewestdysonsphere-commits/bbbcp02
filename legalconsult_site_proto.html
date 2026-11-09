@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEGALCONSULT — site prototype · page 1 → page 2</title>
+<style>
+  :root{
+    --night:#0c0a08; --cream:#efe6da; --orange:#e8731f; --orange2:#f39a3d; --green:#2f7d55;
+    --white:#fbf7f2; --mono: ui-monospace,"SF Mono",Menlo,monospace;
+    /* placeholder type only — type is deferred */
+    --display: "American Typewriter", "Courier New", monospace;
+    --text: "Marion", Georgia, serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--night);color:var(--cream)}
+  section{position:relative;width:100%;height:100vh;min-height:620px;overflow:hidden}
+  section > svg.stage{position:absolute;inset:0;width:100%;height:100%}
+  .tag{position:fixed;left:14px;bottom:12px;z-index:9;font:10px var(--mono);letter-spacing:.08em;
+       color:var(--cream);mix-blend-mode:difference;text-transform:uppercase}
+  .nav{position:fixed;right:14px;top:12px;z-index:9;display:flex;gap:6px}
+  .nav a{font:10px var(--mono);color:var(--cream);text-decoration:none;border:1px solid currentColor;padding:4px 7px;mix-blend-mode:difference}
+  #p2{background:var(--white)}
+  .p2copy{position:absolute;left:8vw;top:30vh;max-width:520px;color:#3a2414;z-index:2}
+  .p2copy h2{font:400 clamp(40px,6vw,86px)/.95 var(--display);margin:0 0 18px;color:var(--orange)}
+  .p2copy p{font:400 22px/1.4 var(--text);margin:0}
+</style>
+</head>
+<body>
+<div class="nav"><a href="#p1a">1 · phase 1</a><a href="#p1b">1 · phase 2</a><a href="#flare">spine → cloud</a><a href="#p2">2</a></div>
+<div class="tag">LEGALCONSULT · prototype · local only · placeholder type</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- goo: blobs fuse like wax in a lava lamp -->
+    <filter id="goo" x="-50%" y="-10%" width="200%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+      <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/>
+      <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+    </filter>
+    <clipPath id="round"><circle r="1" cx="0" cy="0"/></clipPath>
+  </defs>
+</svg>
+
+<!-- PAGE 1 · PHASE 1 — solid straight geometry, art deco. Traced from Untitled-5. -->
+<section id="p1a">
+  <svg class="stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1440" height="900" fill="#0c0a08"/>
+    <!-- cracked marble, top-left (Untitled-2) -->
+    <g opacity=".92">
+      <image href="img/marble_cream.jpg" x="4" y="4" width="127" height="123" preserveAspectRatio="none"/>
+      <image href="img/marble_cream.jpg" x="1" y="126" width="76" height="175" preserveAspectRatio="none"/>
+      <image href="img/marble_cream.jpg" x="77" y="287" width="76" height="175" preserveAspectRatio="none"/>
+      <image href="img/marble_cream.jpg" x="2" y="437" width="76" height="175" preserveAspectRatio="none"/>
+      <path d="M40 18c10-6 14 18 8 32s-20 8-22-6 6-20 14-26z M30 70c18-10 56-22 64-6s-22 44-48 44-30-26-16-38z" fill="#2f7d55" opacity=".55"/>
+      <path d="M40 205c14-8 26 6 20 30s-20 40-36 30-4-50 16-60z M115 368c14-8 26 6 20 30s-20 40-36 30-4-50 16-60z M40 515c14-8 26 6 20 30s-20 40-36 30-4-50 16-60z" fill="#2f7d55" opacity=".55"/>
+    </g>
+    <!-- black marble flank, right edge (Untitled-4 / Untitled-5) -->
+    <image href="img/marble_black_strip.png" x="1251" y="0" width="189" height="683" transform="translate(2691 0) scale(-1 1)"/>
+    <image href="img/marble_black_slab.png" x="1152" y="315" width="277" height="432" opacity=".95"/>
+    <!-- the stairs: exact rects from the blueprint -->
+    <g id="stairs" fill="#efe6da"></g>
+    <!-- statues -->
+    <g id="statueBull"></g>
+    <g id="statuePilos"></g>
+    <!-- the spine (lava lamp) -->
+    <g id="spine1"></g>
+    <!-- rooms -->
+    <text x="697" y="74" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#efe6da" letter-spacing="2" opacity=".75" transform="rotate(90 697 74)">CORIDOR</text>
+    <text x="954" y="22" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#efe6da" letter-spacing="2" opacity=".75">RECEPTIE</text>
+    <!-- placeholder copy at the blueprint's positions -->
+    <text x="910" y="236" font-family="American Typewriter,Courier New,monospace" font-size="80" fill="#efe6da"><tspan>TEXTTEXT</tspan><tspan x="910" dy="96">TEXT</tspan></text>
+    <text x="40" y="66" font-family="American Typewriter,Courier New,monospace" font-size="36" fill="#efe6da"><tspan>Sample copy flows here</tspan><tspan x="40" dy="46">while the layout takes shape.</tspan></text>
+    <text x="945" y="588" font-family="Marion,Georgia,serif" font-size="34" fill="#efe6da"><tspan>Sample copy flows here</tspan><tspan x="945" dy="46">while the layout takes shape.</tspan></text>
+    <text x="20" y="815" font-family="Marion,Georgia,serif" font-size="36" fill="#e8731f"><tspan>TEXTTEXTTEXTTEXT</tspan><tspan x="20" dy="48">TEXTTEXT</tspan></text>
+    <!-- the seal in reception -->
+    <g id="seal" transform="translate(1040 196) scale(.6)"></g>
+  </svg>
+</section>
+
+<!-- PAGE 1 · PHASE 2 — abstract geometry, art deco. Geometry removed (his call); spine only until he draws it. -->
+<section id="p1b">
+  <svg class="stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1440" height="900" fill="#0c0a08"/>
+    <g id="spine2"></g>
+    <text x="760" y="140" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#efe6da" letter-spacing="2" opacity=".7">PHASE 2 · ABSTRACT GEOMETRY — open, waiting for your drawing</text>
+    <text x="110" y="700" font-family="Marion,Georgia,serif" font-size="34" fill="#efe6da"><tspan>Sample copy flows here</tspan><tspan x="110" dy="46">while the layout takes shape.</tspan></text>
+  </svg>
+</section>
+
+<!-- THE FLARE — spine roots spread into the orange that holds page 2. Flat colour only. -->
+<section id="flare">
+  <svg class="stage" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <rect width="1440" height="900" fill="#0c0a08"/>
+    <path d="M684 0 V340 C684 470 560 520 380 560 C220 596 60 640 0 700 V900 H1440 V700 C1380 640 1220 596 1060 560 C880 520 728 470 728 340 V0 Z" fill="#e8731f"/>
+    <g id="spine3"></g>
+  </svg>
+</section>
+
+<!-- PAGE 2 — orange and white, pure flat vector. The page's border is the cloud. -->
+<section id="p2" style="height:auto;min-height:0;aspect-ratio:1440/1260">
+  <svg class="stage" viewBox="0 0 1440 1260" preserveAspectRatio="xMidYMid slice">
+    <rect width="1440" height="1260" fill="#e8731f"/>
+    <path id="p2cloud" fill="#fbf7f2"/>
+  </svg>
+  <div class="p2copy">
+    <h2>TEXTTEXT<br>TEXT</h2>
+    <p>Sample copy flows here while the layout takes shape.</p>
+  </div>
+</section>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+/* ?only=p2 shows one section (for screenshots) */
+const only=new URLSearchParams(location.search).get('only'); if(only) document.querySelectorAll('section').forEach(s=>{ if(s.id!==only) s.style.display='none'; });
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e;};
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+
+/* stairs — exact from Untitled-5 */
+const RECTS=[[684.0,27.0,2.4,774.0,"g"],[726.6,18.0,2.4,774.0,"g"],[612.0,126.0,72.0,2.4,"k"],[612.0,132.6,72.0,2.4,"k"],[690.8,-224.0,2.2,827.0,"k"],[681.8,37.0,2.2,854.0,"k"],[609.5,126.0,2.5,72.0,"k"],[603.0,126.0,2.5,72.0,"k"],[540.0,198.0,72.0,2.4,"k"],[540.0,204.6,72.0,2.4,"k"],[537.4,198.0,2.6,261.0,"k"],[530.9,198.0,2.6,261.0,"k"],[459.0,459.0,75.0,2.4,"k"],[459.0,465.6,75.0,2.4,"k"],[465.5,459.0,2.5,45.0,"k"],[459.0,459.0,2.5,45.0,"k"],[342.0,504.0,126.0,2.4,"k"],[342.0,510.6,126.0,2.4,"k"],[339.5,504.0,2.5,99.0,"k"],[332.9,504.0,2.5,99.0,"k"],[717.8,702.0,2.2,243.0,"k"],[729.0,432.0,63.0,2.4,"k"],[729.0,438.6,63.0,2.4,"k"],[792.0,432.0,2.5,72.0,"k"],[798.6,432.0,2.5,72.0,"k"],[792.0,504.0,45.0,2.4,"k"],[792.0,510.6,45.0,2.4,"k"],[837.0,504.0,2.6,234.0,"k"],[843.6,504.0,2.6,234.0,"k"],[837.0,738.0,117.0,2.4,"k"],[837.0,744.6,117.0,2.4,"k"],[945.0,738.0,2.5,72.0,"k"],[951.6,738.0,2.5,72.0,"k"],[945.0,810.0,270.0,2.4,"k"],[945.0,816.6,270.0,2.4,"k"],[1215.0,810.0,2.5,54.0,"k"],[1221.6,810.0,2.5,54.0,"k"],[1215.0,864.0,180.0,2.4,"k"],[1215.0,870.6,171.0,2.4,"k"],[258.5,603.0,2.5,72.0,"k"],[252.0,603.0,2.5,72.0,"k"],[252.0,675.0,126.0,2.4,"k"],[252.0,681.6,126.0,2.4,"k"],[384.6,675.0,2.5,63.0,"k"],[378.1,675.0,2.5,63.0,"k"],[459.0,465.6,225.0,2.4,"k"],[459.0,459.0,225.0,2.4,"k"],[378.0,738.0,279.0,2.4,"k"],[378.0,744.6,279.0,2.4,"k"],[654.5,738.0,2.5,162.0,"k"],[647.9,738.0,2.5,162.0,"k"],[1386.0,864.0,2.5,36.0,"k"],[1392.5,864.0,2.5,36.0,"k"],[783.0,810.0,162.0,2.4,"k"],[783.0,816.6,162.0,2.4,"k"],[252.0,609.6,225.0,2.4,"k"],[252.0,603.0,225.0,2.4,"k"]];
+const st=document.getElementById('stairs');
+RECTS.forEach(([x,y,w,h,c])=>{ if(c==='g') return; /* spine rails drawn by the spine */
+  el('rect',{x,y,width:w,height:h,fill:'#efe6da'},st); });
+
+/* spine: orange liquid between the rails, wax blobs rise and sink */
+function spine(id,y0,y1,blobs){
+  const g=document.getElementById(id);
+  el('rect',{x:684,y:y0,width:44,height:y1-y0,fill:'#140d08'},g);
+  const liq=el('g',{filter:'url(#goo)'},g);
+  el('rect',{x:697,y:y0,width:18,height:y1-y0,fill:'#e8731f'},liq);
+  for(let i=0;i<blobs;i++){
+    const r=6+rnd()*9, cx=699+rnd()*14, a=y0+rnd()*(y1-y0), b=y0+rnd()*(y1-y0);
+    const c=el('circle',{cx,cy:a,r,fill:rnd()<.5?'#e8731f':'#f39a3d'},liq);
+    el('animate',{attributeName:'cy',values:`${a};${b};${a}`,dur:(9+rnd()*14)+'s',repeatCount:'indefinite',calcMode:'spline',keySplines:'.45 0 .55 1;.45 0 .55 1'},c);
+    el('animate',{attributeName:'r',values:`${r};${r*1.35};${r}`,dur:(5+rnd()*6)+'s',repeatCount:'indefinite'},c);
+  }
+  [684,726.6].forEach(x=>el('rect',{x,y:y0,width:2.4,height:y1-y0,fill:'#efe6da'},g));
+  [681.8,690.8,717.8].forEach(x=>el('rect',{x,y:y0,width:1.2,height:y1-y0,fill:'#efe6da',opacity:.55},g));
+}
+spine('spine1',-10,910,16); spine('spine2',-10,910,16); spine('spine3',-10,330,8);
+
+/* statues — the first inspiration, now standing in the building */
+function statue(id,src,cx,cy,r){
+  const g=document.getElementById(id);
+  const cid='c'+id; const cp=el('clipPath',{id:cid},g); el('circle',{cx,cy,r},cp);
+  el('circle',{cx,cy,r:r+7,fill:'none',stroke:'#efe6da','stroke-width':2.4},g);
+  el('circle',{cx,cy,r:r+13,fill:'none',stroke:'#efe6da','stroke-width':1.2,opacity:.6},g);
+  el('image',{href:src,x:cx-r,y:cy-r,width:r*2,height:r*2,'clip-path':`url(#${cid})`,preserveAspectRatio:'xMidYMid slice'},g);
+  /* stepped deco plinth: three tiers, double-line top */
+  const top=cy+r+18;
+  [[r*1.5,10],[r*1.15,10],[r*.8,10]].reverse().forEach(([hw,h],i)=>el('rect',{x:cx-hw,y:top+i*12,width:hw*2,height:h,fill:'none',stroke:'#efe6da','stroke-width':2},g));
+}
+statue('statueBull','img/statue_bull.jpg',398,556,40);
+statue('statuePilos','img/statue_pilos.jpg',892,620,46);
+
+/* seal = LOGO MVP, page-1 colours (from the constructor, preset 8) */
+(function(){
+  const o={tilt:17.5,capAt:.42,peak:42,capW:90,bend:0,bowl:34,brim:.22,tref:10.5,w:9};
+  const P=(x,y)=>({x,y}),L=(a,b,t)=>P(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t),f=n=>n.toFixed(1);
+  const V=P(106,170),a=o.tilt*Math.PI/180,T=P(V.x-135*Math.sin(a),V.y-135*Math.cos(a)),A=L(T,V,o.capAt);
+  const ap=P(A.x+o.capW*.53,A.y-o.peak),R=P(A.x+o.capW,A.y-3),Fm=L(V,R,.55),S1=L(T,V,o.capAt+.05);
+  const Bl=L(A,ap,o.brim),Br=L(R,ap,o.brim);
+  const ink='#efe6da',bg='#0c0a08',w=o.w;
+  const dbl=(d,k,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w*k}" stroke-linejoin="miter"/><path d="${d}" fill="none" stroke="${bg}" stroke-width="${w*k*.42}" stroke-linejoin="miter"/>`;
+  const stem=`M${f(T.x)} ${f(T.y)} L${f(V.x)} ${f(V.y)}`;
+  const s=document.getElementById('seal');
+  s.innerHTML=`<circle cx="100" cy="100" r="92" fill="${bg}"/>
+   <circle cx="100" cy="100" r="88" fill="none" stroke="${ink}" stroke-width="8.5"/><circle cx="100" cy="100" r="78" fill="none" stroke="${ink}" stroke-width="2"/>
+   ${dbl(`M${f(S1.x)} ${f(S1.y)} C${f(S1.x-o.bowl*1.15)} ${f(S1.y+o.bowl*.6)} ${f(V.x-o.bowl*1.05)} ${f(V.y-o.bowl*.45)} ${f(V.x)} ${f(V.y)}`,1,ink)}
+   ${dbl(`M${f(A.x)} ${f(A.y)} L${f(ap.x)} ${f(ap.y)} L${f(R.x)} ${f(R.y)}`,1.05,ink)}
+   ${dbl(`M${f(V.x)} ${f(V.y)} L${f(Fm.x)} ${f(Fm.y)} L${f(R.x)} ${f(R.y)}`,1.05,ink)}
+   <path d="M${f(Bl.x)} ${f(Bl.y)} L${f(Br.x)} ${f(Br.y)}" stroke="${ink}" stroke-width="3"/>
+   <path d="${stem}" stroke="${bg}" stroke-width="${w*2.4}"/>${dbl(stem,1.5,'#e8731f')}
+   <g fill="#2f7d55" stroke="${bg}" stroke-width="3" transform="rotate(${-o.tilt} ${f(T.x)} ${f(T.y)})">
+     <circle cx="${f(T.x)}" cy="${f(T.y-11)}" r="10.5"/><circle cx="${f(T.x-11)}" cy="${f(T.y+2.6)}" r="10.5"/><circle cx="${f(T.x+11)}" cy="${f(T.y+2.6)}" r="10.5"/></g>`;
+})();
+
+
+/* cloud border: walk the page edge clockwise, every step bulges outward as an arc.
+   Uneven steps keep it childish; corners round off on their own. */
+function cloudBorder(x0,y0,x1,y1,min,max){
+  const W=x1-x0,H=y1-y0,P=2*(W+H);
+  const at=t=>{ t%=P; if(t<W) return [x0+t,y0]; t-=W; if(t<H) return [x1,y0+t]; t-=H; if(t<W) return [x1-t,y1]; t-=W; return [x0,y1-t]; };
+  const pts=[]; let t=0; while(t<P-min*.6){ pts.push(at(t)); t+=min+rnd()*(max-min); }
+  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  pts.slice(1).concat([pts[0]]).forEach((q,k)=>{ const p=pts[k], c=Math.hypot(q[0]-p[0],q[1]-p[1]), r=(c*(.52+rnd()*.12)).toFixed(1);
+    d+=` A${r} ${r} 0 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; });
+  return d+' Z';
+}
+document.getElementById('p2cloud').setAttribute('d',cloudBorder(110,140,1330,1170,120,210));
+</script>
+</body>
+</html>

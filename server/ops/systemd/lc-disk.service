@@ -1,0 +1,7 @@
+[Unit]
+Description=LegalConsult disk space alert
+
+[Service]
+Type=oneshot
+ExecStart=/opt/legalconsult/server/ops/diskcheck.sh
+Nice=10

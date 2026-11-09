@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contul meu — LegalConsult.md</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/mark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/lc.css?11">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>LegalConsult.md</a>
+    <nav aria-label="Cont">
+      <a class="on" href="#solicitari">Solicitări <span id="ctAct">0</span></a>
+      <a href="#istoric">Istoric</a><a href="#documente">Documente</a><a href="#plati">Plăți</a><a href="#profil">Profil</a>
+    </nav>
+    <div class="who" id="who">Fără cont</div>
+  </aside>
+  <main class="main">
+    <div class="top-row"><h1>Contul meu</h1><a class="btn sm" href="index.html#agent">Întrebare</a><a class="btn sm" href="index.html#cerere">Solicitare</a></div>
+    <div class="banner" id="netBanner" role="alert" hidden></div>
+    <section class="panel" id="intra" hidden aria-labelledby="authH">
+      <header id="authH">Intrați în cont</header>
+      <div class="body" id="authBody"></div>
+    </section>
+    <div class="kpis" id="kpis">
+      <div><b data-k="work">—</b><span>În lucru</span></div><div><b data-k="done">—</b><span>Validate</span></div><div><b data-k="docs">—</b><span>Documente</span></div>
+    </div>
+    <div class="grid2">
+      <section class="panel" id="solicitari">
+        <header>Solicitări în lucru</header>
+        <table class="rows"><thead><tr><th>Nr.</th><th>Solicitare</th><th>Statut</th></tr></thead><tbody id="actRows"></tbody></table>
+      </section>
+      <section class="panel" id="traseu" tabindex="-1" aria-live="polite">
+        <header id="trHead">Traseu</header>
+        <div class="body" id="trBody"><p class="muted">Alegeți o solicitare.</p></div>
+      </section>
+    </div>
+    <section class="panel" id="istoric">
+      <header>Istoricul consultațiilor</header>
+      <table class="rows"><thead><tr><th>Data</th><th>Subiect</th><th>Statut</th><th></th></tr></thead><tbody id="histRows"></tbody></table>
+    </section>
+    <div class="grid2">
+      <section class="panel" id="documente"><header>Documente</header><table class="rows"><tbody id="docRows"></tbody></table></section>
+      <section class="panel" id="plati"><header>Plăți</header><div class="body"><p>Achitarea online: [—]</p></div></section>
+    </div>
+    <section class="panel" id="profil">
+      <header>Profil și confidențialitate</header>
+      <div class="body">
+        <p class="mono" id="meLine" hidden></p>
+        <p>Informațiile private ale clienților stau separat de baza de cunoștințe.</p>
+        <p class="rights" id="rights" hidden><button type="button" class="btn sm" id="meExport">Descarcă datele mele</button> <button type="button" class="btn sm" id="meErase">Șterge datele mele</button> <span class="mono muted" id="meNote" role="status"></span></p>
+        <p class="mono"><a href="confidentialitate.html">Confidențialitate</a> · <a href="termeni.html">Termeni</a></p>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="tabs-m" aria-label="Cont mobil">
+  <a class="on" href="#solicitari">Solicitări</a><a href="#istoric">Istoric</a><a href="#plati">Plăți</a><a href="#profil">Profil</a><a href="index.html#agent">Întrebare</a>
+</nav>
+<script src="assets/api-config.js"></script>
+<script src="assets/store.js?2"></script>
+<script src="assets/cont.js?2"></script>
+</body>
+</html>

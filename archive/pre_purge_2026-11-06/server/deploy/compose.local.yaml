@@ -1,0 +1,11 @@
+# Local test only (no tunnel). Publishes the app on loopback.
+#   cd <release root>
+#   LC_APP_ENV=server/deploy/local.env LC_DATA_DIR=/tmp/lc-test-data \
+#     docker compose -f server/deploy/compose.yaml -f server/deploy/compose.local.yaml up --build app
+# local.env: LC_ENV=dev, LC_HOSTS=127.0.0.1:8421,localhost:8421 (see RUNBOOK appendix).
+services:
+  app:
+    ports:
+      - "127.0.0.1:8421:8421"
+  cloudflared:
+    profiles: ["tunnel"]            # not started unless --profile tunnel

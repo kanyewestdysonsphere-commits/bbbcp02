@@ -1,0 +1,6 @@
+# Only if systemd timers are not used (install.sh installs timers by default).
+# sudo crontab -e   and paste:
+*/5 * * * *  /opt/legalconsult/server/ops/healthcheck.sh >/dev/null 2>&1
+7 * * * *    /opt/legalconsult/server/ops/diskcheck.sh   >/dev/null 2>&1
+15 2 * * *   /opt/legalconsult/server/ops/backup.sh      >/dev/null 2>&1
+30 4 1 * *   /opt/legalconsult/server/ops/restore-test.sh >/dev/null 2>&1

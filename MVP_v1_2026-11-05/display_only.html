@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LegalConsult.md — prezentare</title>
+<meta name="description" content="Consultanță juridică online în dreptul Republicii Moldova. Răspuns cu temei legal, verificat de consultant. Documente și plată online.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230c0a08%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23e8731f%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225.5%22%20fill%3D%22%23f39a3d%22/%3E%3C/svg%3E%0A" type="image/svg+xml">
+<style>
+/* =========================================================================
+   LegalConsult.md — prototype styles
+   The building: night ground, cream lines, orange spine, green accents.
+   The platform: orange field, white cloud pages.
+   Type is deferred: the families below are local placeholders only
+   (no web fonts — nothing phones home).
+
+   1. Tokens
+   2. Base
+   3. Components   (double line, labels, buttons, fields, status tags)
+   4. Site chrome  (header, drawer, footer)
+   5. Sections     (hero, trust, corridor, stair, flare, platform clouds)
+   6. App pages    (client cabinet + admin: shell, rail, panels, tables)
+   7. Responsive
+   8. Motion
+   ========================================================================= */
+
+
+/* ---------- 1. Tokens ---------------------------------------------------- */
+:root{
+  /* palette — fixed, do not add hues */
+  --night:#0c0a08; --night2:#15110d;
+  --cream:#efe6da; --cream2:#cfc4b4;
+  --orange:#e8731f; --orange2:#f39a3d; --orange-deep:#c95c10;
+  --orange-ink:#a84a0c;            /* same orange, darkened: orange TEXT on light (AA 5.4:1) */
+  --green:#2f7d55; --green2:#3f9a6b; --green-tint:#eef6f1;
+  --white:#fbf7f2; --paper:#fcf8f2; --ink:#1d150e; --ink2:#5b4a3b;
+  --ochre:#8a6d00; --alarm:#b3261e;
+
+  /* hairlines */
+  --hair-d:rgba(239,230,218,.14);  --hair-d-soft:rgba(239,230,218,.08);
+  --hair-l:rgba(29,21,14,.15);     --hair-l-soft:rgba(29,21,14,.10); --hair-l-strong:rgba(29,21,14,.25);
+
+  /* type */
+  --display:"American Typewriter","Courier New",ui-monospace,monospace;
+  --text:"Marion",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --track-s:.08em; --track:.12em; --track-m:.14em; --track-l:.2em;
+
+  /* lines + geometry */
+  --line:1.5px; --gap:3px; --radius:2px;
+  --wrap:1240px; --wrap-wide:1400px; --gutter:28px;
+  --hdr:68px; --spine:14px; --rail-w:260px;
+  --ctl:48px; --ctl-sm:36px;
+
+  /* interaction */
+  --focus:var(--orange2);
+  --ease:cubic-bezier(.2,.8,.2,1); --t:.18s;
+}
+
+
+/* ---------- 2. Base ------------------------------------------------------ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 var(--text);
+     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:rgba(232,115,31,.18)}
+h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button:disabled,.btn:disabled{opacity:.5;cursor:not-allowed}
+::selection{background:var(--orange2);color:var(--night)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+/* light surfaces take a dark focus ring (orange2 on white is under 3:1) */
+.platform,.foot,body.app .main{--focus:var(--ink)}
+[id]{scroll-margin-top:calc(var(--hdr) + 12px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:13px}
+.muted{color:var(--ink2)}
+
+
+/* ---------- 3. Components ------------------------------------------------ */
+/* the double line (wall + brass reveal) */
+.dbl{position:relative;border-top:var(--line) solid currentColor}
+.dbl::after{content:"";position:absolute;left:0;right:0;top:var(--gap);border-top:1px solid currentColor;opacity:.75}
+
+/* labels */
+.plaque{display:inline-block;font:11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;padding:7px 10px 6px;border:1px solid currentColor;opacity:.9}
+.kicker{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--orange2)}
+.sec-no{font:12px var(--mono);letter-spacing:var(--track-m);opacity:.6}
+.mono-b{font:700 13px var(--mono);letter-spacing:var(--track-s)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--ctl);padding:0 22px;
+     border:var(--line) solid currentColor;border-radius:var(--radius);background:none;cursor:pointer;
+     font:13px var(--mono);letter-spacing:var(--track);text-transform:uppercase;text-decoration:none;
+     transition:background-color var(--t),color var(--t),border-color var(--t),filter var(--t)}
+.btn:active:not(:disabled){filter:brightness(.92)}
+.btn-sm{min-height:var(--ctl-sm);padding:0 14px;font-size:11px}
+/* disabled on light surfaces: a dashed outline, not a washed-out fill */
+:is(.platform,body.app) .btn:disabled{opacity:1;background:transparent;color:var(--ink2);border-color:rgba(91,74,59,.5);border-style:dashed;filter:none}
+/* text on an orange fill is night, not white: white on #e8731f is 3.0:1, night is 6.5:1 */
+.btn-orange{background:var(--orange);border-color:var(--orange);color:var(--night)}
+.btn-orange:hover:not(:disabled){background:var(--orange2);border-color:var(--orange2)}
+.btn-line:hover:not(:disabled){background:rgba(239,230,218,.08)}
+.btn-ink{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.btn-ink:hover:not(:disabled){background:var(--night);border-color:var(--night)}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-green:hover:not(:disabled){filter:brightness(.9)}
+.btn-line-ink{border-color:var(--ink);color:var(--ink);background:#fff}
+.btn-line-ink:hover:not(:disabled){background:var(--ink);color:#fff}
+/* outline buttons sitting on light app surfaces */
+body.app .main .btn-line{color:var(--ink);border-color:var(--ink);background:#fff}
+body.app .main .btn-line:hover:not(:disabled){background:var(--ink);color:#fff}
+
+/* fields (light surfaces) */
+.field label{display:block;font:11px var(--mono);letter-spacing:var(--track-m);text-transform:uppercase;margin-bottom:7px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;min-height:var(--ctl);border:var(--line) solid var(--ink);border-radius:0;background:#fff;
+     padding:11px 12px;font-size:16px;color:var(--ink);transition:border-color var(--t),box-shadow var(--t)}
+.field textarea{min-height:120px;resize:vertical}
+.field :is(input,select,textarea):focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(232,115,31,.45)}
+.field :is(input,textarea)::placeholder,.composer textarea::placeholder{color:rgba(91,74,59,.75)}
+.field :is(input,select,textarea):user-invalid{border-color:var(--alarm)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink2);cursor:pointer}
+.check input{flex:0 0 auto;width:20px;height:20px;margin-top:3px;accent-color:var(--orange)}
+
+/* status tags */
+.st{display:inline-block;font:10px var(--mono);letter-spacing:var(--track);text-transform:uppercase;padding:4px 7px;border:1px solid currentColor;white-space:nowrap}
+.st.ai{color:var(--orange-ink)}
+.st.wait{color:var(--ochre)}
+.st.ok{color:var(--green)}
+.st.sens{color:var(--alarm)}
+.st.hum{color:#fff;background:var(--green);border-color:var(--green)}
+.st.new{color:var(--night);background:var(--orange);border-color:var(--orange)}
+
+
+/* ---------- 4. Site chrome ----------------------------------------------- */
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(12,10,8,.9);border-bottom:1px solid rgba(239,230,218,.10);
+     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .25s,border-color .25s}
+.top.solid{background:rgba(12,10,8,.94);border-color:var(--hair-d)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:var(--hdr);max-width:var(--wrap-wide)}
+.top .acts{display:flex;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px var(--display);letter-spacing:.04em;white-space:nowrap}
+.brand .mk{width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font:700 11px var(--mono)}
+.brand small{font:11px var(--mono);opacity:.6;letter-spacing:.1em}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font:12px var(--mono);letter-spacing:var(--track-m);text-transform:uppercase;opacity:.85;transition:color var(--t),opacity var(--t)}
+.nav a:hover{opacity:1;color:var(--orange2)}
+.burger{display:none;margin-left:auto;width:var(--ctl);height:var(--ctl);border:1px solid currentColor;background:none;cursor:pointer}
+.burger span{display:block;width:20px;height:1.5px;background:currentColor;margin:5px auto}
+
+/* drawer — hidden from tab order while closed */
+.drawer{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:22px 24px 30px;background:var(--night);
+        transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s linear .35s}
+.drawer.open{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+.drawer .close{align-self:flex-end;width:var(--ctl);height:var(--ctl);border:1px solid var(--cream);background:none;color:var(--cream);font:20px var(--mono);cursor:pointer}
+.drawer nav{display:flex;flex-direction:column;margin-top:26px;border-left:4px solid var(--orange);padding-left:18px}
+.drawer nav a{padding:13px 0;font:22px var(--display);text-decoration:none;border-bottom:1px solid rgba(239,230,218,.12);transition:color var(--t)}
+.drawer nav a:hover{color:var(--orange2)}
+.drawer .acts{margin-top:auto;display:grid;gap:10px}
+
+/* footer — night text on the orange field (white was 3.0:1); the brand mark stays white */
+.foot{background:var(--orange);color:var(--night);padding:0 0 40px}
+.foot .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-top:40px;border-top:1px solid rgba(12,10,8,.28)}
+.foot h4{font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.foot a{text-decoration:none;display:block;padding:4px 0}
+.foot .grid a:not(.brand):hover{text-decoration:underline}
+.foot .legal{margin-top:34px;font:12px/1.6 var(--mono);opacity:.85}
+
+
+/* ---------- 5. Sections -------------------------------------------------- */
+/* hero: the building */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--night)}
+.hero svg.building{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:absolute;left:60%;top:13%;width:min(560px,38%);z-index:2}
+.hero h1{font:400 clamp(34px,3.4vw,52px)/1.06 var(--display);margin:18px 0;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--orange2)}
+.hero .lead{font-size:19px;max-width:520px;color:var(--cream2);margin:0 0 22px}
+.ask{display:flex;border:var(--line) solid var(--cream);background:rgba(12,10,8,.85);transition:border-color var(--t),box-shadow var(--t)}
+.ask:focus-within{border-color:var(--orange2);box-shadow:0 0 0 3px rgba(243,154,61,.25)}
+.ask textarea{flex:1;min-width:0;border:0;background:none;color:var(--cream);padding:14px 16px;font-size:17px;resize:none;min-height:64px;outline:none}
+.ask textarea::placeholder{color:rgba(239,230,218,.5)}
+.ask .btn{border-radius:0;min-height:auto}
+.hero .ex{margin:14px 0 0;font:13px var(--mono);color:var(--cream2)}
+.hero .ex a{color:var(--orange2);text-decoration:none;border-bottom:1px solid rgba(243,154,61,.4);transition:border-color var(--t)}
+.hero .ex a:hover{border-bottom-color:var(--orange2)}
+
+/* trust strip */
+.trust{background:var(--night);border-top:1px solid var(--hair-d);border-bottom:1px solid var(--hair-d)}
+.trust ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);max-width:var(--wrap-wide)}
+.trust li{padding:22px 26px;border-left:1px solid var(--hair-d);font-size:15px;color:var(--cream2)}
+.trust li:first-child{border-left:0}
+.trust b{display:block;font:12px var(--mono);letter-spacing:var(--track-m);text-transform:uppercase;color:var(--cream);margin-bottom:4px}
+
+/* section heads (night) */
+.sec-head{position:relative;z-index:1;text-align:center;max-width:640px;margin:0 auto 70px;background:var(--night);padding:18px 26px}
+.sec-head h2{font:400 clamp(30px,3vw,44px)/1.1 var(--display);margin:10px 0 12px}
+.sec-head p{margin:0;color:var(--cream2)}
+
+/* the corridor: rooms hang off the spine */
+.corridor{position:relative;padding:110px 0 90px}
+.corridor::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:43px;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--cream) 0 2px,transparent 2px 7px,var(--night2) 7px 36px,transparent 36px 41px,var(--cream) 41px 43px)}
+.corridor::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--spine);transform:translateX(-50%);background:var(--orange);border-radius:7px}
+.rooms{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;column-gap:140px;row-gap:56px;max-width:1160px;margin:0 auto;padding:0 var(--gutter)}
+.room{position:relative;background:var(--night2);padding:30px 30px 26px;color:var(--cream)}
+.room:nth-child(even){transform:translateY(64px)}
+.room::before{content:"";position:absolute;top:50%;width:70px;border-top:var(--line) solid var(--cream);opacity:.5}
+.room:nth-child(odd)::before{right:-70px}
+.room:nth-child(even)::before{left:-70px}
+.room .door{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;margin-bottom:16px}
+.room .plaque{white-space:nowrap}
+.room .who{font:11px var(--mono);letter-spacing:var(--track-s);color:var(--cream2)}
+.room h3{font:400 25px/1.15 var(--display);margin:0 0 10px}
+.room p{margin:0 0 18px;color:var(--cream2);font-size:16px}
+.room a.more{font:12px var(--mono);letter-spacing:var(--track);text-transform:uppercase;color:var(--orange2);text-decoration:none;
+             border-bottom:1px solid transparent;transition:border-color var(--t)}
+.room a.more:hover{border-bottom-color:currentColor}
+.domains-line{position:relative;z-index:1;text-align:center;margin:120px auto 0;max-width:720px;padding:14px 20px;background:var(--night);
+              font:13px var(--mono);letter-spacing:var(--track-m);text-transform:uppercase;color:var(--cream2)}
+
+/* the stair: how it works */
+.stair{position:relative;overflow:hidden;background:var(--night);padding:100px 0 120px}
+.stair .sec-head{margin-bottom:56px}
+.steps{list-style:none;margin:0 auto;padding:0 var(--gutter);max-width:1160px}
+.steps li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:22px 0 28px;max-width:620px;color:var(--cream)}
+.steps li:nth-child(2){margin-left:16%}
+.steps li:nth-child(3){margin-left:32%}
+.steps li::after{content:"";position:absolute;right:-1px;top:0;height:100%;border-right:var(--line) solid var(--cream);opacity:.55}
+.steps .n{font:400 40px/1 var(--display);color:var(--orange2)}
+.steps h3{font:400 22px/1.2 var(--display);margin:0 0 6px}
+.steps p{margin:0;color:var(--cream2);font-size:16px}
+
+/* the flare: spine floods into the platform */
+.flare{position:relative;height:80vh;min-height:520px;background:var(--night)}
+.flare svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* the platform: orange field, white cloud pages */
+.platform{background:var(--orange);color:var(--ink);padding:20px 0 120px}
+.cloud{position:relative;max-width:1120px;margin:0 auto 120px;padding:76px 72px 70px;color:var(--ink)}
+.cloud:last-child{margin-bottom:0}
+.cloud > svg.cloud-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+.cloud > *:not(svg){position:relative;z-index:1}
+.cloud .kicker{color:var(--orange-ink)}
+.cloud h2{font:400 clamp(28px,3vw,44px)/1.1 var(--display);margin:8px 0 12px;color:var(--ink)}
+
+/* § 3 chat */
+.chat{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:26px}
+.chat > *{min-width:0}
+.chat-win{display:flex;flex-direction:column;min-height:560px;max-height:680px;border:var(--line) solid var(--ink);background:#fff}
+.chat-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:var(--line) solid var(--ink);font:12px var(--mono);letter-spacing:var(--track-s)}
+.chat-top .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.chat-top .ai-flag{margin-left:auto;background:var(--orange);color:var(--night);padding:4px 8px;font-size:10px;letter-spacing:var(--track-m)}
+.msgs{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px 18px;display:flex;flex-direction:column;gap:14px;background:var(--white)}
+.msg{max-width:84%;padding:13px 15px;font-size:15.5px;line-height:1.5;border:1px solid transparent;animation:msg-in .22s var(--ease) both}
+.msg .meta{display:block;font:10px var(--mono);letter-spacing:var(--track-m);text-transform:uppercase;margin-bottom:6px;opacity:.75}
+.msg.user{align-self:flex-end;background:var(--orange);color:var(--night)}
+.msg.ai{align-self:flex-start;background:#fff;border-color:rgba(29,21,14,.18)}
+.msg.ai .meta{color:var(--orange-ink);opacity:1}
+.msg.human{align-self:flex-start;background:var(--green-tint);border-color:var(--green)}
+.msg.human .meta{color:var(--green);opacity:1}
+.msg.sys{align-self:center;max-width:92%;background:none;border:1px dashed rgba(29,21,14,.35);font:12px/1.5 var(--mono);text-align:center}
+.msg h4{font:700 13px var(--mono);letter-spacing:.06em;margin:12px 0 4px}
+.msg ol,.msg ul{margin:4px 0 0;padding-left:20px}
+.msg .src{margin-top:12px;padding:10px 12px;background:var(--white);border-left:3px solid var(--orange);font:12px/1.5 var(--mono)}
+.msg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;background:var(--white)}
+.quick button{min-height:var(--ctl-sm);padding:8px 12px;border:1px solid var(--ink);background:#fff;font:12px var(--mono);cursor:pointer;
+              transition:background-color var(--t),color var(--t),border-color var(--t)}
+.quick button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.composer{display:flex;gap:8px;padding:12px;border-top:var(--line) solid var(--ink);background:#fff}
+.composer textarea{flex:1;min-width:0;resize:none;border:1px solid rgba(29,21,14,.3);padding:11px 12px;min-height:var(--ctl);max-height:140px;
+                   font-size:15px;background:#fff;color:var(--ink);transition:border-color var(--t)}
+.composer textarea:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(232,115,31,.45)}
+.chat-side{font-size:15px;color:var(--ink2)}
+.chat-side b{color:var(--ink)}
+.legend-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(29,21,14,.12)}
+.legend-row i{flex:0 0 12px;height:12px;margin-top:5px}
+.chat-side .small{font:12px/1.5 var(--mono);margin-top:16px;opacity:.8}
+
+/* § 4 document form + receipt */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.form .full{grid-column:1/-1}
+.receipt{display:none;margin-top:26px;padding:18px 20px;border:var(--line) solid var(--ink);border-left:4px solid var(--orange);background:#fff}
+.receipt.show{display:block;animation:msg-in .3s var(--ease) both}
+.track{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:var(--line) solid var(--ink)}
+.track li{position:relative;padding:12px 10px 0 0;font:12px/1.4 var(--mono);color:var(--ink2)}
+.track li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;border:var(--line) solid var(--ink)}
+.track li.done::before{background:var(--ink)}
+.track li.now{color:var(--ink);font-weight:700}
+.track li.now::before{background:var(--orange);border-color:var(--orange)}
+
+/* § 5 prices + faq */
+.price-table{width:100%;border-collapse:collapse;border-top:var(--line) solid var(--ink)}
+.price-table td{padding:18px 12px 18px 0;border-bottom:1px solid rgba(29,21,14,.18);vertical-align:middle}
+.price-table td:last-child{text-align:right;padding-right:0}
+.price-table b{display:block;font:400 22px/1.2 var(--display)}
+.price-table span{font:12px var(--mono);color:var(--ink2)}
+.price-table .p{font:400 22px var(--display);white-space:nowrap}
+.pay-note{margin-top:22px;font:12px/1.6 var(--mono);color:var(--ink2)}
+.cloud .faq{margin-top:44px}
+.faq details{border-top:var(--line) solid var(--ink)}
+.faq details:last-child{border-bottom:var(--line) solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font:400 20px/1.3 var(--display);position:relative;transition:color var(--t)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:24px var(--mono);color:var(--orange-ink)}
+.faq summary:hover{color:var(--orange-ink)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 20px;color:var(--ink2);max-width:760px}
+.faq details[open] p{animation:msg-in .22s var(--ease) both}
+
+
+/* ---------- 6. App pages: client cabinet + admin -------------------------
+   The spine becomes the left rail; rooms are the tabs.                      */
+body.app{background:var(--white);color:var(--ink);font-size:16px}
+.shell{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:100vh}
+.main{padding:30px 40px 80px;min-width:0}
+.main [id]{scroll-margin-top:24px}
+
+/* rail */
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 0;background:var(--night);color:var(--cream);border-right:var(--spine) solid var(--orange)}
+.rail .brand{padding:0 22px 22px;border-bottom:1px solid var(--hair-d)}
+.rail nav{display:flex;flex-direction:column;padding:14px 0}
+.rail nav a{display:flex;justify-content:space-between;align-items:center;padding:13px 22px;border-left:3px solid transparent;text-decoration:none;
+            font:12px var(--mono);letter-spacing:var(--track-m);text-transform:uppercase;opacity:.8;
+            transition:opacity var(--t),background-color var(--t),border-color var(--t)}
+.rail nav a.on,.rail nav a:hover{opacity:1;border-left-color:var(--orange);background:rgba(239,230,218,.05)}
+.rail nav a .ct{background:var(--orange);color:var(--night);font-size:10px;padding:2px 6px}
+.rail .who{margin-top:auto;padding:16px 22px;border-top:1px solid var(--hair-d);font:12px/1.5 var(--mono);opacity:.8}
+.rail .who a:hover{color:var(--orange2)}
+
+/* page bar + kpis */
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.bar h1{font:400 32px/1.1 var(--display);margin:0;flex:1;min-width:220px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:24px;border:var(--line) solid var(--ink);background:#fff}
+.kpis div{padding:16px 18px;border-left:1px solid var(--hair-l)}
+.kpis div:first-child{border-left:0}
+.kpis b{display:block;font:400 30px/1 var(--display)}
+.kpis span{font:11px var(--mono);letter-spacing:var(--track);text-transform:uppercase;color:var(--ink2)}
+
+/* panels — the header carries a short length of the orange spine */
+.panel{background:#fff;border:var(--line) solid var(--ink);margin-bottom:24px}
+.panel > header{position:relative;display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:var(--line) solid var(--ink);
+                font:12px var(--mono);letter-spacing:var(--track);text-transform:uppercase}
+.panel > header::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--orange)}
+.panel > header .r{margin-left:auto;display:flex;gap:8px}
+.panel .body{padding:18px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+
+/* tables */
+.rows{width:100%;border-collapse:collapse;font-size:15px}
+.rows th{padding:10px 12px;border-bottom:1px solid rgba(29,21,14,.2);text-align:left;color:var(--ink2);
+         font:11px var(--mono);letter-spacing:var(--track);text-transform:uppercase}
+.rows td{padding:13px 12px;border-bottom:1px solid var(--hair-l-soft);vertical-align:top;transition:background-color var(--t)}
+.rows tbody tr:hover td{background:var(--paper)}
+.rows a.mono{text-decoration:underline;text-decoration-color:var(--hair-l-strong);transition:color var(--t),text-decoration-color var(--t)}
+.rows a.mono:hover{color:var(--orange-ink);text-decoration-color:currentColor}
+
+/* segmented control (admin autonomy) */
+.seg{display:inline-flex;border:var(--line) solid var(--ink)}
+.seg button{min-height:38px;padding:8px 12px;border:0;border-left:1px solid var(--ink);background:#fff;font:11px var(--mono);letter-spacing:var(--track-s);cursor:pointer;
+            transition:background-color var(--t),color var(--t)}
+.seg button:first-child{border-left:0}
+.seg button:hover:not(.on){background:var(--paper)}
+.seg button.on{background:var(--ink);color:#fff}
+
+/* review queue (admin) */
+.review{border:var(--line) solid var(--ink);margin-bottom:16px;background:#fff}
+.review .q{padding:14px 16px;background:var(--paper);border-bottom:1px solid var(--hair-l)}
+.review .a{padding:14px 16px}
+.review .a[contenteditable=true]{outline:2px dashed var(--orange);outline-offset:-6px;background:var(--white)}
+.review .src{margin-top:10px;padding:8px 10px;border-left:3px solid var(--orange);background:var(--white);font:12px var(--mono)}
+.review footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--hair-l)}
+.review footer .note{margin-left:auto;font:12px var(--mono);color:var(--ink2)}
+
+/* knowledge base tiles */
+.kb{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kb div{border:1px solid var(--hair-l-strong);padding:14px;background:#fff}
+.kb b{display:block;font:400 26px/1 var(--display)}
+.kb span{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+
+/* timeline (client) */
+.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:var(--line) solid var(--ink)}
+.timeline li{position:relative;padding:0 0 18px 16px}
+.timeline li::before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:var(--line) solid var(--ink)}
+.timeline li.done::before{background:var(--ink)}
+.timeline li.now{font-weight:700}
+.timeline li.now::before{background:var(--orange);border-color:var(--orange)}
+.timeline small{display:block;font:11px var(--mono);font-weight:400;color:var(--ink2)}
+
+/* phone tab bar (hidden on desktop) */
+.tabs-m{display:none}
+
+
+/* ---------- 7. Responsive ------------------------------------------------ */
+@media (max-width:1080px){
+  .nav,.top .acts{display:none}
+  .burger{display:block}
+  .chat{grid-template-columns:minmax(0,1fr)}  /* legend drops under the chat (was pushed off-screen on phones) */
+  .foot .grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;padding:10px 16px;border-right:0;border-bottom:6px solid var(--orange)}
+  .rail .brand{padding:0;border:0}
+  .rail nav,.rail .who{display:none}
+  .main{padding:20px 16px 100px}
+  .main [id]{scroll-margin-top:64px}
+  .tabs-m{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--night);border-top:4px solid var(--orange);padding-bottom:env(safe-area-inset-bottom)}
+  .tabs-m a{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;min-height:var(--ctl);padding:6px 4px;text-align:center;
+            color:var(--cream);text-decoration:none;font:10px var(--mono);letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+  .tabs-m a.on{opacity:1;color:var(--orange2)}
+  .bar h1{font-size:26px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis div:nth-child(3){border-left:0}
+  .kpis div:nth-child(n+3){border-top:1px solid var(--hair-l)}
+  .grid2{grid-template-columns:1fr}
+  .kb{grid-template-columns:1fr 1fr}
+  .rows thead{display:none}
+  .rows tr{display:block;padding:8px 0;border-bottom:1px solid var(--hair-l)}
+  .rows td{display:block;border:0;padding:4px 12px}
+  .review footer .note{margin-left:0;width:100%}
+}
+
+@media (max-width:760px){
+  :root{--gutter:18px}
+  body{font-size:16px}
+
+  /* hero: copy above, building below */
+  .hero{min-height:0;display:flex;flex-direction:column}
+  .hero-copy{position:relative;left:auto;top:auto;width:auto;max-width:100%;min-width:0;padding:104px 18px 10px;order:1}
+  .hero-copy .plaque{white-space:normal;letter-spacing:var(--track-m);line-height:1.5}
+  .hero svg.building{position:relative;inset:auto;height:auto;order:2}
+  .hero h1{font-size:34px}
+  .hero .lead{font-size:17px}
+  .ask{flex-direction:column}
+  .ask textarea{width:100%}
+  .ask .btn{min-height:var(--ctl)}
+
+  .trust ul{grid-template-columns:1fr}
+  .trust li{padding:16px 18px;border-left:0;border-top:1px solid var(--hair-d)}
+
+  /* the spine moves to the left edge; rooms open to its right */
+  .corridor{padding:70px 0 60px}
+  .corridor::before{left:22px;transform:none;width:27px;
+    background:linear-gradient(90deg,var(--cream) 0 1.5px,transparent 1.5px 4.5px,var(--night2) 4.5px 22.5px,transparent 22.5px 25.5px,var(--cream) 25.5px 27px)}
+  .corridor::after{left:31px;transform:none;width:9px}
+  .sec-head{text-align:left;margin:0 0 40px 64px;padding:0 18px 0 0}
+  .rooms{grid-template-columns:1fr;row-gap:22px;padding:0 18px 0 64px}
+  .room{padding:22px 20px}
+  .room:nth-child(even){transform:none}
+  .room::before{display:none}
+  .domains-line{margin:40px 0 0 64px;text-align:left;padding:0 18px 0 0;background:none}
+
+  .stair{padding:70px 0 80px}
+  .steps li{grid-template-columns:44px 1fr;gap:12px}
+  .steps li:nth-child(2){margin-left:8%}
+  .steps li:nth-child(3){margin-left:16%}
+  .steps .n{font-size:30px}
+
+  .flare{height:62vh;min-height:420px}
+  .cloud{padding:56px 24px 50px;margin:0 10px 70px}
+  .chat-win{min-height:520px}
+  .msg{max-width:94%}
+  .form{grid-template-columns:1fr}
+  .track{grid-auto-flow:row;border-top:0;border-left:var(--line) solid var(--ink);margin-left:6px}
+  .track li{padding:0 0 16px 20px}
+  .track li::before{top:2px;left:-7px}
+  .price-table tr{display:grid;grid-template-columns:1fr auto;gap:6px;padding:14px 0;border-bottom:1px solid rgba(29,21,14,.18)}
+  .price-table td{border:0;padding:0}
+  .price-table td:last-child{grid-column:1/-1;text-align:left}
+
+  .foot .grid{grid-template-columns:1fr}
+  .foot .grid a:not(.brand){padding:8px 0}
+}
+
+
+/* ---------- 8. Motion ---------------------------------------------------- */
+@keyframes msg-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* LegalConsult.md — states added by the data layer (store.js / cont.js / admin.js).
+   Uses only tokens from lc.css. Layout of the pages stays in lc.css. */
+
+/* bug fix: the v3 rule `.chat{grid-template-columns:1fr 240px}` in lc.css comes after the
+   1080px media query and overrides it, so the chat overflowed 240px sideways on phones. */
+@media (max-width:1080px){ .chat{grid-template-columns:1fr} }
+
+/* buttons that read as links (table actions) */
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:24px}
+.rows a,.linkbtn{text-underline-offset:3px}
+.rows tr.is-sel td{background:#fcf3e8}
+
+/* index: receipt follow-up */
+.rc-more{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.receipt:focus{outline:none}
+.receipt:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
+.msg a{color:inherit;text-underline-offset:3px}
+
+/* cont: the case on the right */
+.case-title{margin:0 0 14px;font:400 19px/1.25 var(--display)}
+.case-meta{display:block;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;opacity:.8}
+.case-q{margin:4px 0 12px;padding:12px 14px;background:#fcf8f2;border:1px solid rgba(29,21,14,.12);font-size:15px;overflow-wrap:anywhere}
+.case-a{margin:0 0 12px;padding:12px 14px;font-size:15px;border:1px solid rgba(29,21,14,.18);overflow-wrap:anywhere}
+.case-a.ai .case-meta{color:var(--orange-deep);opacity:1}
+.case-a.hum{background:#eef6f1;border-color:var(--green)}
+.case-a.hum .case-meta{color:var(--green);opacity:1}
+.case-note{margin:0 0 12px;font:13px/1.5 var(--mono);color:var(--ink2)}
+.pay-row+.pay-row{margin-top:18px;padding-top:18px;border-top:1px solid rgba(29,21,14,.12)}
+#traseu:focus{outline:none}
+
+/* admin: review cards */
+.review .q,.review .a{overflow-wrap:anywhere}
+.review textarea.ans{display:block;width:100%;margin-top:6px;min-height:120px;resize:vertical;border:var(--line) solid var(--ink);background:#fff;color:var(--ink);padding:10px 12px;font-size:15px;line-height:1.5;border-radius:0}
+.review .st-pick{display:inline-flex;align-items:center;gap:6px}
+.review .st-pick select{min-height:36px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:12px var(--mono);padding:0 6px;max-width:100%}
+.q-note{margin:0 0 12px;font:12px/1.6 var(--mono);color:var(--ink2)}
+.q-note:empty{display:none}
+.q-note .btn{margin-left:8px}
+.panel > header .r:focus-within label{outline:2px solid var(--orange2);outline-offset:3px}
+
+/* admin: open case dialog */
+.case-dlg{width:min(760px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:var(--line) solid var(--ink);background:var(--white);color:var(--ink);overflow:auto}
+.case-dlg::backdrop{background:rgba(12,10,8,.6)}
+.case-dlg .dlg-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--white);border-bottom:var(--line) solid var(--ink);font:12px var(--mono);letter-spacing:.08em}
+.case-dlg .dlg-top b{flex:1;min-width:0;overflow-wrap:anywhere}
+.case-dlg #dlgBody{padding:16px}
+.case-dlg .review{margin-bottom:18px}
+.dlg-hist .timeline{margin-top:12px}
+
+@media (max-width:900px){
+  .review .st-pick{width:100%}
+  .case-dlg #dlgBody{padding:12px}
+}
+
+/* display copy: nothing is interactive */
+button:disabled,.btn:disabled,:is(.platform,body.app) .btn:disabled{opacity:1;cursor:default;filter:none}
+.btn-orange:disabled{background:var(--orange);border-color:var(--orange);color:var(--night);border-style:solid}
+.btn-ink:disabled{background:var(--ink);border-color:var(--ink);color:var(--white);border-style:solid}
+textarea:disabled,input:disabled,select:disabled{opacity:1}
+.ask textarea,.composer textarea,.field :is(input,select,textarea){pointer-events:none}
+.display-note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;background:var(--night);color:var(--cream);border:1px solid var(--hair-d);padding:8px 14px;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#receptie" aria-label="LegalConsult.md, acasă">LegalConsult<small>.md</small></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicii">Servicii</a><a href="#cum">Cum funcționează</a><a href="#tarife">Tarife</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="acts"><a class="btn btn-line btn-sm" href="#">Contul meu</a><a class="btn btn-orange btn-sm" href="#agent">Pune o întrebare</a></div>
+    <button class="burger" aria-label="Deschide meniul" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" aria-label="Închide meniul">×</button>
+  <nav aria-label="Mobil"><a href="#servicii">Servicii</a><a href="#cum">Cum funcționează</a><a href="#agent">Pune o întrebare</a><a href="#tarife">Tarife</a><a href="#contact">Contact</a></nav>
+  <div class="acts"><a class="btn btn-orange" href="#agent">Pune o întrebare</a><a class="btn btn-line" href="#">Contul meu</a></div>
+</div>
+
+<main>
+<!-- RECEPȚIE — the building -->
+<section class="hero" id="receptie" aria-label="Recepție">
+  <svg class="building" id="building" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="hero-copy">
+    <span class="plaque">Consultanță juridică · Republica Moldova</span>
+    <h1>Răspuns juridic clar, <em>verificat de consultant.</em></h1>
+    <p class="lead">Descrieți situația. Primiți răspunsul cu temeiul legal. Consultantul îl verifică.</p>
+    <div class="ask" id="heroAsk">
+      <label class="sr" for="heroQ">Descrieți situația</label>
+      <textarea disabled tabindex="-1" id="heroQ" rows="2" placeholder="Ex.: închiriez un apartament. Ce trebuie să scrie în contract?"></textarea>
+      <button class="btn btn-orange" type="button" disabled>Întreabă</button>
+    </div>
+    <p class="ex">Exemple: <a href="#agent" data-q="Contract de chirie">contract de chirie</a> · <a href="#agent" data-q="Cumpăr o casă">cumpăr o casă</a> · <a href="#agent" data-q="Salariu neplătit">salariu neplătit</a></p>
+  </div>
+</section>
+
+<section class="trust" aria-label="Garanții">
+  <ul>
+    <li><b>Temei legal</b>Fiecare răspuns indică legea.</li>
+    <li><b>Verificare umană</b>Consultantul confirmă sau corectează.</li>
+    <li><b>Confidențial</b>Datele dvs. rămân doar ale dvs.</li>
+  </ul>
+</section>
+
+<!-- SERVICII — rooms off the corridor -->
+<section class="corridor" id="servicii">
+  <div class="sec-head">
+    <span class="sec-no">§ 1</span>
+    <h2>Servicii</h2>
+    <p>Alegeți după cât de complexă e situația.</p>
+  </div>
+  <div class="rooms">
+    <article class="room">
+      <div class="door dbl"><span class="plaque">Cabinet 01</span><span class="who">Răspunde: asistentul AI</span></div>
+      <h3>Întrebare rapidă</h3>
+      <p>Răspuns imediat, cu temeiul legal. Informativ.</p>
+      <a class="more" href="#agent">Pune o întrebare →</a>
+    </article>
+    <article class="room">
+      <div class="door dbl"><span class="plaque">Cabinet 02</span><span class="who">Răspunde: consultantul</span></div>
+      <h3>Consultație</h3>
+      <p>Analiza cazului dvs. și opinie juridică scrisă. Online sau la birou.</p>
+      <a class="more" href="#tarife">Programează →</a>
+    </article>
+    <article class="room">
+      <div class="door dbl"><span class="plaque">Cabinet 03</span><span class="who">Pregătește: AI · verifică: consultantul</span></div>
+      <h3>Document juridic</h3>
+      <p>Contract, procură, cerere, pretenție. Redactat și verificat.</p>
+      <a class="more" href="#documente">Solicită →</a>
+    </article>
+  </div>
+  <p class="domains-line">Imobiliare · Contracte · Afaceri · Muncă · Familie · Litigii</p>
+</section>
+
+<!-- CUM FUNCȚIONEAZĂ — the stair -->
+<section class="stair" id="cum">
+  <div class="sec-head">
+    <span class="sec-no">§ 2</span>
+    <h2>Cum funcționează</h2>
+  </div>
+  <ol class="steps">
+    <li class="dbl"><span class="n">01</span><div><h3>Descrieți situația</h3><p>În cuvintele dvs. Asistentul întreabă ce lipsește.</p></div></li>
+    <li class="dbl"><span class="n">02</span><div><h3>Primiți răspunsul</h3><p>Cu temeiul legal. Marcat „generat de AI”.</p></div></li>
+    <li class="dbl"><span class="n">03</span><div><h3>Consultantul verifică</h3><p>Confirmă, corectează sau preia cazul. Marcat „validat”.</p></div></li>
+  </ol>
+</section>
+
+<section class="flare" aria-hidden="true"><svg id="flare" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg></section>
+
+<div class="platform">
+  <!-- ASK -->
+  <section class="cloud" id="agent" data-seed="5">
+    <span class="kicker">§ 3</span>
+    <h2>Pune o întrebare</h2>
+    <div class="chat">
+      <div class="chat-win" role="region" aria-label="Conversație">
+        <div class="chat-top"><span class="dot"></span>Asistent LegalConsult<span class="ai-flag">AI</span></div>
+        <div class="msgs" id="msgs"><div class="msg ai"><span class="meta">Asistent</span>Bună ziua. Descrieți situația și vă întreb ce lipsește.</div>
+<div class="msg user"><span class="meta">Dvs.</span>Închiriez un apartament. Ce trebuie să scrie în contract?</div>
+<div class="msg ai"><span class="meta">Asistent · clarificare</span>Sunteți proprietarul sau chiriașul? Pe ce perioadă?</div>
+<div class="msg user"><span class="meta">Dvs.</span>Proprietar, 1 an</div>
+<div class="msg ai"><span class="meta">Generat de AI · nevalidat</span><h4>Pe scurt</h4>Contract scris: cine închiriază, ce, pe cât, pe cât timp.<ol><li>Părțile și actul de proprietate</li><li>Adresa, starea, inventarul</li><li>Chiria și termenul de plată</li><li>Durata și rezilierea</li><li>Garanția și utilitățile</li></ol><div class="src">Temei legal: [act normativ, art. —]</div></div>
+<div class="msg human"><span class="meta">Validat de consultant</span>Am verificat. Corect pentru situația descrisă.</div></div>
+        <div class="quick" id="quick"></div>
+        <div class="composer" id="composer">
+          <label class="sr" for="q">Întrebarea dvs.</label>
+          <textarea disabled tabindex="-1" id="q" rows="1" placeholder="Scrieți întrebarea…"></textarea>
+          <button class="btn btn-orange" type="button" disabled>Trimite</button>
+        </div>
+      </div>
+      <aside class="chat-side">
+        <div class="legend-row"><i style="background:var(--orange)"></i><div><b>Generat de AI</b><br>Informativ, nevalidat.</div></div>
+        <div class="legend-row"><i style="background:var(--green)"></i><div><b>Validat de consultant</b><br>Verificat și asumat.</div></div>
+        <p class="small">Demonstrație. Răspunsuri simulate, surse [—].</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DOCUMENT -->
+  <section class="cloud" id="documente" data-seed="9">
+    <span class="kicker">§ 4</span>
+    <h2>Solicită un document</h2>
+    <div class="form" id="docForm" novalidate>
+      <div class="field"><label for="dtype">Document</label>
+        <select disabled tabindex="-1" id="dtype" required><option value="">Alegeți</option><option>Contract de chirie</option><option>Contract de vânzare-cumpărare</option><option>Procură</option><option>Cerere</option><option>Pretenție</option><option>Alt document</option></select></div>
+      <div class="field"><label for="dmail">Telefon sau e-mail</label><input disabled tabindex="-1" id="dmail" required autocomplete="email" maxlength="120"></div>
+      <div class="field full"><label for="ddesc">Pe scurt</label><textarea disabled tabindex="-1" id="ddesc" required placeholder="Părțile, obiectul, sumele, termenele."></textarea></div>
+      <label class="check full"><input disabled tabindex="-1" id="dagree" type="checkbox" required> Sunt de acord cu prelucrarea datelor personale.</label>
+      <div class="full"><button class="btn btn-ink" type="button" disabled>Trimite</button></div>
+    </div>
+    <div class="receipt" id="receipt" role="status">
+      <b class="mono-b">SOLICITAREA <span id="rno"></span> · PRIMITĂ</b>
+      <ol class="track"><li class="done">Primită</li><li class="now">Se redactează</li><li>Verificare</li><li>Gata în cont</li></ol>
+    </div>
+  </section>
+
+  <!-- TARIFE + FAQ -->
+  <section class="cloud" id="tarife" data-seed="13">
+    <span class="kicker">§ 5</span>
+    <h2>Tarife</h2>
+    <table class="price-table">
+      <tr><td><b>Întrebare</b><span>Asistentul AI · imediat</span></td><td class="p">— MDL</td><td><a class="btn btn-line-ink btn-sm" href="#agent">Întreabă</a></td></tr>
+      <tr><td><b>Consultație</b><span>Consultantul · opinie scrisă</span></td><td class="p">— MDL</td><td><a class="btn btn-ink btn-sm" href="#">Programează</a></td></tr>
+      <tr><td><b>Document</b><span>Redactat și verificat</span></td><td class="p">de la — MDL</td><td><a class="btn btn-line-ink btn-sm" href="#documente">Solicită</a></td></tr>
+      <tr><td><b>Abonament</b><span>Asistență lunară pentru afaceri</span></td><td class="p">— MDL / lună</td><td><a class="btn btn-line-ink btn-sm" href="#contact">Discută</a></td></tr>
+    </table>
+    <p class="pay-note">Plată online, din cont. Prețuri provizorii.</p>
+
+    <div class="faq" id="intrebari">
+      <details><summary>Răspunsul AI e o consultație juridică?</summary><p>Nu. E informativ și marcat „generat de AI”. Devine opinie juridică doar după validarea consultantului.</p></details>
+      <details><summary>Cine vede ce scriu?</summary><p>Doar dvs. și consultantul. Datele nu sunt folosite în alte cazuri.</p></details>
+      <details><summary>Cazurile complicate?</summary><p>Ajung direct la consultant. Primiți notificare când preia cazul.</p></details>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div><a class="brand" href="#receptie" style="color:#fff">LegalConsult<small>.md</small></a>
+        <p style="max-width:320px;margin:14px 0 0">Consultanță juridică online în dreptul Republicii Moldova.</p></div>
+      <div><h4>Contact</h4><a href="#">+373 [—]</a><a href="#">[e-mail]</a><span>[adresa biroului]</span></div>
+      <div><h4>Cont</h4><a href="#">Contul meu</a><a href="#">Administrare</a></div>
+      <div><h4>Juridic</h4><a href="#">Confidențialitate</a><a href="#">Termeni</a></div>
+    </div>
+    <p class="legal">Date personale prelucrate conform Legii nr. 133/2011. Răspunsurile „generat de AI” au caracter informativ. Prototip, conținut provizoriu.</p>
+  </div>
+</footer>
+
+<div class="display-note">Prezentare · funcții dezactivate</div>
+<script>
+/* Stair lines, [x,y,w,h] in the 1440x900 blueprint. */
+window.LC_STAIRS=[[684.0,27.0,2.4,774.0],[726.6,18.0,2.4,774.0],[612.0,126.0,72.0,2.4],[612.0,132.6,72.0,2.4],[690.8,-224.0,2.2,827.0],[681.8,37.0,2.2,854.0],[609.5,126.0,2.5,72.0],[603.0,126.0,2.5,72.0],[540.0,198.0,72.0,2.4],[540.0,204.6,72.0,2.4],[537.4,198.0,2.6,261.0],[530.9,198.0,2.6,261.0],[459.0,459.0,75.0,2.4],[459.0,465.6,75.0,2.4],[465.5,459.0,2.5,45.0],[459.0,459.0,2.5,45.0],[387.0,504.0,81.0,2.4],[387.0,510.6,81.0,2.4],[384.5,504.0,2.5,99.0],[377.9,504.0,2.5,99.0],[717.8,702.0,2.2,243.0],[729.0,432.0,63.0,2.4],[729.0,438.6,63.0,2.4],[792.0,432.0,2.5,72.0],[798.6,432.0,2.5,72.0],[792.0,504.0,45.0,2.4],[792.0,510.6,45.0,2.4],[837.0,504.0,2.6,234.0],[843.6,504.0,2.6,234.0],[837.0,738.0,117.0,2.4],[837.0,744.6,117.0,2.4],[945.0,738.0,2.5,72.0],[951.6,738.0,2.5,72.0],[945.0,810.0,117.0,2.4],[945.0,816.6,117.0,2.4],[1062.0,810.0,2.5,54.0],[1068.6,810.0,2.5,54.0],[1062.0,864.0,72.0,2.4],[1062.0,870.6,72.0,2.4],[303.5,603.0,2.5,72.0],[297.0,603.0,2.5,72.0],[297.0,675.0,81.0,2.4],[297.0,681.6,81.0,2.4],[384.6,675.0,2.5,63.0],[378.1,675.0,2.5,63.0],[459.0,465.6,225.0,2.4],[459.0,459.0,225.0,2.4],[378.0,738.0,279.0,2.4],[378.0,744.6,279.0,2.4],[654.5,738.0,2.5,162.0],[647.9,738.0,2.5,162.0],[1134.0,864.0,2.5,36.0],[1140.6,864.0,2.5,36.0],[783.0,810.0,162.0,2.4],[783.0,816.6,162.0,2.4],[297.0,609.6,225.0,2.4],[297.0,603.0,225.0,2.4]];
+
+/* LegalConsult.md — prototype behaviour. No backend: the agent is scripted. */
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+const $=s=>document.querySelector(s);
+const mobile=()=>matchMedia('(max-width:760px)').matches;
+const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+
+/* ---------------- header + drawer ---------------- */
+const top=$('#top'), drawer=$('#drawer'), burger=$('.burger');
+if(top){ const on=()=>top.classList.toggle('solid',scrollY>40); on(); addEventListener('scroll',on,{passive:true}); }
+if(burger&&drawer){
+  /* closed drawer is inert: off-screen links must not take Tab focus */
+  let open=false;
+  const focusables=()=>[...drawer.querySelectorAll('a[href],button:not([disabled])')];
+  const set=(o,restore)=>{open=o;drawer.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);drawer.setAttribute('aria-hidden',!o);
+    drawer.inert=!o;if(o){drawer.setAttribute('role','dialog');drawer.setAttribute('aria-modal','true');drawer.setAttribute('aria-label','Meniu');}
+    document.documentElement.style.overflow=o?'hidden':'';document.body.style.overflow=o?'hidden':'';
+    if(o) drawer.querySelector('.close').focus(); else if(restore) burger.focus();};
+  drawer.inert=true;
+  burger.addEventListener('click',()=>set(true));
+  drawer.querySelector('.close').addEventListener('click',()=>set(false,true));
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  document.addEventListener('keydown',e=>{
+    if(!open) return;
+    if(e.key==='Escape'){e.preventDefault();set(false,true);return;}
+    if(e.key==='Tab'){const f=focusables(),a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+  });
+  /* resized to desktop while open: burger disappears, so close and unlock */
+  matchMedia('(max-width:1080px)').addEventListener('change',m=>{if(!m.matches&&open)set(false);});
+}
+
+/* ---------------- shared: the lava spine ---------------- */
+function defs(svg){
+  const d=el('defs',{},svg);
+  d.innerHTML=`<filter id="goo-${svg.id}" x="-50%" y="-10%" width="200%" height="120%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/>
+    <feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>`;
+  return d;
+}
+function spine(svg,y0,y1,blobs,rnd){
+  const g=el('g',{},svg);
+  el('rect',{x:684,y:y0,width:44,height:y1-y0,fill:'#140d08'},g);
+  const liq=el('g',{filter:`url(#goo-${svg.id})`},g);
+  el('rect',{x:697,y:y0,width:18,height:y1-y0,fill:'#e8731f'},liq);
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for(let i=0;i<blobs;i++){
+    const r=6+rnd()*9, cx=699+rnd()*14, a=y0+rnd()*(y1-y0), b=y0+rnd()*(y1-y0);
+    const c=el('circle',{cx,cy:a,r,fill:rnd()<.5?'#e8731f':'#f39a3d'},liq);
+    if(!still){
+      el('animate',{attributeName:'cy',values:`${a};${b};${a}`,dur:(9+rnd()*14)+'s',repeatCount:'indefinite',calcMode:'spline',keySplines:'.45 0 .55 1;.45 0 .55 1'},c);
+      el('animate',{attributeName:'r',values:`${r};${r*1.35};${r}`,dur:(5+rnd()*6)+'s',repeatCount:'indefinite'},c);
+    }
+  }
+  [684,726.6].forEach(x=>el('rect',{x,y:y0,width:2.4,height:y1-y0,fill:'#efe6da'},g));
+  [690.8,717.8].forEach(x=>el('rect',{x,y:y0,width:1.2,height:y1-y0,fill:'#efe6da',opacity:.5},g));
+}
+
+/* ---------------- the building (hero) ---------------- */
+const B=$('#building');
+if(B){
+  const rnd=seeded(11);
+  const d=defs(B);
+  const TOWER='684,126 612,126 612,198 540,198 540,459 459,459 459,504 387,504 387,603 297,603 297,675 378,675 378,738 657,738 657,900 684,900';
+  d.insertAdjacentHTML('beforeend',`<clipPath id="tower"><polygon points="${TOWER}"/></clipPath>`);
+  el('rect',{x:-400,y:-200,width:2240,height:1300,fill:'#0c0a08'},B);
+  /* marble is the ground: full bleed, dissolving into the night at the edges */
+  d.insertAdjacentHTML('beforeend',`<radialGradient id="mfade" cx="48%" cy="46%" r="62%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="mmask" maskUnits="userSpaceOnUse" x="-400" y="-200" width="2240" height="1300"><rect x="-400" y="-200" width="2240" height="1300" fill="url(#mfade)"/></mask>`);
+  /* veins drawn, not photographed: turbulence creases → thin cream lines, sharp at any size */
+  d.insertAdjacentHTML('beforeend',`<filter id="veins" x="-400" y="-200" width="2240" height="1300" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".0016 .0042" numOctaves="4" seed="7" result="t"/>
+      <feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  44 0 0 0 -21.4" result="hi"/>
+      <feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -44 0 0 0 22.6" result="lo"/>
+      <feComposite in="hi" in2="lo" operator="in" result="v0"/><feGaussianBlur in="v0" stdDeviation=".7" result="v"/>
+      <feColorMatrix in="v" values="0 0 0 0 .94  0 0 0 0 .90  0 0 0 0 .85  0 0 0 1 0"/></filter>`);
+  el('rect',{x:-400,y:-200,width:2240,height:1300,filter:'url(#veins)',mask:'url(#mmask)',opacity:.4,transform:'rotate(-24 720 450)'},B);
+  const st=el('g',{fill:'#efe6da'},B);
+  (window.LC_STAIRS||[]).forEach(([x,y,w,h])=>{ if(h>700&&(x===684||x===726.6)) return; el('rect',{x,y,width:w,height:h},st); });
+  spine(B,-200,1100,18,rnd);
+  const lab=(x,y,t,rot)=>{const e=el('text',{x,y,fill:'#efe6da','font-family':'ui-monospace,Menlo,monospace','font-size':12,'letter-spacing':3,opacity:.7},B);e.textContent=t;if(rot)e.setAttribute('transform',`rotate(90 ${x} ${y})`);};
+  lab(700,150,'CORIDOR',1);
+  const fit=()=>{ if(mobile()){B.setAttribute('viewBox','250 100 940 820');B.setAttribute('preserveAspectRatio','xMidYMid meet');B.style.aspectRatio='940/820';}
+                  else{B.setAttribute('viewBox','0 0 1440 900');B.setAttribute('preserveAspectRatio','xMidYMid slice');B.style.aspectRatio='';} };
+  fit(); addEventListener('resize',fit);
+}
+
+/* ---------------- the flare ---------------- */
+const F=$('#flare');
+if(F){
+  defs(F);
+  el('rect',{x:-400,y:-200,width:2240,height:1300,fill:'#0c0a08'},F);
+  el('path',{d:'M684 -200 V340 C684 470 560 520 380 560 C220 596 60 640 -400 700 V1100 H1840 V700 C1380 640 1220 596 1060 560 C880 520 728 470 728 340 V-200 Z',fill:'#e8731f'},F);
+  spine(F,-200,330,8,seeded(3));
+}
+
+/* ---------------- cloud pages: whipped paint, mirrored on the spine axis ---------------- */
+/* edge = rounded rect pushed inward by a wave that only reads |x-centre|, so left mirrors right */
+function paintEdge(w,h,i,amp,seed,inset=0){
+  const cx=w/2, R=Math.min(90,h/4), ph=seed*1.7;
+  const x0=i+inset,y0=i+inset,x1=w-i-inset,y1=h-i-inset;
+  /* whip: a skewed wave, crest leans away from the axis like a palette-knife lip */
+  const whip=t=>{const s=Math.sin(t);return .5+.5*(s+.32*Math.sin(2*t+.9))/1.25;};
+  const f=(ax,y)=>amp*(.68*whip(ax/130+ph)+.32*whip(ax/46+y/70+ph*2.3)) * (.55+.45*Math.sin(y/(h/2.2)+ph)**2);
+  const pts=[];
+  const seg=(ax,ay,bx,by,nx,ny)=>{const L=Math.hypot(bx-ax,by-ay),n=Math.max(2,Math.ceil(L/9));
+    for(let k=0;k<n;k++){const x=ax+(bx-ax)*k/n,y=ay+(by-ay)*k/n,dd=f(Math.abs(x-cx),y);pts.push([x+nx*dd,y+ny*dd]);}};
+  const arc=(ox,oy,a0)=>{for(let k=0;k<8;k++){const a=a0+k/8*Math.PI/2,x=ox+R*Math.cos(a),y=oy+R*Math.sin(a),dd=f(Math.abs(x-cx),y);
+    pts.push([x-Math.cos(a)*dd,y-Math.sin(a)*dd]);}};
+  seg(x0+R,y0,x1-R,y0,0,1); arc(x1-R,y0+R,-Math.PI/2);
+  seg(x1,y0+R,x1,y1-R,-1,0); arc(x1-R,y1-R,0);
+  seg(x1-R,y1,x0+R,y1,0,-1); arc(x0+R,y1-R,Math.PI/2);
+  seg(x0,y1-R,x0,y0+R,1,0);  arc(x0+R,y0+R,Math.PI);
+  /* catmull-rom → cubic, closed */
+  const P=k=>pts[(k+pts.length)%pts.length], fx=v=>v.toFixed(1);
+  let d=`M${fx(pts[0][0])} ${fx(pts[0][1])}`;
+  for(let k=0;k<pts.length;k++){const a=P(k-1),b=P(k),c=P(k+1),e=P(k+2);
+    d+=` C${fx(b[0]+(c[0]-a[0])/6)} ${fx(b[1]+(c[1]-a[1])/6)} ${fx(c[0]-(e[0]-b[0])/6)} ${fx(c[1]-(e[1]-b[1])/6)} ${fx(c[0])} ${fx(c[1])}`;}
+  return d+' Z';
+}
+document.querySelectorAll('.cloud').forEach(c=>{
+  const svg=el('svg',{class:'cloud-bg','aria-hidden':'true'}); c.prepend(svg);
+  const body=el('path',{fill:'#fbf7f2'},svg);
+  const ridge=el('path',{fill:'none',stroke:'#f39a3d','stroke-width':1.4,opacity:.45},svg);
+  const drops=el('g',{fill:'#fbf7f2'},svg);
+  const draw=()=>{const w=c.offsetWidth,h=c.offsetHeight,m=mobile(),i=m?10:22,amp=m?14:40,s=+c.dataset.seed||7;
+    body.setAttribute('d',paintEdge(w,h,i,amp,s));
+    ridge.setAttribute('d',paintEdge(w,h,i,amp*.8,s+.35,m?9:16));
+    /* splatter: cream flicked off the edge into the orange, mirrored pairs */
+    drops.innerHTML=''; const rnd=seeded(s*31), band=m?0:70;
+    if(band) for(let k=0;k<11;k++){const y=60+rnd()*(h-120), dx=i-8-rnd()*band, r=1.4+rnd()*3.4;
+      [dx,w-dx].forEach(x=>el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1)},drops));}
+  };
+  draw(); new ResizeObserver(draw).observe(c);
+});
+
+})();
+</script>
+</body>
+</html>

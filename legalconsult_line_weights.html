@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEGALCONSULT — thinner lines, measured</title>
+<style>
+  :root{--paper:#f1ebe0;--ink:#17130f;--mute:#7b7166;--orange:#e8731f;--green:#2f7d55;--night:#0c0a08;
+        --mono:ui-monospace,"SF Mono",Menlo,monospace;--serif:Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--serif)}
+  main{max-width:1400px;margin:0 auto;padding:44px 32px 100px}
+  h1{font:400 40px/1 var(--serif);letter-spacing:.06em;margin:0}
+  h2{font:400 24px/1.1 var(--serif);margin:56px 0 6px;border-top:1px solid var(--ink);padding-top:12px}
+  .k{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;align-items:flex-start}
+  .card{background:var(--night);border:1px solid #000}
+  .card svg{display:block}
+  .lbl{font:12px/1.4 var(--mono);margin-top:6px;max-width:560px}
+  .lbl b{font-weight:700}
+  .pick{outline:4px solid var(--orange);outline-offset:3px}
+  .verdict{margin-top:18px;padding:12px 14px;background:var(--ink);color:var(--paper);font:13px/1.55 var(--mono);max-width:1100px}
+  table{border-collapse:collapse;font:13px var(--mono);margin-top:12px}
+  td,th{border-bottom:1px solid #d4cabb;padding:7px 12px;text-align:left}
+  .bad{color:#b3261e;font-weight:700}.ok{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1>THINNER</h1>
+  <div class="k">the double line and the spine, at real sizes · cream on page-1 black · module u = 9 px</div>
+
+  <h2>1 · The fact that decides it</h2>
+  <table>
+    <tr><th>now</th><th>value</th><th>desktop 1440</th><th>phone 390 (scaled ×0.27)</th></tr>
+    <tr><td>line weight</td><td>2.4</td><td>2.4 px</td><td>0.65 px</td></tr>
+    <tr><td>gap between the two lines</td><td>4.2</td><td>4.2 px</td><td class="bad">1.1 px → the two lines merge into one</td></tr>
+    <tr><td>line-to-line pitch</td><td>6.6</td><td class="bad">off the 9 px module</td><td>1.8 px</td></tr>
+  </table>
+  <div class="verdict">Thinner is fine on desktop. The real problem is the phone: if the lines scale with the canvas, the doubles already merge there. Thinner lines merge sooner.
+So set the line weight in screen pixels, not canvas units. The stairs scale; the lines stay the same width.</div>
+
+  <h2>2 · Double line options, desktop 1:1</h2>
+  <div class="k">crop of your left flight · same drawing, only weight + gap change</div>
+  <div class="row" id="desk"></div>
+
+  <h2>3 · Same options on a phone (390 px wide, whole canvas)</h2>
+  <div class="k">top: scaled with the canvas (how it works now) · bottom: fixed screen pixels</div>
+  <div class="row" id="phoneS"></div>
+  <div class="row" id="phoneF"></div>
+
+  <h2>4 · The spine, if it gets thinner too</h2>
+  <div class="k">rail to rail · the lava has to fit inside</div>
+  <div class="row" id="spines"></div>
+
+  <h2>5 · Advice</h2>
+  <div class="verdict">
+<b>Double line → B:</b> weight 1.6, gap 2.9, pitch 4.5 (= ½ module).
+It's a third thinner but keeps your proportion (gap ≈ 1.8 × weight, now 1.75), so it reads as the same line, only finer. The pitch lands back on the grid, which fixes the 6.6 off-module value.<br><br>
+<b>Phone:</b> fixed 1 px line, 2 px gap. Never let the lines scale under 1 px.<br><br>
+<b>Don't go to C or D on desktop</b> unless the page stays black. At 1 px, cream on the cream marble disappears.<br><br>
+<b>Spine:</b> 43 → 36 (4u). It's thinner and back on the module, and the lava still reads as liquid. At 27 (3u) the blobs no longer fit, so it reads as a pipe, not a lamp. The spine is the hero, so it can stay the thickest line in the building.
+  </div>
+</main>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+/* profiles from Untitled-5 (line centres), plus the landing lines that run past a step */
+const PATHS=[
+ 'M684 129 H612 V201 H540 V462 H459 V507 H342 V606 H252 V678 H378 V741 H657 V900',
+ 'M459 462 H684','M252 606 H477',
+ 'M729 435 H792 V507 H837 V741 H945 V813 H1215 V867 H1395 V900','M783 813 H945'];
+const CREAM='#efe6da', BG='#0c0a08';
+const V=[
+ {id:'A',w:2.4,g:4.2,name:'A · now',note:'2.4 / 4.2 · pitch 6.6 (off module)'},
+ {id:'B',w:1.6,g:2.9,name:'B · thinner, same rhythm',note:'1.6 / 2.9 · pitch 4.5 = ½u',pick:1},
+ {id:'C',w:1.0,g:3.5,name:'C · hairline, airy',note:'1.0 / 3.5 · pitch 4.5'},
+ {id:'D',w:1.0,g:2.0,name:'D · hairline, tight',note:'1.0 / 2.0 · pitch 3'},
+ {id:'E',w:1.5,g:0,name:'E · single line',note:'1.5 · no double (reference)'}];
+/* a double line = a wide cream stroke with a background stroke down its middle */
+function draw(svg,v,fixed){
+  const ve=fixed?{'vector-effect':'non-scaling-stroke'}:{};
+  const g=el('g',{fill:'none','stroke-linejoin':'miter','stroke-linecap':'butt'},svg);
+  PATHS.forEach(d=>{
+    if(!v.g){ el('path',Object.assign({d,stroke:CREAM,'stroke-width':v.w},ve),g); return; }
+    el('path',Object.assign({d,stroke:CREAM,'stroke-width':2*v.w+v.g},ve),g);
+    el('path',Object.assign({d,stroke:BG,'stroke-width':v.g},ve),g);
+  });
+  /* the spine rails */
+  [684,726.6].forEach(x=>el('rect',{x,y:0,width:fixed?0:2.4,height:900,fill:CREAM},svg));
+  if(fixed)[685,727.8].forEach(x=>el('line',Object.assign({x1:x,y1:0,x2:x,y2:900,stroke:CREAM,'stroke-width':1.2},ve),svg));
+  el('rect',{x:697,y:0,width:18,height:900,fill:'#e8731f'},svg);
+}
+function card(parent,v,vb,w,h,fixed,sub){
+  const wrap=document.createElement('div');
+  const c=document.createElement('div'); c.className='card'+(v.pick?' pick':''); wrap.appendChild(c);
+  const s=el('svg',{viewBox:vb,width:w,height:h},null); c.appendChild(s);
+  el('rect',{x:-2000,y:-2000,width:6000,height:6000,fill:BG},s);
+  draw(s,v,fixed);
+  const l=document.createElement('div'); l.className='lbl'; l.innerHTML=`<b>${v.name}</b><br>${sub||v.note}`; wrap.appendChild(l);
+  parent.appendChild(wrap);
+}
+const desk=document.getElementById('desk');
+V.forEach(v=>card(desk,v,'230 400 420 500',420,500,false));
+const pS=document.getElementById('phoneS'), pF=document.getElementById('phoneF');
+const fixedPx={A:[1.2,2],B:[1,2],C:[.75,2],D:[.75,1.25],E:[1,0]};
+V.forEach(v=>{
+  card(pS,v,'0 0 1440 900',390,244,false,`scaled: ${(v.w*.27).toFixed(2)} px line · ${(v.g*.27).toFixed(2)} px gap`);
+  const [w,g]=fixedPx[v.id]; card(pF,{...v,w,g},'0 0 1440 900',390,244,true,`fixed: ${w} px line · ${g} px gap`);
+});
+/* spines */
+const sp=document.getElementById('spines');
+[[43,'43 · now (4.7u)'],[36,'36 · 4u',1],[27,'27 · 3u (pipe, not lamp)']].forEach(([W,t,pick])=>{
+  const wrap=document.createElement('div');
+  const c=document.createElement('div'); c.className='card'+(pick?' pick':''); wrap.appendChild(c);
+  const s=el('svg',{viewBox:'0 0 200 420',width:200,height:420},null); c.appendChild(s);
+  el('rect',{width:200,height:420,fill:BG},s);
+  const x0=100-W/2, liq=W*.42;
+  el('rect',{x:x0,y:0,width:W,height:420,fill:'#140d08'},s);
+  el('rect',{x:100-liq/2,y:0,width:liq,height:420,fill:'#e8731f'},s);
+  [[60,9],[150,13],[230,8],[320,12],[380,7]].forEach(([y,r])=>el('circle',{cx:100+(y%3-1)*2,cy:y,r:Math.min(r,W*.36),fill:'#f39a3d'},s));
+  [x0,x0+W-2.4].forEach(x=>el('rect',{x,y:0,width:2.4,height:420,fill:CREAM},s));
+  const l=document.createElement('div'); l.className='lbl'; l.innerHTML=`<b>${t}</b>`; wrap.appendChild(l);
+  sp.appendChild(wrap);
+});
+</script>
+</body>
+</html>

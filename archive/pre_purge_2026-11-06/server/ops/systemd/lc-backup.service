@@ -1,0 +1,11 @@
+[Unit]
+Description=LegalConsult nightly encrypted backup
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/legalconsult/server/ops/backup.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h

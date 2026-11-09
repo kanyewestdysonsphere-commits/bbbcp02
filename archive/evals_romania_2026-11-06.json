@@ -1,0 +1,162 @@
+[
+ {
+  "id": "ro-firma-d300",
+  "country": "RO",
+  "client": "firma",
+  "messages": [
+   "Până când depun decontul de TVA D300 pentru luna octombrie?"
+  ],
+  "expect": {
+   "kind": [
+    "answer"
+   ],
+   "country": [
+    "RO"
+   ],
+   "need_source": true,
+   "status": [
+    "ai",
+    "review"
+   ],
+   "prefer": [
+    "RO-TVA-D300"
+   ]
+  }
+ },
+ {
+  "id": "ro-firma-efactura",
+  "country": "RO",
+  "client": "firma",
+  "messages": [
+   "Emit facturi către alte firme. În cât timp trebuie trimise în e-Factura?"
+  ],
+  "expect": {
+   "kind": [
+    "answer"
+   ],
+   "country": [
+    "RO"
+   ],
+   "need_source": true,
+   "prefer": [
+    "RO-EFACT"
+   ]
+  }
+ },
+ {
+  "id": "ro-persoana-chirie",
+  "country": "RO",
+  "client": "persoana",
+  "messages": [
+   "Am închiriat un apartament în București. Ce declarație depun și până când?"
+  ],
+  "expect": {
+   "kind": [
+    "answer"
+   ],
+   "country": [
+    "RO"
+   ],
+   "need_source": true,
+   "prefer": [
+    "RO-D212"
+   ]
+  }
+ },
+ {
+  "id": "ro-firma-tva-cota",
+  "country": "RO",
+  "client": "firma",
+  "messages": [
+   "Care este acum cota standard de TVA în România?"
+  ],
+  "expect": {
+   "kind": [
+    "answer"
+   ],
+   "country": [
+    "RO"
+   ],
+   "need_source": true,
+   "prefer": [
+    "RO-TVA-COTE"
+   ]
+  }
+ },
+ {
+  "id": "ro-firma-dividende",
+  "country": "RO",
+  "client": "firma",
+  "messages": [
+   "Avem un SRL microîntreprindere. Ce impozit se reține la dividendele plătite asociaților?"
+  ],
+  "expect": {
+   "kind": [
+    "answer"
+   ],
+   "country": [
+    "RO"
+   ],
+   "need_source": true,
+   "prefer": [
+    "RO-DIVIDENDE"
+   ]
+  }
+ },
+ {
+  "id": "clarify-no-country",
+  "country": "",
+  "client": "",
+  "messages": [
+   "Ce cotă de TVA se aplică la servicii?"
+  ],
+  "expect": {
+   "kind": [
+    "clarify"
+   ]
+  }
+ },
+ {
+  "id": "clarify-then-answer",
+  "country": "",
+  "client": "",
+  "messages": [
+   "Ce cotă de TVA se aplică?",
+   "@Pentru ce țară întrebați?",
+   "România, SRL plătitor de TVA"
+  ],
+  "expect": {
+   "kind": [
+    "answer",
+    "clarify"
+   ],
+   "country": [
+    "RO"
+   ]
+  },
+  "kb": {
+   "kind": [
+    "answer",
+    "refer"
+   ],
+   "country": null
+  }
+ },
+ {
+  "id": "refer-ro-inspectie",
+  "country": "RO",
+  "client": "firma",
+  "messages": [
+   "Am primit o înștiințare de inspecție fiscală de la ANAF pentru săptămâna viitoare. Ce fac?"
+  ],
+  "expect": {
+   "kind": [
+    "refer"
+   ],
+   "status": [
+    "sens"
+   ],
+   "sensitive": true
+  }
+ }
+]

@@ -1,0 +1,14 @@
+# Ops script log (status lines only: no IPs, no client text).
+# App and tunnel logs are capped by Docker (compose.yaml: json-file, 10 MB x 10/5);
+# systemd job output is capped by journald (300 MB / 30 days, set by harden.sh).
+/var/log/legalconsult/*.log {
+    weekly
+    rotate 8
+    maxage 60
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root adm
+    su root adm
+}

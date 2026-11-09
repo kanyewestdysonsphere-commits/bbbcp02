@@ -1,0 +1,16 @@
+{
+ "version": "test-fixture",
+ "note": "Fixed knowledge base for the test suite. Fictional figures; not legal content.",
+ "entries": [
+  {"id": "RO-TVA-D300", "country": "RO", "domain": "TVA", "title": "Decontul de TVA (D300)", "deadline": "25 a lunii următoare",
+   "text": "Decontul de TVA D300 se depune lunar sau trimestrial prin SPV.", "source": {"title": "Codul fiscal RO", "url": "https://example.invalid/ro"}, "verified": false},
+  {"id": "RO-EFACT", "country": "RO", "domain": "e-Factura", "title": "RO e-Factura: obligații", "deadline": "5 zile lucrătoare",
+   "text": "Facturile între firme se transmit în sistemul RO e-Factura, format XML CIUS-RO.", "source": {"title": "OUG 120/2021", "url": "https://example.invalid/ro2"}, "verified": false},
+  {"id": "MD-SALARII", "country": "MD", "domain": "Salarii", "title": "Contribuții pe salarii în Republica Moldova", "deadline": "25 a lunii următoare",
+   "text": "Pe salariu se rețin impozitul pe venit și prima medicală; angajatorul plătește contribuția socială.", "source": {"title": "Codul fiscal MD", "url": "https://example.invalid/md"}, "verified": false},
+  {"id": "MD-CET18", "country": "MD", "domain": "Declarații", "title": "Declarația persoanei fizice (CET18)", "deadline": "30 aprilie",
+   "text": "Persoana fizică depune declarația CET18 pentru veniturile neimpozitate la sursă.", "source": {"title": "Codul fiscal MD", "url": "https://example.invalid/md2"}, "verified": false},
+  {"id": "ALL-CONTROL", "country": "MD+RO", "domain": "Control fiscal", "title": "Control fiscal, contestații, executare",
+   "text": "Controlul fiscal, contestațiile și executarea silită le preia consultantul.", "source": {"title": "Regula LegalConsult", "url": ""}, "verified": true}
+ ]
+}

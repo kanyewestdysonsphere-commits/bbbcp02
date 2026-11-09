@@ -1,0 +1,181 @@
+/* LegalConsult.md — states added by the data layer (store.js / cont.js / admin.js).
+   Uses only tokens from lc.css. Layout of the pages stays in lc.css. */
+
+/* bug fix: the v3 rule `.chat{grid-template-columns:1fr 240px}` in lc.css comes after the
+   1080px media query and overrides it, so the chat overflowed 240px sideways on phones. */
+@media (max-width:1080px){ .chat{grid-template-columns:1fr} }
+
+/* buttons that read as links (table actions) */
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:24px}
+.rows a,.linkbtn{text-underline-offset:3px}
+.rows tr.is-sel td{background:var(--paper)}
+.rows tr.is-sel td:first-child{box-shadow:inset 3px 0 0 var(--orange)}
+
+/* index: receipt follow-up */
+.rc-more{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.receipt:focus{outline:none}
+.receipt:focus-visible{outline:2px solid var(--orange-deep);outline-offset:3px}
+.msg a{color:inherit;text-underline-offset:3px}
+
+/* cont: the case on the right */
+.case-title{margin:0 0 14px;font:400 19px/1.25 var(--display)}
+.case-meta{display:block;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;opacity:.8}
+.case-q{margin:4px 0 12px;padding:12px 14px;background:#fcf8f2;border:1px solid rgba(29,21,14,.12);font-size:15px;overflow-wrap:anywhere}
+.case-a{margin:0 0 12px;padding:12px 14px;font-size:15px;border:1px solid rgba(29,21,14,.18);overflow-wrap:anywhere}
+.case-a.ai .case-meta{color:var(--orange-deep);opacity:1}
+.case-a.hum{background:#eef6f1;border-color:var(--green)}
+.case-a.hum .case-meta{color:var(--green);opacity:1}
+.case-note{margin:0 0 12px;font:13px/1.5 var(--mono);color:var(--ink2)}
+.pay-row+.pay-row{margin-top:18px;padding-top:18px;border-top:1px solid rgba(29,21,14,.12)}
+#traseu:focus{outline:none}
+
+/* admin: review cards */
+.review .q,.review .a{overflow-wrap:anywhere}
+.review textarea.ans{display:block;width:100%;margin-top:6px;min-height:120px;resize:vertical;border:var(--line) solid var(--ink);background:#fff;color:var(--ink);padding:10px 12px;font-size:15px;line-height:1.5;border-radius:0}
+.review .st-pick{display:inline-flex;align-items:center;gap:6px}
+.review .st-pick select{min-height:36px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:12px var(--mono);padding:0 6px;max-width:100%}
+.q-note{margin:0 0 12px;font:12px/1.6 var(--mono);color:var(--ink2)}
+.q-note:empty{display:none}
+.q-note .btn{margin-left:8px}
+.panel > header .r:focus-within label{outline:2px solid var(--orange2);outline-offset:3px}
+
+/* admin: open case dialog */
+.case-dlg{width:min(760px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:var(--line) solid var(--ink);background:var(--white);color:var(--ink);overflow:auto}
+.case-dlg::backdrop{background:rgba(12,10,8,.6)}
+.case-dlg .dlg-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--white);border-bottom:var(--line) solid var(--ink);font:12px var(--mono);letter-spacing:.08em}
+.case-dlg .dlg-top b{flex:1;min-width:0;overflow-wrap:anywhere}
+.case-dlg #dlgBody{padding:16px}
+.case-dlg .review{margin-bottom:18px}
+.dlg-hist .timeline{margin-top:12px}
+
+@media (max-width:900px){
+  .review .st-pick{width:100%}
+  .case-dlg #dlgBody{padding:12px}
+}
+
+/* index: chat context (country + client type) — two labelled groups that wrap as units */
+.chat-ctx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px;border-bottom:1px solid var(--hair-l);background:var(--white);font:11px var(--mono);letter-spacing:.06em}
+.ctx-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ctx-g > span{text-transform:uppercase;color:var(--ink2);margin-right:2px}
+.chat-ctx button{min-height:36px;padding:6px 12px;border:1px solid var(--hair-l-strong);background:#fff;color:var(--ink);font:12px var(--mono);cursor:pointer}
+.chat-ctx button:hover{border-color:var(--ink)}
+.chat-ctx button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chat-ctx button.on::before{content:"✓ "}
+.chat-ctx button:focus-visible{outline:2px solid var(--orange-deep);outline-offset:2px}
+.chat-top .chat-new{margin-left:10px;min-height:32px;padding:4px 10px;border:1px solid var(--hair-l-strong);background:#fff;color:var(--ink);font:11px var(--mono);letter-spacing:.04em;cursor:pointer}
+.chat-top .chat-new:hover{border-color:var(--ink)}
+.msg .note{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+
+/* sources under an AI answer */
+.msg .src-h{display:block;font:700 11px var(--mono);letter-spacing:var(--track);text-transform:uppercase;margin-bottom:4px}
+.msg .src-l{list-style:none;margin:0;padding:0}
+.msg .src-l li{padding:3px 0}
+.msg .src-l li+li{border-top:1px solid var(--hair-l-soft)}
+.unv{display:inline-block;padding:1px 6px;margin-left:2px;border:1px solid currentColor;background:#fff;color:var(--orange-ink);font:11px/1.5 var(--mono);letter-spacing:.04em;white-space:nowrap}
+.msg .src-f{margin:8px 0 0;font:11.5px/1.5 var(--mono);color:var(--ink2)}
+.msg .src-no{margin:8px 0 0;font:11.5px/1.5 var(--mono);color:var(--ink2)}
+
+/* waiting for the assistant: text changes after 8 s and 25 s, cancel always in reach */
+.msg.wait{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-style:dashed}
+.msg.wait .meta{flex-basis:100%}
+.msg.wait .w-a{flex:1 1 200px;min-width:0}
+.msg.wait .think{display:block;font-weight:700}
+.msg.wait .w-s{display:block;font:12px/1.5 var(--mono);color:var(--ink2);margin-top:2px}
+.msg.wait .w-x{font:12px var(--mono);min-height:32px}
+.think::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:think 1.2s steps(4) infinite}
+@keyframes think{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.msgs[aria-busy=true]{cursor:progress}
+
+/* errors stay where they happened, with the retry next to them */
+.msg.sys.err{border-color:var(--alarm);color:var(--ink)}
+.msg.sys.err .btn{margin-top:10px}
+
+/* validated by the consultant */
+.msg.human{border-width:1.5px}
+.msg.human .meta::before{content:"✓ "}
+.msg .v-note{margin:10px 0 0;font:12px/1.5 var(--mono);color:var(--green)}
+.msg.human .src{border-left-color:var(--green)}
+
+/* index: deadlines beside the chat */
+.dl{margin-top:18px}
+.dl b{display:block;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.dl ul{list-style:none;margin:0;padding:0}
+.dl li{padding:7px 0;border-bottom:1px solid var(--hair-l-soft);font-size:14px;line-height:1.4}
+.dl li span{display:inline-block;min-width:26px;margin-right:6px;font:10px var(--mono);letter-spacing:.08em;color:var(--orange-ink)}
+.dl li[hidden]{display:none}
+
+/* admin: login + knowledge base verify */
+.login{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.login{max-width:560px}
+/* admin before login: the cabinet stays closed, only the key panel shows */
+body.locked .main > :not(.bar):not(.banner):not(#revizuire){display:none}
+body.locked .rail nav,body.locked .tabs-m{visibility:hidden}
+.login .key{display:flex;flex:1 1 260px;min-width:0;border:1px solid var(--ink);background:#fff}
+.login .key:focus-within{box-shadow:0 0 0 3px rgba(232,115,31,.45)}
+.login input{flex:1;min-width:0;min-height:var(--ctl);padding:8px 12px;border:0;background:none;font:14px var(--mono);outline:none}
+.login .eye{border:0;border-left:1px solid var(--hair-l-strong);background:#fff;padding:0 12px;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-width:80px}
+.login .eye:hover{background:var(--paper)}
+.login .btn{min-height:var(--ctl)}
+.login .err{flex-basis:100%;margin:0;font:13px var(--mono);color:var(--alarm)}
+.login .hint{flex-basis:100%;margin:0;font:12px/1.5 var(--mono);color:var(--ink2)}
+.kb-text{display:block;margin-top:4px;color:var(--ink2);font-size:13px;line-height:1.45}
+
+/* app pages: loading, empty and unreachable states */
+.state{padding:18px;font:13px/1.6 var(--mono);color:var(--ink2)}
+.state b{display:block;font:400 19px/1.25 var(--display);color:var(--ink);margin-bottom:6px}
+.state .btn{margin-top:12px}
+.state.load::before{content:"";display:block;width:56px;height:3px;margin-bottom:12px;background:linear-gradient(90deg,var(--orange) 0 40%,var(--hair-l) 40%);background-size:200% 100%;animation:load 1.2s linear infinite}
+@keyframes load{from{background-position:100% 0}to{background-position:-100% 0}}
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 20px;padding:12px 16px;border:var(--line) solid var(--alarm);background:#fff;font:13px/1.5 var(--mono);color:var(--ink)}
+.banner b{color:var(--alarm);font-weight:700}
+.banner[hidden]{display:none}
+.rows td.empty{padding:22px 12px;color:var(--ink2)}
+.rows td.empty b{display:block;font:400 18px/1.25 var(--display);color:var(--ink);margin-bottom:4px}
+
+/* cont: a validated answer, its follow-up */
+.case-a.hum .case-meta::before{content:"✓ "}
+.case-a.hum .v-when{display:block;margin-top:10px;font:12px/1.5 var(--mono);color:var(--green)}
+.case-next{margin:4px 0 14px;padding:12px 14px;border-left:3px solid var(--green);background:#fff}
+.case-next b{display:block;font:11px var(--mono);letter-spacing:var(--track);text-transform:uppercase;margin-bottom:8px}
+.case-next .acts{display:flex;flex-wrap:wrap;gap:8px}
+.case-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+
+/* legal pages + 404 (one cloud on the orange field) */
+.platform.solo{padding-top:calc(var(--hdr) + 40px)}
+.doc{max-width:880px}
+.doc h2{margin-bottom:6px}
+.doc h3{font:400 22px/1.2 var(--display);margin:34px 0 8px}
+.doc p,.doc li{color:var(--ink);font-size:16.5px}
+.doc ul,.doc ol{padding-left:22px}
+.doc li{margin:4px 0}
+.doc .meta-l{font:12px/1.6 var(--mono);color:var(--ink2);margin:0 0 22px}
+.doc .draft{margin:0 0 26px;padding:12px 16px;border:var(--line) dashed var(--orange-ink);background:#fff;font:13px/1.6 var(--mono);color:var(--ink)}
+.doc .draft b{color:var(--orange-ink)}
+.doc a:not(.btn){color:var(--ink);text-decoration-color:var(--orange-ink)}
+.doc .toc{font:13px/1.9 var(--mono);margin:0 0 10px;padding-left:20px}
+.lost .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lost .code{font:400 clamp(64px,12vw,120px)/1 var(--display);color:var(--orange-ink);margin:0}
+
+/* print: a validated answer from the account, nothing else */
+@media print{
+  @page{margin:18mm 16mm}
+  body.app{background:#fff;color:#000;font-size:12pt}
+  .rail,.tabs-m,.bar,.kpis,.banner,#solicitari,#istoric,#documente,#plati,#profil,.case-acts,.case-next,button,.btn{display:none!important}
+  .shell,.grid2{display:block}
+  .main{padding:0}
+  #traseu{border:0;margin:0}
+  #traseu > header{padding:0 0 8pt;border-bottom:1pt solid #000}
+  #traseu > header::before{display:none}
+  .print-head{display:block!important;font:10pt var(--mono);margin:0 0 12pt}
+  .case-a,.case-q{break-inside:avoid;border-color:#000}
+  .case-a.hum{background:none;border:1.5pt solid #000}
+  .case-a.hum .case-meta,.case-a.hum .v-when{color:#000}
+  .timeline li::before{border-color:#000}
+  a{color:#000;text-decoration:none}
+  .print-foot{display:block!important;margin-top:16pt;font:9pt/1.5 var(--mono)}
+}
+.print-head,.print-foot{display:none}
+[hidden]{display:none!important}
+
+/* phones: the app shell stacks rail + main; short pages (admin login) must not stretch the rail row */
+@media (max-width:1080px){ body.app .shell{align-content:start} }

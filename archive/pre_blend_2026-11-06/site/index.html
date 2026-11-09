@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LegalConsult.md</title>
+<meta name="description" content="LegalConsult.md: birou juridic digital. e-fiscal și juridic, Moldova și România.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/mark/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/lc.css?2">
+<script src="assets/ground.js"></script>
+</head>
+<body>
+<a class="skip" href="#agent">Sari la asistent</a>
+
+<main>
+<!-- PAGE 1: Untitled-5, 1440 x 900 -->
+<section class="board" aria-label="Pagina 1">
+  <svg id="building" class="plan" viewBox="0 0 1440 900" aria-hidden="true"></svg>
+
+  <nav class="reception" aria-label="Principal">
+    <a class="mark" href="index.html" aria-label="LegalConsult.md"></a>
+    <a href="#agent">Întrebare</a>
+    <a href="#cerere" data-type="document">Documente</a>
+    <a href="#cerere" data-type="consultatie">Consultație</a>
+    <a href="cont.html" data-acct>Contul meu</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <h1 class="slot s-head">LegalConsult.md<br>birou juridic digital</h1>
+
+  <form class="slot s-ask" id="heroAsk">
+    <label for="heroQ">Întrebare</label>
+    <textarea id="heroQ" rows="4" maxlength="2000"></textarea>
+    <button class="btn" type="submit">Trimite</button>
+    <p>Răspunde asistentul AI. Consultantul validează.</p>
+  </form>
+
+  <p class="slot s-big">e-fiscal<br>juridic</p>
+  <p class="slot s-right">Moldova<br>România</p>
+  <p class="slot s-low">Firme și persoane fizice<br>Declarații, e-Factura</p>
+</section>
+
+<!-- JOIN: the spine splits at two points into the cloud root -->
+<svg id="join" class="join" viewBox="0 0 1440 540" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+
+<!-- PAGE 2: orange, white -->
+<div class="platform">
+  <section class="cloud" id="agent" aria-labelledby="agentH">
+    <h2 id="agentH">Asistentul AI</h2>
+    <p class="legend"><span class="tag ai">Generat de AI · nevalidat</span> <span class="tag ok">Validat de consultant</span></p>
+    <div class="chat">
+      <div class="msgs" id="msgs" role="log" aria-label="Conversație"></div>
+      <p class="sr" id="chatLive" role="status" aria-live="polite"></p>
+      <form id="composer">
+        <div class="pair">
+          <label>Țara<select id="ccountry"><option value="">—</option><option value="MD">Moldova</option><option value="RO">România</option></select></label>
+          <label>Beneficiar<select id="cclient"><option value="">—</option><option value="firma">Firmă</option><option value="persoana">Persoană fizică</option></select></label>
+        </div>
+        <label for="q">Întrebare</label>
+        <textarea id="q" rows="3" maxlength="2000"></textarea>
+        <div class="row"><button class="btn" type="submit">Trimite</button><button class="linkbtn" type="button" id="chatNew">Conversație nouă</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="cloud" id="cerere" aria-labelledby="cerereH">
+    <h2 id="cerereH">Solicitare</h2>
+    <p>Elaborarea documentelor. Consultații personalizate, inclusiv de durată.</p>
+    <form id="docForm" novalidate>
+      <label for="dtype">Tip</label>
+      <select id="dtype" required>
+        <option value="document">Elaborarea unui document</option>
+        <option value="consultatie">Consultație personalizată</option>
+        <option value="declaratie">Declarație</option>
+        <option value="efactura">e-Factura</option>
+      </select>
+      <div class="pair">
+        <label>Țara<select id="dcountry"><option value="">—</option><option value="MD">Moldova</option><option value="RO">România</option></select></label>
+        <label>Beneficiar<select id="dclient"><option value="">—</option><option value="firma">Firmă</option><option value="persoana">Persoană fizică</option></select></label>
+      </div>
+      <label for="ddesc">Descriere</label>
+      <textarea id="ddesc" rows="5" maxlength="6000" required></textarea>
+      <label for="dmail">Telefon sau e-mail</label>
+      <input id="dmail" type="text" maxlength="120" autocomplete="email" required>
+      <p class="err" id="dErr" role="alert" hidden></p>
+      <button class="btn" type="submit">Trimite</button>
+    </form>
+    <div class="receipt" id="receipt" hidden tabindex="-1">
+      <p>Solicitare primită · nr. <b id="rno"></b></p>
+      <p><a id="rlink" href="cont.html">Urmăriți în cont</a> · <button class="linkbtn" type="button" id="again">Altă solicitare</button></p>
+    </div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <p><a href="tel:+373">+373 [—]</a> · <a href="mailto:">[e-mail]</a> · [adresa]</p>
+    <p><a href="confidentialitate.html">Confidențialitate</a> · <a href="termeni.html">Termeni</a> · <a href="admin.html">Cabinet de administrare</a></p>
+    <p>Prototip. Conținut provizoriu.</p>
+  </footer>
+</div>
+</main>
+
+<script src="assets/api-config.js"></script>
+<script src="assets/stairs.js"></script>
+<script src="assets/store.js?2"></script>
+<script src="assets/lc.js?2"></script>
+</body>
+</html>

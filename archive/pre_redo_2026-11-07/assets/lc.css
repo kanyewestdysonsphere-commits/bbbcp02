@@ -1,0 +1,291 @@
+/* LegalConsult.md. Colours: his docfile bars + the values in his vector files. Type: the two faces he set in his files. */
+:root{
+  --black:#0C0805;--orange:#C65C29;--ochre:#B77430;--olive:#3A3C2D;--navy:#2C4259;--grey:#B1B0B9;
+  --bright:#F15A24;--amber:#F7931E;--green:#006837;--white:#fff;
+  --ground:var(--white);--line:var(--black);--ink:var(--black);
+  --wrap:1400px;--gutter:28px;--hdr:68px;--spine:14px;
+  --display:"American Typewriter",serif;--text:Marion,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:20px/1.4 var(--text);overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--white);color:var(--black);padding:8px}
+:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* controls: his double line */
+.btn{display:inline-block;font:inherit;font-family:var(--display);color:inherit;background:none;border:7px double currentColor;border-radius:0;padding:.3em 1em;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--orange);color:var(--white);border-color:var(--orange)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{font-size:16px;border-width:5px;padding:.2em .7em}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--black);background:var(--white);border:2px solid currentColor;border-radius:0;padding:.35em .5em;width:100%}
+textarea{resize:vertical;display:block}
+
+/* ---------- header ---------- */
+.mark{display:block;background:currentColor;-webkit-mask:url(../img/mark/lc-free.svg) left top/contain no-repeat;mask:url(../img/mark/lc-free.svg) left top/contain no-repeat}
+.top{position:fixed;z-index:6;top:0;left:0;right:0;height:var(--hdr);color:var(--black)}
+.top.solid{background:var(--white)}
+.top .wrap{display:flex;align-items:center;gap:26px;max-width:var(--wrap);height:100%;margin:0 auto;padding:0 var(--gutter)}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display)}
+.brand .mark{width:33px;height:44px}
+.nav{margin-left:auto;display:flex;gap:26px;font-size:18px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;padding:11px 8px;background:none;border:0;color:inherit;cursor:pointer}
+.burger span{display:block;height:2px;margin-bottom:6px;background:currentColor}
+.drawer{position:fixed;z-index:7;inset:0;background:var(--black);color:var(--white);padding:84px 28px;transform:translateX(100%);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer .close{position:absolute;top:12px;right:18px;font:36px/1 var(--text);color:inherit;background:none;border:0;padding:6px 10px;cursor:pointer}
+.drawer nav{display:flex;flex-direction:column;gap:18px;font:28px/1.2 var(--display)}
+.drawer a{text-decoration:none}
+
+/* ---------- one building: one ground, one lamp, hero to flare ---------- */
+.shaft{position:relative;overflow:clip;--k:1}
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden}
+.building{display:block;width:100%;height:100%}
+.over{position:absolute;inset:0;pointer-events:none}
+#glass{position:absolute;z-index:0;pointer-events:none}
+.over{z-index:1}
+/* one black marble, veins only, under the front page; it ends at the Servicii headline */
+.veins{position:absolute;top:0;left:0;right:0;height:1300px;background:url(../img/veins.webp) center top/max(100%,1000px) auto no-repeat;opacity:.72;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hero-copy{position:absolute;left:max(var(--gutter),2.8%);top:8%;width:min(450px,31%);z-index:2;background:var(--white);border:1px solid var(--line);padding:26px 28px 28px}
+/* olive block: big mark, name, menu */
+.olive{position:absolute;top:0;right:0;z-index:2;width:max(342px,23.75%);min-height:369px;padding:27px 36px;display:flex;flex-direction:column;align-items:flex-start;background:var(--olive) url(../img/tile_buckram.webp) 0 0/256px;background-blend-mode:soft-light;color:var(--white);font-size:22px;line-height:1.45}
+.olive a{text-decoration:none}.olive a:hover{text-decoration:underline}
+.olive .brand{align-items:flex-start;gap:12px;font-size:21px;margin-bottom:18px}
+.olive .mark{width:81px;height:108px;flex:none}
+@media (min-width:1081px){
+  .top{visibility:hidden;transform:translateY(-100%);transition:transform .2s,visibility .2s}
+  .top.solid{visibility:visible;transform:none;border-bottom:1px solid var(--line)}
+}
+.hero h1{font:400 clamp(32px,2.75vw,40px)/1.08 var(--display);margin:0 0 16px}
+.hero .lead{margin:0 0 22px}
+.ask{display:flex;border:1px solid var(--line);background:var(--white)}
+.ask textarea{flex:1;min-width:0;border:0;background:none;color:var(--black);padding:14px 16px;font-size:17px;resize:none;min-height:64px}
+.ask .btn{border:0;background:var(--orange);color:var(--white);padding:0 22px}
+.ask .btn:hover{background:var(--bright)}
+
+.run{position:relative}
+.run-tube{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.trust,.corridor,.stair{position:relative;z-index:1}
+
+/* the grid every section shares: two bays either side of the lamp */
+.lane,.rooms,.trust ul,.steps-wrap{max-width:1160px;margin:0 auto;padding:0 var(--gutter)}
+.lane{display:grid;grid-template-columns:1fr 140px 1fr}
+
+/* kickers and section numbers */
+.kicker{color:var(--orange);font-size:17px;margin:0 0 6px}
+.kicker span{font-family:var(--display);margin-right:.5em}
+.cloud .kicker{color:var(--o)}
+.sec-head h2{font:400 clamp(30px,3vw,44px)/1.1 var(--display)}
+
+/* trust: four bays, hairlines between the text blocks, the lamp passes between them */
+.trust{padding:0 0 18px}
+.trust ul{list-style:none;display:grid;grid-template-columns:1fr 1fr 140px 1fr 1fr;padding-top:0}
+.trust li{padding:18px 20px 20px;font-size:17px;background:var(--white);border:1px solid var(--line);border-right:0}
+.trust li:nth-child(2),.trust li:nth-child(4){border-right:1px solid var(--line)}
+.trust li:nth-child(3){grid-column:4}
+.trust b{display:block;font:400 20px/1.2 var(--display);margin-bottom:4px}
+
+/* the corridor: flat cards on one hairline grid, either side of the lamp */
+.corridor{padding:110px 0 72px}
+.corridor .lane{margin-bottom:40px}
+.corridor .sec-head{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.rooms{display:grid;grid-template-columns:1fr 1fr;column-gap:140px}
+.room{padding:32px 34px 36px;background:var(--white);border:1px solid var(--line);min-width:0}
+.room:nth-child(n+3){margin-top:-1px}
+.plaque{color:var(--orange);font-size:17px;margin-bottom:6px}
+.room h3{font:400 25px/1.15 var(--display);margin:0 0 10px}
+.room h3 a{text-decoration:none}.room h3 a:hover{text-decoration:underline}
+
+/* the stair: one white box, rows split by hairlines; his two marbles at native size flank the lamp */
+.stair{padding:40px 0 60px}
+.bay{min-width:0}
+.bay.right{grid-column:3}
+.steps{list-style:none;margin:0;padding:0;background:var(--white);border:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:22px 26px 24px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps .n{font:400 40px/1 var(--display);color:var(--orange)}
+.steps h3{font:400 22px/1.2 var(--display);margin:0 0 6px}
+.stair .sec-head{background:var(--white);border:1px solid var(--line);padding:24px 28px 26px}
+.m-slab,.m-strip{display:block;max-width:none}
+.m-slab{box-sizing:content-box;width:277px;height:432px;margin-left:auto;border-right:1px solid var(--line)}
+.m-strip{width:189px;height:683px;margin:0 14% 0 auto}
+
+/* the flare: the white ground runs into it */
+.flare{position:relative;height:80vh;min-height:520px}
+.flare svg{position:absolute;inset:0;width:100%;height:100%}
+/* halftone falloff where the flood meets the field: dots only, soft into the fire above */
+.shaft+.platform{padding-top:210px}
+.shaft+.platform::before{content:"";position:absolute;left:0;right:0;top:0;height:480px;background:var(--black);-webkit-mask:url(../img/halftone_mask.webp) center top/320px 480px repeat-x,linear-gradient(transparent,#000 30%);-webkit-mask-composite:source-in;mask:url(../img/halftone_mask.webp) center top/320px 480px repeat-x,linear-gradient(transparent,#000 30%);mask-composite:intersect;pointer-events:none}
+
+/* ---------- the platform: orange field, white cloud pages ---------- */
+.platform{position:relative;z-index:1;background:var(--orange) url(../img/tile_ink.webp) 0 0/512px;background-blend-mode:soft-light;color:var(--white);padding:22px 0 72px;margin-top:-2px}
+.cloud .rows td{border-color:var(--o)}.cloud .rows td:last-child{text-align:right;white-space:nowrap}
+.cloud{position:relative;isolation:isolate;max-width:1120px;margin:0 auto 96px;padding:120px 130px;color:var(--black);--o:var(--orange)}
+.cloud-bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.cloud h2{font:400 clamp(28px,3vw,44px)/1.1 var(--display);color:var(--o);margin-bottom:12px}
+.cloud h3{font:26px/1.25 var(--display);color:var(--o);margin:28px 0 8px}
+.cloud>p{margin-bottom:16px}
+.cloud ul,.cloud ol{padding-left:1.2em}
+.cloud label{display:block;margin:14px 0 4px;color:var(--o)}
+.cloud input,.cloud select,.cloud textarea{border-color:var(--o)}
+.cloud .btn{margin-top:16px;color:var(--o)}
+.cloud .btn:hover{color:var(--white)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.row .linkbtn{margin-top:16px;color:var(--o)}
+.tag{font-size:17px;border-bottom:3px double currentColor;color:var(--o);white-space:nowrap}
+.tag.ok{color:var(--green)}
+.legend{display:flex;gap:24px;flex-wrap:wrap}
+.msgs{max-height:520px;overflow:auto;padding:4px 2px 12px}
+.msg{padding:14px 0;border-bottom:1px solid var(--o)}
+.msg .meta{display:block;font-size:17px;color:var(--o);margin-bottom:4px}
+.msg.user .meta{color:var(--black)}
+.msg.human .meta{color:var(--green)}
+.msg.human{border-bottom:3px double var(--green)}
+.msg ol{margin:8px 0 0}
+.msg .src{font-size:17px;margin-top:10px}
+.msg .src ul{margin:4px 0 0;padding-left:1.1em}
+.msg .unv{color:var(--o)}
+.msg.err{color:var(--o)}
+.msg .row .btn{margin-top:10px}
+.err{color:var(--o);margin:12px 0 0}
+.receipt p{margin-bottom:10px}
+.foot{max-width:1120px;margin:0 auto;padding:0 var(--gutter);font-size:18px;text-align:center}
+.foot p{margin-top:6px}
+
+/* document pages */
+.bar-top{background:var(--olive);color:var(--white);display:flex;align-items:center;gap:18px;padding:12px 24px}
+.bar-top .mark{width:30px;height:40px}
+.bar-top a{text-decoration:none}.bar-top .name{font-family:var(--display)}
+.bar-top nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+.platform.solo{padding-top:72px}
+.draft{border:7px double var(--o);padding:10px 14px;margin:0 0 16px}
+.meta-l{font-size:17px;color:var(--o)}
+.lost{text-align:center}
+
+/* ---------- account + cabinet ---------- */
+.app{font-size:18px;background:var(--white);color:var(--black)}
+.shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+.rail{background:var(--olive);color:var(--white);padding:27px;display:flex;flex-direction:column;gap:27px;position:sticky;top:0;height:100vh}
+.rail .brand{display:flex;gap:12px;align-items:center;font-family:var(--display);text-decoration:none}
+.rail .mark{width:36px;height:48px}
+.rail nav{display:flex;flex-direction:column;gap:6px}
+.rail nav a{text-decoration:none}.rail nav a.on{text-decoration:underline}
+.rail .who{margin-top:auto;font-size:16px}
+.main{padding:27px 36px 72px;min-width:0}
+.top-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.top-row h1{font:40px/1.2 var(--display);margin-right:auto}
+.banner{border:7px double var(--orange);padding:10px 14px;margin-bottom:18px}
+.banner[hidden]{display:none}
+.kpis{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:18px}
+.kpis b{display:block;font:40px/1.1 var(--display);color:var(--orange)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:27px;align-items:start}
+.panel{border-top:7px double var(--black);margin-bottom:27px;min-width:0}
+.panel>header{font:24px/1.3 var(--display);padding:9px 0;display:flex;align-items:center;gap:12px}
+.panel>header .r{margin-left:auto}
+.panel .body{padding:6px 0}
+.rows{width:100%;border-collapse:collapse}
+.rows th{text-align:left;font-weight:400;color:var(--orange);font-size:16px}
+.rows td,.rows th{padding:8px 12px 8px 0;border-bottom:1px solid var(--grey);vertical-align:top}
+.rows tr.is-sel td{background:var(--grey)}
+.muted{color:var(--olive)}.mono{font-size:16px}
+.empty,.state{padding:14px 0}.state b,.empty b{display:block}
+.st{font-size:16px;border-bottom:3px double currentColor;white-space:nowrap}
+.st.ai,.st.new{color:var(--orange)}.st.wait,.st.sens{color:var(--navy)}.st.hum,.st.ok{color:var(--green)}
+.timeline{list-style:none;margin:12px 0;padding:0 0 0 14px;border-left:7px double var(--grey)}
+.timeline li{padding:3px 0;color:var(--olive)}
+.timeline li.done,.timeline li.now{color:var(--black)}.timeline li.now{font-family:var(--display)}
+.timeline small{display:block;font-size:15px;color:var(--olive)}
+.case-title{font:24px/1.3 var(--display)}
+.case-q,.case-a{margin:12px 0}
+.case-meta{display:block;font-size:16px;color:var(--orange)}
+.case-a.hum .case-meta{color:var(--green)}
+.case-a.hum{border-left:7px double var(--green);padding-left:12px}
+.case-note{color:var(--olive)}.unv{color:var(--orange)}
+.case-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.print-head,.print-foot{display:none}
+.review{border-bottom:7px double var(--grey);padding:12px 0}
+.review .a{margin-top:10px}.review footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.review .src{font-size:16px;margin-top:6px}.review .note{font-size:16px;color:var(--olive)}
+.st-pick{display:inline-flex;gap:6px;align-items:center}.st-pick select{width:auto;padding:.1em .3em}
+.login{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0}
+.login .key{display:flex;flex:1 1 240px;gap:6px}.login .hint{flex-basis:100%;font-size:16px;color:var(--olive)}
+.eye{font:inherit;background:none;border:2px solid currentColor;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:16px;background:none;border:2px solid var(--black);padding:.15em .5em;cursor:pointer}
+.seg button.on{background:var(--black);color:var(--white)}
+.field{margin-bottom:10px}.field label{display:block}
+.auth-f .btn,.kb-form .btn{margin-top:8px}.auth-n{font-size:16px;margin-top:8px}
+.kb-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kb-form .w{grid-column:1/-1}.kb-form label{display:block;font-size:16px;color:var(--orange)}
+.kb-text{display:block;font-size:16px;color:var(--olive);white-space:pre-wrap;max-height:6.5em;overflow:hidden}
+.q-note:empty{display:none}.q-note{font-size:16px;margin:6px 0}
+.case-dlg{border:7px double var(--black);padding:18px;max-width:760px;width:calc(100% - 24px)}
+.case-dlg::backdrop{background:var(--black);opacity:.6}
+.dlg-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.tabs-m{display:none}
+body.locked .kpis,body.locked #solicitari,body.locked #autonomie,body.locked #baza,body.locked #reguli,body.locked #clienti,body.locked .grid2{display:none}
+.rights .btn{margin-right:6px}
+
+/* ---------- hero stacks, burger ---------- */
+@media (max-width:1080px){
+  .nav{display:none}.burger{display:block}
+  .top,.top.solid{background:var(--olive);color:var(--white)}
+  .olive{display:none}
+  .hero{min-height:0;display:flex;flex-direction:column}
+  .hero-copy{position:relative;left:auto;top:auto;width:auto;max-width:640px;margin:92px var(--gutter) 18px;padding:20px;order:1}
+  .stage{position:relative;inset:auto;order:2;aspect-ratio:940/900;-webkit-mask-image:linear-gradient(transparent,#000 60px);mask-image:linear-gradient(transparent,#000 60px)}
+}
+/* ---------- phone: the lamp stays on the axis; floors sit in front of it ---------- */
+@media (max-width:760px){
+  :root{--gutter:18px}
+  body{font-size:18px}
+  .hero h1{font-size:34px}
+  .ask{flex-direction:column}
+  .ask textarea{width:100%}
+  .ask .btn{padding:12px 22px}
+  .lane{display:block}
+  .trust ul{grid-template-columns:1fr;row-gap:22px}
+  .trust ul{row-gap:0}.trust li{grid-column:auto!important;padding:12px 14px 14px;border-right:1px solid var(--line)}.trust li+li{margin-top:-1px}
+  .corridor{padding:48px 0}
+  .corridor .lane{margin-bottom:22px}
+  .sec-head{background:var(--white);padding:10px 14px}
+  .corridor .sec-head{border:1px solid var(--line)}
+  .rooms{grid-template-columns:1fr}
+  .room{padding:22px 20px 24px}
+  .room+.room{margin-top:-1px}
+  .stair{padding:24px 0 40px}
+  .stair .lane{display:flex;flex-direction:column-reverse;gap:22px}
+  .steps li{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:16px 14px 18px}
+  .m-slab{border-right:0;margin-right:calc(-1*var(--gutter))}
+  .m-strip{margin:0}
+  .steps .n{font-size:30px}
+  .flare{height:62vh;min-height:420px}
+  .platform{padding-bottom:40px}
+  .shaft+.platform{padding-top:150px}
+  .shaft+.platform::before{height:320px;-webkit-mask-size:214px 320px,auto;mask-size:214px 320px,auto}
+  .cloud{padding:72px 40px 66px;margin:0 6px 56px}
+  .cloud h2{font-size:30px}
+  .pair{gap:10px}
+  .legend{gap:10px}
+  .shell{display:block}
+  .rail{position:static;height:auto;padding:12px 18px;gap:8px}.rail nav,.rail .who{display:none}
+  .main{padding:18px 18px 88px}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .top-row h1{font-size:30px;flex-basis:100%}
+  .rows{display:block;overflow-x:auto}
+  .kb-form{grid-template-columns:1fr}
+  .tabs-m{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--olive);color:var(--white);justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:5;font-size:16px}
+  .tabs-m a{text-decoration:none}.tabs-m a.on{text-decoration:underline}
+  .bar-top{flex-wrap:wrap;padding:10px 18px}.bar-top nav{margin-left:0;flex-basis:100%;gap:14px}
+}
+@media print{
+  .rail,.tabs-m,.top-row,.kpis,#solicitari,#istoric,#documente,#plati,#profil,.case-acts,.banner,#intra{display:none!important}
+  .shell,.grid2{display:block}.print-head,.print-foot{display:block}
+}
